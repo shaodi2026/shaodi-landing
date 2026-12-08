@@ -61,7 +61,7 @@ const I18N = {
     title: "⭐ 星尘收集者", sub: "Star Catcher · v1.0", score: "分数", lives: "生命", combo: "连击", level: "等级", best: "最高",
     start: "开始游戏", pause: "暂停", resume: "继续", mute: "🔊 音效开", muted: "🔇 已静音",
     howto: "玩法：拖动 / 左右键移动飞船，接住星星得分，躲开陨石。金色星星 5 分，连击越高倍率越高。每 15 秒升一级，速度越来越快。60 秒一局。",
-    tapStart: "点击「开始游戏」", pausedText: "已暂停", levelUp: "等级 {n}！速度提升",
+    tapStart: "点击画面开始游戏", pausedText: "已暂停", levelUp: "等级 {n}！速度提升",
     timeUp: "时间到！", crashed: "飞船坠毁",
     finalScore: "本局分数 <b>{s}</b> · 最高 {b}", reviveHint: "<br>看一段广告可复活并 +20 秒", reviveUsed: "<br>复活机会已用完",
     revive: "看广告复活", double: "看广告双倍分数", again: "再来一局",
@@ -71,7 +71,7 @@ const I18N = {
     title: "⭐ Star Catcher", sub: "星尘收集者 · v1.0", score: "Score", lives: "Lives", combo: "Combo", level: "Level", best: "Best",
     start: "Start Game", pause: "Pause", resume: "Resume", mute: "🔊 Sound On", muted: "🔇 Muted",
     howto: "How to play: drag or use arrow keys to move your ship. Catch stars, dodge asteroids. Gold stars are worth 5. Every 15 seconds the level rises and everything speeds up. 60 seconds per run.",
-    tapStart: "Tap \"Start Game\"", pausedText: "Paused", levelUp: "Level {n}! Speed up",
+    tapStart: "Tap to Start", pausedText: "Paused", levelUp: "Level {n}! Speed up",
     timeUp: "Time's up!", crashed: "Ship crashed",
     finalScore: "Score <b>{s}</b> · Best {b}", reviveHint: "<br>Watch an ad to revive with +20s", reviveUsed: "<br>Revive already used",
     revive: "Watch ad: Revive", double: "Watch ad: Double score", again: "Play again",
@@ -277,7 +277,7 @@ function setTarget(clientX) {
   ship.targetX = (clientX - r.left) * (W / r.width);
 }
 canvas.addEventListener("pointermove", e => setTarget(e.clientX));
-canvas.addEventListener("pointerdown", e => { initAudio(); setTarget(e.clientX); });
+canvas.addEventListener("pointerdown", e => { initAudio(); if (!running) { $("startBtn").click(); } setTarget(e.clientX); });
 document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") ship.targetX -= 34;
   if (e.key === "ArrowRight") ship.targetX += 34;
