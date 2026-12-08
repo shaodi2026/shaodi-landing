@@ -1,0 +1,29 @@
+# shaodi.cn robots.txt — 允许搜索引擎与 AI 爬虫收录
+# 传统搜索引擎
+User-agent: *
+Allow: /
+Disallow: /private/
+
+# AI 搜索爬虫（GEO：允许引用本站内容）
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://go.shaodi.cn/sitemap.xml

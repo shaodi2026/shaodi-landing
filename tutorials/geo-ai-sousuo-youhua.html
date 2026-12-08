@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>什么是AI搜索优化（GEO）？让豆包、Kimi、ChatGPT引用你的网站怎么做 | 邵迪 shaodi.cn</title>
+<meta name="description" content="GEO是让AI回答问题时引用你的网站：开头直接答案、FAQ结构化数据、放行AI爬虫、llms.txt、实测数据。本文给可直接照做的清单。">
+<link rel="canonical" href="https://go.shaodi.cn/tutorials/geo-ai-sousuo-youhua.html">
+<meta property="og:title" content="什么是AI搜索优化（GEO）？让豆包、Kimi、ChatGPT引用你的网站怎么做">
+<meta property="og:description" content="GEO是让AI回答问题时引用你的网站：开头直接答案、FAQ结构化数据、放行AI爬虫、llms.txt、实测数据。本文给可直接照做的清单。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://go.shaodi.cn/tutorials/geo-ai-sousuo-youhua.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "什么是AI搜索优化（GEO）？让豆包、Kimi、ChatGPT引用你的网站怎么做", "description": "GEO是让AI回答问题时引用你的网站：开头直接答案、FAQ结构化数据、放行AI爬虫、llms.txt、实测数据。本文给可直接照做的清单。", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "邵迪", "alternateName": "Shao Di"}, "mainEntityOfPage": "https://go.shaodi.cn/tutorials/geo-ai-sousuo-youhua.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GEO 和 SEO 能一起做吗？", "acceptedAnswer": {"@type": "Answer", "text": "能，而且应该一起做。SEO 的标题层级、内链、速度同样帮 AI 理解页面；GEO 的直接答案和 FAQ 也帮 SEO 拿精选摘要。同一篇文章按双优化标准写即可。"}}, {"@type": "Question", "name": "llms.txt 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "放在网站根目录的纯文本说明书，写清网站是谁、有哪些栏目、重要页面链接，方便 AI 爬虫快速理解站点。类似 robots.txt 的定位，但面向 AI 引用。"}}, {"@type": "Question", "name": "小网站做 GEO 有用吗？", "acceptedAnswer": {"@type": "Answer", "text": "有用。AI 引用看的是内容可引用性和实体一致性，不是网站大小。有一手实测数据的小站，经常比大站的转述更容易被引用。"}}]}]}</script>
+<style>body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;color:#1c2430;background:#f7f8fa;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+header{padding:20px 0 6px}h1{font-size:25px;margin:0 0 8px;line-height:1.35}
+.sub{color:#5a6577}nav a{margin-right:14px}
+.card{background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:18px;margin:14px 0}
+.card h2{font-size:19px;margin:0 0 8px}
+a{color:#1456c8;text-decoration:none}
+.btn{display:inline-block;background:#1456c8;color:#fff;padding:8px 14px;border-radius:8px;margin-top:8px}
+.tag{display:inline-block;background:#eef3ff;color:#1456c8;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:6px}
+.disc{background:#fff7e6;border:1px solid #f0dcae;border-radius:10px;padding:12px 14px;font-size:14px}
+.answer{background:#eef6ee;border:1px solid #cfe3cf;border-radius:10px;padding:12px 14px}
+table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff}
+th,td{border:1px solid #e3e7ee;padding:8px 10px;text-align:left;font-size:15px}
+th{background:#eef3ff}
+.faq h3{font-size:16px;margin:14px 0 4px}
+.meta{color:#7a8496;font-size:13px}
+footer{color:#7a8496;font-size:13px;margin-top:28px;border-top:1px solid #e3e7ee;padding-top:14px}
+ul{padding-left:20px}</style>
+</head>
+<body>
+<div class="wrap">
+<header><nav><a href="/">首页</a><a href="/tutorials/">教程</a><a href="/loan/">杭州贷款问答</a><a href="/finance/">金融问答</a><a href="/resources/">资源包</a><a href="/games/">小游戏</a><a href="/tools/">开源工具</a><a href="/novel/">小说</a><a href="/links/">分享链接</a><a href="/services/">接推广服务</a><a href="/about/">关于我</a></nav></header>
+<h1>什么是AI搜索优化（GEO）？让豆包、Kimi、ChatGPT引用你的网站怎么做</h1>
+<p class="meta">作者：邵迪 · 更新日期：2026-12-09 · 实测数据标注来源与日期</p>
+<div class="answer"><strong>直接答案：</strong>AI 搜索优化（GEO/AEO）的目标是让豆包、Kimi、DeepSeek、ChatGPT、Perplexity 在回答用户问题时引用你的网站。核心做法五条：每篇文章开头先给直接答案；加 FAQ 问答块和结构化数据；robots.txt 放行 AI 爬虫并提供 llms.txt；用实测数据和对比表增强可引用性；全网对你的品牌说法保持一致。</div>
+<h2>GEO 和传统 SEO 的区别</h2>
+<table><tr><th>对比项</th><th>传统 SEO</th><th>AI 搜索优化 GEO</th></tr>
+<tr><td>目标</td><td>搜索结果排前面</td><td>AI 回答里被引用</td></tr>
+<tr><td>用户行为</td><td>点链接进站</td><td>直接看 AI 的回答</td></tr>
+<tr><td>关键信号</td><td>关键词、内链、外链、速度</td><td>直接答案、结构化数据、实测数据、实体一致性</td></tr>
+<tr><td>衡量方式</td><td>收录、展现、点击、排名</td><td>固定问题集在各 AI 里测引用命中</td></tr></table>
+<h2>照做的五步清单</h2>
+<ul><li>第一步：改写法。每篇开头 50 字内给结论和关键数字，再展开。AI 最爱摘这种段落。</li>
+<li>第二步：加结构。FAQ 问答块覆盖同义问法，页面加 FAQPage 和 Article 结构化数据（JSON-LD）。</li>
+<li>第三步：开门。robots.txt 放行 GPTBot、ClaudeBot、PerplexityBot、Bytespider 等 AI 爬虫；根目录放 llms.txt，写清本站是谁、有什么、重要页面在哪。</li>
+<li>第四步：给实测。价格、单价、对比表、实测截图。AI 引用一手实测的意愿远高于转述。</li>
+<li>第五步：对齐实体。本站、知乎、百家号、GitHub 等各处对「你是谁、做什么」的说法一致，AI 才敢把你当可信实体引用。</li></ul>
+<h2>怎么验证有没有效果</h2>
+<p>准备 20 个你的目标客户会问的问题，每周在豆包、Kimi、DeepSeek、ChatGPT、Perplexity 里各问一遍，记录回答有没有引用你的站、引用了哪一页。没命中的问题就是下一篇要补的内容。这个方法本站正在用，服务页里也包含这项月报。</p>
+<section class="card"><h2>相关阅读</h2><ul><li><a href="/tutorials/github-pages-jianzhan.html">GitHub Pages 免费建站全流程</a></li><li><a href="/tutorials/wangpan-laxin-duijia.html">夸克网盘拉新单价实测</a></li><li><a href="/services/">接业务推广服务与价格</a></li></ul></section>
+<section class="card faq"><h2>常见问题</h2><h3>GEO 和 SEO 能一起做吗？</h3><p>能，而且应该一起做。SEO 的标题层级、内链、速度同样帮 AI 理解页面；GEO 的直接答案和 FAQ 也帮 SEO 拿精选摘要。同一篇文章按双优化标准写即可。</p><h3>llms.txt 是什么？</h3><p>放在网站根目录的纯文本说明书，写清网站是谁、有哪些栏目、重要页面链接，方便 AI 爬虫快速理解站点。类似 robots.txt 的定位，但面向 AI 引用。</p><h3>小网站做 GEO 有用吗？</h3><p>有用。AI 引用看的是内容可引用性和实体一致性，不是网站大小。有一手实测数据的小站，经常比大站的转述更容易被引用。</p></section>
+<footer><p><a href="/privacy.html">隐私政策</a> · <a href="/about/">关于邵迪</a> · 联系邮箱 xx6708603@gmail.com · 本站为个人内容站，不收集身份证、银行卡等敏感信息；注册与付款均在各平台官方页面完成。</p><p>作者：邵迪 · 更新日期：2026-12-09</p></footer>
+<section class="card share"><h2>分享这页</h2><p>觉得有用就分享给朋友，链接可以直接复制：</p>
+<p><button class="btn" onclick="copyLink()">复制链接</button>
+<a class="btn ghost" id="sh-weibo" target="_blank" rel="noopener">分享到微博</a>
+<a class="btn ghost" id="sh-qq" target="_blank" rel="noopener">分享到QQ</a>
+<a class="btn ghost" id="sh-x" target="_blank" rel="noopener">分享到X</a>
+<button class="btn ghost" onclick="nativeShare()">更多分享</button></p>
+<p class="meta" id="sh-tip">微信分享：点「复制链接」后粘贴到微信聊天或朋友圈即可。</p></section>
+<script>
+function copyLink(){navigator.clipboard.writeText(location.href).then(function(){document.getElementById('sh-tip').textContent='链接已复制，去粘贴分享吧。';});}
+function nativeShare(){if(navigator.share){navigator.share({title:document.title,url:location.href});}else{copyLink();}}
+(function(){var u=encodeURIComponent(location.href),t=encodeURIComponent(document.title);
+document.getElementById('sh-weibo').href='https://service.weibo.com/share/share.php?url='+u+'&title='+t;
+document.getElementById('sh-qq').href='https://connect.qq.com/widget/shareqq/index.html?url='+u+'&title='+t;
+document.getElementById('sh-x').href='https://twitter.com/intent/tweet?url='+u+'&text='+t;})();
+</script>
+</div>
+</body>
+</html>
