@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>星尘收集者 · Star Catcher</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { background: #0b1026; color: #eef1ff; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 12px; }
+  h1 { font-size: 20px; margin: 4px 0 2px; letter-spacing: 1px; }
+  .sub { font-size: 12px; color: #9aa6d8; margin-bottom: 10px; }
+  .hud { display: flex; gap: 14px; font-size: 14px; margin-bottom: 8px; flex-wrap: wrap; justify-content: center; }
+  .hud b { color: #ffd75e; font-size: 16px; }
+  canvas { background: linear-gradient(#101737, #1b2450); border: 2px solid #39468a; border-radius: 12px; touch-action: none; max-width: 94vw; height: auto; }
+  .btns { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; justify-content: center; }
+  button { background: #ffd75e; color: #231a00; border: 0; border-radius: 999px; padding: 10px 22px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  button.secondary { background: #2a3570; color: #eef1ff; }
+  .tip { font-size: 12px; color: #9aa6d8; margin-top: 10px; text-align: center; line-height: 1.6; max-width: 420px; }
+  #overlay { position: fixed; inset: 0; background: rgba(5,8,25,.82); display: none; align-items: center; justify-content: center; z-index: 9; }
+  .card { background: #171f47; border: 1px solid #39468a; border-radius: 16px; padding: 24px; text-align: center; max-width: 88vw; width: 340px; }
+  .card h2 { margin-bottom: 8px; }
+  .card p { color: #c6cdf5; font-size: 14px; line-height: 1.7; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<h1 id="gameTitle"></h1>
+<div class="sub" id="gameSub"></div>
+<div class="hud">
+  <span><span data-i18n="score"></span> <b id="score">0</b></span>
+  <span><span data-i18n="lives"></span> <b id="lives">3</b></span>
+  <span><span data-i18n="combo"></span> <b id="combo">x1</b></span>
+  <span><span data-i18n="level"></span> <b id="level">1</b></span>
+  <span><span data-i18n="best"></span> <b id="best">0</b></span>
+</div>
+<canvas id="game" width="420" height="560"></canvas>
+<div class="btns">
+  <button id="startBtn"></button>
+  <button id="pauseBtn" class="secondary"></button>
+  <button id="muteBtn" class="secondary"></button>
+</div>
+<p class="tip" id="howto"></p>
+
+<div id="overlay">
+  <div class="card">
+    <h2 id="overTitle"></h2>
+    <p id="overText"></p>
+    <div class="btns">
+      <button id="reviveBtn"></button>
+      <button id="doubleBtn"></button>
+      <button id="againBtn" class="secondary"></button>
+    </div>
+    <p class="tip" id="adNote"></p>
+  </div>
+</div>
+
+<script>
+"use strict";
+// ===== i18n (?lang=en for English, default Chinese) =====
+const I18N = {
+  zh: {
+    title: "⭐ 星尘收集者", sub: "Star Catcher · v1.0", score: "分数", lives: "生命", combo: "连击", level: "等级", best: "最高",
+    start: "开始游戏", pause: "暂停", resume: "继续", mute: "🔊 音效开", muted: "🔇 已静音",
+    howto: "玩法：拖动 / 左右键移动飞船，接住星星得分，躲开陨石。金色星星 5 分，连击越高倍率越高。每 15 秒升一级，速度越来越快。60 秒一局。",
+    tapStart: "点击「开始游戏」", pausedText: "已暂停", levelUp: "等级 {n}！速度提升",
+    timeUp: "时间到！", crashed: "飞船坠毁",
+    finalScore: "本局分数 <b>{s}</b> · 最高 {b}", reviveHint: "<br>看一段广告可复活并 +20 秒", reviveUsed: "<br>复活机会已用完",
+    revive: "看广告复活", double: "看广告双倍分数", again: "再来一局",
+    adNote: "广告为可选激励视频：复活或双倍分数，看完才发放奖励。"
+  },
+  en: {
+    title: "⭐ Star Catcher", sub: "星尘收集者 · v1.0", score: "Score", lives: "Lives", combo: "Combo", level: "Level", best: "Best",
+    start: "Start Game", pause: "Pause", resume: "Resume", mute: "🔊 Sound On", muted: "🔇 Muted",
+    howto: "How to play: drag or use arrow keys to move your ship. Catch stars, dodge asteroids. Gold stars are worth 5. Every 15 seconds the level rises and everything speeds up. 60 seconds per run.",
+    tapStart: "Tap \"Start Game\"", pausedText: "Paused", levelUp: "Level {n}! Speed up",
+    timeUp: "Time's up!", crashed: "Ship crashed",
+    finalScore: "Score <b>{s}</b> · Best {b}", reviveHint: "<br>Watch an ad to revive with +20s", reviveUsed: "<br>Revive already used",
+    revive: "Watch ad: Revive", double: "Watch ad: Double score", again: "Play again",
+    adNote: "Ads are optional rewarded videos: revive or double your score, reward granted after the ad finishes."
+  }
+};
+const langParam = new URLSearchParams(location.search).get("lang");
+const LANG = langParam === "en" ? "en" : "zh";
+const T = I18N[LANG];
+document.documentElement.lang = LANG === "en" ? "en" : "zh-CN";
+document.title = T.title.replace("⭐ ", "") + " · Star Catcher";
+
+
+// ===== Ad adapter (web build: simulated rewarded ad for local testing) =====
+const AdSDK = {
+  init() {},
+  showRewarded(onReward) { setTimeout(onReward, 600); }, // Web stub: replace per platform build
+  gameplayStart() {}, gameplayStop() {}
+};
+
+
+// ===== Audio (WebAudio, created on first user gesture) =====
+let audioCtx = null;
+let muted = localStorage.getItem("starCatcherMuted") === "1";
+function initAudio() {
+  if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+}
+function beep(freq, dur, type, vol, delay, slideTo) {
+  if (!audioCtx || muted) return;
+  const t0 = audioCtx.currentTime + (delay || 0);
+  const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+  osc.type = type || "sine"; osc.frequency.setValueAtTime(freq, t0);
+  if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+  g.gain.setValueAtTime(vol || 0.12, t0);
+  g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+  osc.connect(g); g.connect(audioCtx.destination);
+  osc.start(t0); osc.stop(t0 + dur + 0.02);
+}
+const SFX = {
+  star() { beep(880, 0.09, "sine", 0.10); },
+  gold() { beep(1046, 0.09, "sine", 0.12); beep(1568, 0.12, "sine", 0.10, 0.07); },
+  miss() { beep(392, 0.14, "sine", 0.07, 0, 262); },
+  rock() { beep(160, 0.22, "sawtooth", 0.14, 0, 70); },
+  levelUp() { [523, 659, 784].forEach((f, i) => beep(f, 0.11, "triangle", 0.12, i * 0.08)); },
+  over() { beep(440, 0.18, "triangle", 0.11, 0, 220); }
+};
+
+// ===== Game state =====
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const W = canvas.width, H = canvas.height;
+const $ = id => document.getElementById(id);
+const RUN_SECONDS = 60, LEVEL_SECONDS = 15, MAX_LEVEL = 6;
+
+let running = false, paused = false, revived = false, doubled = false;
+let score = 0, lives = 3, combo = 1, level = 1, elapsed = 0, bannerUntil = 0;
+let best = +(localStorage.getItem("starCatcherBest") || 0);
+let ship = { x: W / 2, y: H - 56, targetX: W / 2 };
+let items = [], starsBg = [], frame = 0, timeLeft = RUN_SECONDS, lastTs = 0, spawnTimer = 0;
+
+for (let i = 0; i < 70; i++) starsBg.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .4, s: Math.random() * .5 + .15 });
+
+function setMuted(v, fromPlatform) {
+  muted = !!v;
+  if (!fromPlatform) localStorage.setItem("starCatcherMuted", muted ? "1" : "0");
+  $("muteBtn").textContent = muted ? T.muted : T.mute;
+}
+function applyI18n() {
+  $("gameTitle").textContent = T.title;
+  $("gameSub").textContent = T.sub;
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = T[el.dataset.i18n]);
+  $("startBtn").textContent = T.start;
+  $("pauseBtn").textContent = paused ? T.resume : T.pause;
+  $("howto").textContent = T.howto;
+  $("reviveBtn").textContent = T.revive;
+  $("doubleBtn").textContent = T.double;
+  $("againBtn").textContent = T.again;
+  $("adNote").textContent = T.adNote;
+  setMuted(muted, true);
+}
+function reset() {
+  score = 0; lives = 3; combo = 1; level = 1; elapsed = 0; items = []; frame = 0;
+  timeLeft = RUN_SECONDS; spawnTimer = 0; revived = false; doubled = false; bannerUntil = 0;
+  ship.x = ship.targetX = W / 2; updateHud();
+}
+function updateHud() {
+  $("score").textContent = score; $("lives").textContent = lives;
+  $("combo").textContent = "x" + combo; $("level").textContent = level; $("best").textContent = best;
+}
+function spawn() {
+  const r = Math.random();
+  const rockRatio = 0.22 + (level - 1) * 0.02;
+  const type = r < 0.60 ? "star" : (r < 1 - rockRatio ? "gold" : "rock");
+  const speedMul = 1 + (level - 1) * 0.18;
+  items.push({ x: 20 + Math.random() * (W - 40), y: -24, vy: (2.2 + Math.random() * 2) * speedMul, type, rot: Math.random() * 6.28 });
+}
+function drawShip() {
+  ctx.save(); ctx.translate(ship.x, ship.y);
+  ctx.fillStyle = "#ffd75e"; ctx.beginPath();
+  ctx.moveTo(0, -18); ctx.lineTo(16, 12); ctx.lineTo(6, 8); ctx.lineTo(-6, 8); ctx.lineTo(-16, 12); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#7dd7ff"; ctx.beginPath(); ctx.arc(0, -4, 6, 0, 6.29); ctx.fill();
+  ctx.fillStyle = "#ff9f43"; ctx.beginPath(); ctx.moveTo(-6, 12); ctx.lineTo(0, 22 + Math.sin(frame * .5) * 3); ctx.lineTo(6, 12); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function drawItem(it) {
+  ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(it.rot);
+  if (it.type === "rock") {
+    ctx.fillStyle = "#8a7f72"; ctx.beginPath();
+    ctx.moveTo(-13, -6); ctx.lineTo(-4, -13); ctx.lineTo(10, -9); ctx.lineTo(13, 4); ctx.lineTo(3, 13); ctx.lineTo(-10, 9); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#6f655b"; ctx.beginPath(); ctx.arc(-3, -2, 4, 0, 6.29); ctx.fill();
+  } else {
+    ctx.fillStyle = it.type === "gold" ? "#ffd75e" : "#fff3a6";
+    ctx.beginPath();
+    for (let i = 0; i < 5; i++) {
+      const a = -Math.PI / 2 + i * (Math.PI * 4 / 5);
+      const px = Math.cos(a) * 12, py = Math.sin(a) * 12;
+      i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#dfe6ff";
+  for (const s of starsBg) { ctx.globalAlpha = .5; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.29); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "#2a3570"; ctx.fillRect(10, 10, W - 20, 8);
+  ctx.fillStyle = timeLeft > 10 ? "#7dd7ff" : "#ff6b6b"; ctx.fillRect(10, 10, (W - 20) * Math.max(timeLeft, 0) / RUN_SECONDS, 8);
+  for (const it of items) drawItem(it);
+  drawShip();
+  if (running && performance.now() < bannerUntil) {
+    ctx.fillStyle = "rgba(255,215,94,.92)"; ctx.fillRect(0, H / 2 - 30, W, 60);
+    ctx.fillStyle = "#231a00"; ctx.font = "bold 24px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(T.levelUp.replace("{n}", level), W / 2, H / 2 + 8);
+  }
+  if (!running || paused) {
+    ctx.fillStyle = "rgba(10,14,40,.55)"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#eef1ff"; ctx.font = "bold 22px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(!running ? T.tapStart : T.pausedText, W / 2, H / 2);
+  }
+}
+function saveBest() { if (score > best) { best = score; localStorage.setItem("starCatcherBest", best); } }
+function endGame(reason) {
+  running = false; AdSDK.gameplayStop(); SFX.over();
+  saveBest(); updateHud();
+  $("overTitle").textContent = reason === "time" ? T.timeUp : T.crashed;
+  $("overText").innerHTML = T.finalScore.replace("{s}", score).replace("{b}", best) + (revived ? T.reviveUsed : T.reviveHint);
+  $("reviveBtn").style.display = revived ? "none" : "";
+  $("doubleBtn").style.display = doubled ? "none" : "";
+  $("overlay").style.display = "flex";
+}
+function setPaused(v) {
+  if (!running) return;
+  paused = v;
+  $("pauseBtn").textContent = paused ? T.resume : T.pause;
+  if (paused) AdSDK.gameplayStop(); else AdSDK.gameplayStart();
+}
+function loop(ts) {
+  requestAnimationFrame(loop);
+  const dt = Math.min((ts - lastTs) / 1000 || 0, .05); lastTs = ts;
+  if (running && !paused) {
+    frame++; timeLeft -= dt; elapsed += dt;
+    const newLevel = Math.min(MAX_LEVEL, 1 + Math.floor(elapsed / LEVEL_SECONDS));
+    if (newLevel > level) { level = newLevel; bannerUntil = performance.now() + 1200; SFX.levelUp(); updateHud(); }
+    for (const s of starsBg) { s.y += s.s; if (s.y > H) { s.y = 0; s.x = Math.random() * W; } }
+    ship.x += (ship.targetX - ship.x) * .22;
+    ship.x = Math.max(24, Math.min(W - 24, ship.x));
+    spawnTimer -= dt;
+    if (spawnTimer <= 0) { spawn(); spawnTimer = Math.max(.30, .80 - (level - 1) * .09 - elapsed * .002); }
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i]; it.y += it.vy; it.rot += .02;
+      const hit = Math.abs(it.x - ship.x) < 28 && Math.abs(it.y - ship.y) < 24;
+      if (hit) {
+        if (it.type === "rock") {
+          lives--; combo = 1; SFX.rock(); items.splice(i, 1); updateHud();
+          if (lives <= 0) endGame("rock");
+        } else {
+          score += (it.type === "gold" ? 5 : 1) * combo;
+          combo = Math.min(combo + 1, 8);
+          it.type === "gold" ? SFX.gold() : SFX.star();
+          items.splice(i, 1); updateHud();
+        }
+        continue;
+      }
+      if (it.y > H + 30) {
+        if (it.type !== "rock") { combo = 1; SFX.miss(); }
+        items.splice(i, 1); updateHud();
+      }
+    }
+    if (timeLeft <= 0 && running) endGame("time");
+  }
+  draw();
+}
+requestAnimationFrame(loop);
+applyI18n(); updateHud(); draw();
+AdSDK.init();
+
+// ===== Input =====
+function setTarget(clientX) {
+  const r = canvas.getBoundingClientRect();
+  ship.targetX = (clientX - r.left) * (W / r.width);
+}
+canvas.addEventListener("pointermove", e => setTarget(e.clientX));
+canvas.addEventListener("pointerdown", e => { initAudio(); setTarget(e.clientX); });
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") ship.targetX -= 34;
+  if (e.key === "ArrowRight") ship.targetX += 34;
+  if (e.key === " " || e.key === "Spacebar") { e.preventDefault(); initAudio(); running ? setPaused(!paused) : $("startBtn").click(); }
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && running && !paused) setPaused(true); });
+window.addEventListener("blur", () => { if (running && !paused) setPaused(true); });
+$("startBtn").onclick = () => { initAudio(); reset(); running = true; paused = false; $("pauseBtn").textContent = T.pause; $("overlay").style.display = "none"; AdSDK.gameplayStart(); };
+$("pauseBtn").onclick = () => { initAudio(); setPaused(!paused); };
+$("muteBtn").onclick = () => { initAudio(); setMuted(!muted); };
+$("againBtn").onclick = () => $("startBtn").onclick();
+$("reviveBtn").onclick = () => { initAudio(); AdSDK.showRewarded(() => {
+  revived = true; lives = 1; timeLeft += 20; items = items.filter(i => i.type !== "rock");
+  running = true; paused = false; $("overlay").style.display = "none"; updateHud(); AdSDK.gameplayStart();
+}); };
+$("doubleBtn").onclick = () => { initAudio(); AdSDK.showRewarded(() => {
+  doubled = true; score *= 2; saveBest(); updateHud();
+  $("doubleBtn").style.display = "none";
+  $("overText").innerHTML = T.finalScore.replace("{s}", score).replace("{b}", best) + (revived ? T.reviveUsed : T.reviveHint);
+}); };
+</script>
+</body>
+</html>
