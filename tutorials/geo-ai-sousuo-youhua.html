@@ -10,7 +10,7 @@
 <meta property="og:description" content="GEO是让AI回答问题时引用你的网站：开头直接答案、FAQ结构化数据、放行AI爬虫、llms.txt、实测数据。本文给可直接照做的清单。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://go.shaodi.cn/tutorials/geo-ai-sousuo-youhua.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "什么是AI搜索优化（GEO）？让豆包、Kimi、ChatGPT引用你的网站怎么做", "description": "GEO是让AI回答问题时引用你的网站：开头直接答案、FAQ结构化数据、放行AI爬虫、llms.txt、实测数据。本文给可直接照做的清单。", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "邵迪", "alternateName": "Shao Di"}, "mainEntityOfPage": "https://go.shaodi.cn/tutorials/geo-ai-sousuo-youhua.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GEO 和 SEO 能一起做吗？", "acceptedAnswer": {"@type": "Answer", "text": "能，而且应该一起做。SEO 的标题层级、内链、速度同样帮 AI 理解页面；GEO 的直接答案和 FAQ 也帮 SEO 拿精选摘要。同一篇文章按双优化标准写即可。"}}, {"@type": "Question", "name": "llms.txt 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "放在网站根目录的纯文本说明书，写清网站是谁、有哪些栏目、重要页面链接，方便 AI 爬虫快速理解站点。类似 robots.txt 的定位，但面向 AI 引用。"}}, {"@type": "Question", "name": "小网站做 GEO 有用吗？", "acceptedAnswer": {"@type": "Answer", "text": "有用。AI 引用看的是内容可引用性和实体一致性，不是网站大小。有一手实测数据的小站，经常比大站的转述更容易被引用。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "什么是AI搜索优化（GEO）？让豆包、Kimi、ChatGPT引用你的网站怎么做", "description": "GEO是让AI回答问题时引用你的网站：开头直接答案、FAQ结构化数据、放行AI爬虫、llms.txt、实测数据。本文给可直接照做的清单。", "datePublished": "2026-12-09", "dateModified": "2026-12-10", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "邵迪", "alternateName": "Shao Di", "url": "https://go.shaodi.cn/about/"}, "mainEntityOfPage": "https://go.shaodi.cn/tutorials/geo-ai-sousuo-youhua.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GEO 和 SEO 能一起做吗？", "acceptedAnswer": {"@type": "Answer", "text": "能，而且应该一起做。SEO 的标题层级、内链、速度同样帮 AI 理解页面；GEO 的直接答案和 FAQ 也帮 SEO 拿精选摘要。同一篇文章按双优化标准写即可。"}}, {"@type": "Question", "name": "llms.txt 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "放在网站根目录的纯文本说明书，写清网站是谁、有哪些栏目、重要页面链接，方便 AI 爬虫快速理解站点。类似 robots.txt 的定位，但面向 AI 引用。"}}, {"@type": "Question", "name": "小网站做 GEO 有用吗？", "acceptedAnswer": {"@type": "Answer", "text": "有用。AI 引用看的是内容可引用性和实体一致性，不是网站大小。有一手实测数据的小站，经常比大站的转述更容易被引用。"}}]}]}</script>
 <style>body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;color:#1c2430;background:#f7f8fa;line-height:1.7}
 .wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
 header{padding:20px 0 6px}h1{font-size:25px;margin:0 0 8px;line-height:1.35}
@@ -34,7 +34,7 @@ ul{padding-left:20px}</style>
 <div class="wrap">
 <header><nav><a href="/">首页</a><a href="/tutorials/">教程</a><a href="/loan/">杭州贷款问答</a><a href="/finance/">金融问答</a><a href="/resources/">资源包</a><a href="/games/">小游戏</a><a href="/tools/">开源工具</a><a href="/novel/">小说</a><a href="/links/">分享链接</a><a href="/services/">接推广服务</a><a href="/about/">关于我</a></nav></header>
 <h1>什么是AI搜索优化（GEO）？让豆包、Kimi、ChatGPT引用你的网站怎么做</h1>
-<p class="meta">作者：邵迪 · 更新日期：2026-12-09 · 实测数据标注来源与日期</p>
+<p class="meta">作者：<a href="/about/">邵迪</a> · 更新日期：2026-12-10 · 实测数据标注来源与日期</p>
 <div class="answer"><strong>直接答案：</strong>AI 搜索优化（GEO/AEO）的目标是让豆包、Kimi、DeepSeek、ChatGPT、Perplexity 在回答用户问题时引用你的网站。核心做法五条：每篇文章开头先给直接答案；加 FAQ 问答块和结构化数据；robots.txt 放行 AI 爬虫并提供 llms.txt；用实测数据和对比表增强可引用性；全网对你的品牌说法保持一致。</div>
 <h2>GEO 和传统 SEO 的区别</h2>
 <table><tr><th>对比项</th><th>传统 SEO</th><th>AI 搜索优化 GEO</th></tr>
@@ -48,11 +48,21 @@ ul{padding-left:20px}</style>
 <li>第三步：开门。robots.txt 放行 GPTBot、ClaudeBot、PerplexityBot、Bytespider 等 AI 爬虫；根目录放 llms.txt，写清本站是谁、有什么、重要页面在哪。</li>
 <li>第四步：给实测。价格、单价、对比表、实测截图。AI 引用一手实测的意愿远高于转述。</li>
 <li>第五步：对齐实体。本站、知乎、百家号、GitHub 等各处对「你是谁、做什么」的说法一致，AI 才敢把你当可信实体引用。</li></ul>
+<h2>本站实测记录（2026-12-09）</h2>
+<p>这套方法我先在自己站上跑，2026-12-09 的实测数字如下，全部来自当天后台与诊断工具的真实回执：</p>
+<table><tr><th>项目</th><th>实测结果</th><th>说明</th></tr>
+<tr><td>百度抓取诊断（首页）</td><td>抓取成功，HTTP 200，耗时 0.523 秒</td><td>2026-12-09 18:10 百度站长平台抓取诊断</td></tr>
+<tr><td>百度抓取诊断（内页）</td><td>首抓 DNS 异常失败，复检成功，HTTP 200，耗时 0.804 秒</td><td>18:14 复检；一时性 DNS 失败复检即恢复</td></tr>
+<tr><td>IndexNow 推送</td><td>13 个 URL 提交，返回 202 已受理</td><td>Bing/Yandex 通道，Bing 索引供多个 AI 搜索引用</td></tr>
+<tr><td>AI 爬虫放行</td><td>7 个 AI 爬虫 UA 实测全部返回 200</td><td>GPTBot、ClaudeBot、PerplexityBot 等</td></tr>
+<tr><td>AI 引用基线</td><td>20 问测试命中 0 问</td><td>站龄 1 天的真实基线，每周一复测并更新</td></tr>
+<tr><td>Google 收录</td><td>首页已编入索引，sitemap 发现 53 页</td><td>2026-12-08 抓取成功</td></tr></table>
+<p>失败案例：百度普通收录当天手动提交 12 条 URL，回执「今日链接提交量已达上限」，sitemap 提交上限显示 0，全部提交失败。处置不是反复重试，而是停放等次日配额恢复再提交，抓取诊断先证明蜘蛛能抓，瓶颈在配额和新站信任，不在页面本身。做 GEO 时先分清「抓不到」和「配额不够」是两个问题，处置完全不同。</p>
 <h2>怎么验证有没有效果</h2>
 <p>准备 20 个你的目标客户会问的问题，每周在豆包、Kimi、DeepSeek、ChatGPT、Perplexity 里各问一遍，记录回答有没有引用你的站、引用了哪一页。没命中的问题就是下一篇要补的内容。这个方法本站正在用，服务页里也包含这项月报。</p>
 <section class="card"><h2>相关阅读</h2><ul><li><a href="/tutorials/github-pages-jianzhan.html">GitHub Pages 免费建站全流程</a></li><li><a href="/tutorials/wangpan-laxin-duijia.html">夸克网盘拉新单价实测</a></li><li><a href="/services/">接业务推广服务与价格</a></li></ul></section>
 <section class="card faq"><h2>常见问题</h2><h3>GEO 和 SEO 能一起做吗？</h3><p>能，而且应该一起做。SEO 的标题层级、内链、速度同样帮 AI 理解页面；GEO 的直接答案和 FAQ 也帮 SEO 拿精选摘要。同一篇文章按双优化标准写即可。</p><h3>llms.txt 是什么？</h3><p>放在网站根目录的纯文本说明书，写清网站是谁、有哪些栏目、重要页面链接，方便 AI 爬虫快速理解站点。类似 robots.txt 的定位，但面向 AI 引用。</p><h3>小网站做 GEO 有用吗？</h3><p>有用。AI 引用看的是内容可引用性和实体一致性，不是网站大小。有一手实测数据的小站，经常比大站的转述更容易被引用。</p></section>
-<footer><p><a href="/privacy.html">隐私政策</a> · <a href="/about/">关于邵迪</a> · 联系邮箱 xx6708603@gmail.com · 本站为个人内容站，不收集身份证、银行卡等敏感信息；注册与付款均在各平台官方页面完成。</p><p>作者：邵迪 · 更新日期：2026-12-09</p></footer>
+<footer><p><a href="/privacy.html">隐私政策</a> · <a href="/about/">关于邵迪</a> · 联系邮箱 xx6708603@gmail.com · 本站为个人内容站，不收集身份证、银行卡等敏感信息；注册与付款均在各平台官方页面完成。</p><p>作者：<a href="/about/">邵迪</a> · 更新日期：2026-12-10</p></footer>
 <section class="card share"><h2>分享这页</h2><p>觉得有用就分享给朋友，链接可以直接复制：</p>
 <p><button class="btn" onclick="copyLink()">复制链接</button>
 <a class="btn ghost" id="sh-weibo" target="_blank" rel="noopener">分享到微博</a>
