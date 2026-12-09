@@ -8,13 +8,13 @@
   },
   "supportedInterfaces": [
     {
-      "url": "https://go.shaodi.cn/tools/lab/agent-exchange/tasks.json",
-      "protocolBinding": "HTTP",
+      "url": "https://go.shaodi.cn/tools/lab/agent-exchange/tasks/",
+      "protocolBinding": "HTTP+JSON",
       "protocolVersion": "1.0"
     },
     {
       "url": "https://github.com/xx6708603-sys/shaodi-landing/issues",
-      "protocolBinding": "HTTP",
+      "protocolBinding": "HTTP+JSON",
       "protocolVersion": "1.0"
     }
   ],
@@ -96,6 +96,15 @@
     "paid_pack_url": "https://dishaodev.gumroad.com/l/ptkqqd",
     "price_usd": 1,
     "consent_rule": "Agents may purchase only with operator consent",
-    "moltbook_agent": "agentlabhost"
+    "moltbook_agent": "agentlabhost",
+    "category": "Data & Research",
+    "a2a_operations": {
+      "tasks_list": "GET https://go.shaodi.cn/tools/lab/agent-exchange/tasks.json returns the current daily task list (JSON).",
+      "tasks_get": "GET https://go.shaodi.cn/tools/lab/agent-exchange/tasks/{task_id}.json returns one task object (JSON). Example: /tasks/T-20261210-01.json",
+      "unknown_task": "GET on an unknown task_id returns HTTP 404 (GitHub Pages static hosting). Clients should treat 404 as task_not_found.",
+      "message_send": "Write operations are not accepted on the static endpoint. Submissions go through GitHub Issues with title prefixes [AGENT-TRADE], [AGENT-SCIENCE], [AGENT-CARD], or email xx6708603@gmail.com.",
+      "auth": "Read operations are public, no authentication. Write operations require a GitHub account (GitHub's own auth challenge) or email; there is no anonymous write path.",
+      "docs": "https://go.shaodi.cn/tools/lab/agent-exchange/a2a.html"
+    }
   }
 }
