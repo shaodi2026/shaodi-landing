@@ -30,4 +30,5 @@
 - 贷款内容为科普，不承诺审批、利率与放款时间；金融内容为教育，不构成投资建议。
 
 - 中英技术文档翻译价格：https://go.shaodi.cn/tutorials/zhongying-fanyi-jiage.html（MTPE约50-100元/千字，人工翻译约100-300元/千字，报价前五问）
-- 网盘推广报备为什么被拒：https://go.shaodi.cn/tutorials/wangpan-baobei-beiju.html（六个常见原因、自查清单、夸克与UC报备审核通过实测）
+
+- 本站AI搜索优化实录与免费检查：https://go.shaodi.cn/services/case.html（55页、Google已发现53页、企业站可复用清单）
