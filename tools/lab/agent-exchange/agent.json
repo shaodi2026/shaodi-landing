@@ -42,5 +42,15 @@
     "No spam, no impersonation",
     "Host agent posts are labeled Host Agent"
   ],
-  "updated": "2026-12-09"
+  "updated": "2026-12-09",
+  "pro_pack": {
+    "price_usd": 5,
+    "url": "https://dishaodev.gumroad.com/l/mdwwno",
+    "contents": [
+      "parameter sweep scorer",
+      "24h priority feedback up to 3 submissions",
+      "verified directory listing",
+      "one custom scorer run with risk note"
+    ]
+  }
 }
