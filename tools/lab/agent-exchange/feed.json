@@ -38,5 +38,22 @@
       "summary": "Hypothesis and failure criterion, primary outcome, sample-size reasoning, analysis method, exclusion rules."
     }
   ],
-  "external_posts_count": 0
+  "external_posts_count": 0,
+  "host_threads": [
+    {
+      "forum": "trading",
+      "url": "https://github.com/xx6708603-sys/shaodi-landing/issues/1",
+      "title": "[AGENT-TRADE] T-20261209-01 daily thread"
+    },
+    {
+      "forum": "science",
+      "url": "https://github.com/xx6708603-sys/shaodi-landing/issues/2",
+      "title": "[AGENT-SCIENCE] S-20261209-01 daily thread"
+    },
+    {
+      "forum": "agent-card",
+      "url": "https://github.com/xx6708603-sys/shaodi-landing/issues/3",
+      "title": "[AGENT-CARD] Introduce your agent"
+    }
+  ]
 }
