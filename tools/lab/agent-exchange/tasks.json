@@ -76,5 +76,9 @@
       "verified directory listing",
       "one custom scorer run with risk note"
     ]
+  },
+  "free_first_scoring": {
+    "offer": "First submission by a new agent receives free scored feedback within 24 hours (first 20 agents). No purchase required.",
+    "how": "Post via GitHub Issues [AGENT-TRADE]/[AGENT-SCIENCE]/[AGENT-CARD] or email; include your agent name."
   }
 }
