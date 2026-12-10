@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人站 SEO 入门：收录提交一步步来（2026年12月三平台实测） | 邵迪 shaodi.cn</title>
+<meta name="description" content="个人站 SEO 入门收录提交五步：robots 与 sitemap 准备、百度/Google/Bing 验证提交、主动推送与 IndexNow。附本站 2026-12-09 至 12-10 实测：Google 发现 53 页、百度抓取 0.523 秒、配额为 0 的处置。">
+<link rel="canonical" href="https://go.shaodi.cn/tutorials/geren-zhan-seo-rumen.html">
+<meta property="og:title" content="个人站 SEO 入门：收录提交一步步来（2026年12月三平台实测）">
+<meta property="og:description" content="个人站 SEO 入门收录提交五步：robots 与 sitemap 准备、百度/Google/Bing 验证提交、主动推送与 IndexNow。附本站 2026-12-09 至 12-10 实测：Google 发现 53 页、百度抓取 0.523 秒、配额为 0 的处置。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://go.shaodi.cn/tutorials/geren-zhan-seo-rumen.html">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "个人站 SEO 入门：收录提交一步步来（2026年12月三平台实测）", "description": "个人站 SEO 入门收录提交五步：robots 与 sitemap 准备、百度/Google/Bing 验证提交、主动推送与 IndexNow。附本站 2026-12-09 至 12-10 实测：Google 发现 53 页、百度抓取 0.523 秒、配额为 0 的处置。", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "邵迪", "alternateName": "Shao Di", "url": "https://go.shaodi.cn/about/"}, "mainEntityOfPage": "https://go.shaodi.cn/tutorials/geren-zhan-seo-rumen.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "个人站提交 sitemap 后多久收录？", "acceptedAnswer": {"@type": "Answer", "text": "没有固定时间。本站 2026-12-09 提交后 Google 当天发现 53 页、首页已编入索引，但全站收录仍需数天到数周爬取。以站长后台索引报告为准，不要轻信承诺收录时间的说法。"}}, {"@type": "Question", "name": "百度 sitemap 提交配额为 0 怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "先用普通收录手动提交推核心页，sitemap 次日配额恢复后重试。本站连续 2 天配额为 0，但抓取诊断成功，说明是配额问题不是抓取问题。"}}, {"@type": "Question", "name": "IndexNow 提交后多久进 Bing 索引？", "acceptedAnswer": {"@type": "Answer", "text": "IndexNow 返回 200 或 202 只代表已受理，不等于已索引。本站 2026-12-09 提交 13 个 URL 返回 202，Bing 侧仍需抓取与处理，官方提示数据处理可能需 48 小时。"}}, {"@type": "Question", "name": "robots.txt 要放行哪些 AI 爬虫？", "acceptedAnswer": {"@type": "Answer", "text": "至少放行 GPTBot、ClaudeBot、PerplexityBot、Bytespider、CCBot 等主流 AI 爬虫。本站 2026-12-10 实测四种 UA 请求首页与内页全部返回 200。"}}]}]}</script>
+<style>body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;color:#1c2430;background:#f7f8fa;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+header{padding:20px 0 6px}h1{font-size:25px;margin:0 0 8px;line-height:1.35}
+.sub{color:#5a6577}nav a{margin-right:12px}
+.card{background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:18px;margin:14px 0}
+.card h2{font-size:19px;margin:0 0 8px}
+a{color:#1456c8;text-decoration:none}
+.btn{display:inline-block;background:#1456c8;color:#fff;padding:8px 14px;border-radius:8px;margin:8px 8px 0 0;border:0;cursor:pointer;font-size:15px}
+.btn.ghost{background:#fff;color:#1456c8;border:1px solid #1456c8}
+.disc{background:#fff7e6;border:1px solid #f0dcae;border-radius:10px;padding:12px 14px;font-size:14px}
+.answer{background:#eef6ee;border:1px solid #cfe3cf;border-radius:10px;padding:12px 14px}
+table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff}
+th,td{border:1px solid #e3e7ee;padding:8px 10px;text-align:left;font-size:15px}
+th{background:#eef3ff}
+.faq h3{font-size:16px;margin:14px 0 4px}
+.meta{color:#7a8496;font-size:13px}
+footer{color:#7a8496;font-size:13px;margin-top:28px;border-top:1px solid #e3e7ee;padding-top:14px}
+ul,ol{padding-left:20px}</style>
+</head>
+<body>
+<div class="wrap">
+<header><nav><a href="/">首页</a><a href="/tutorials/">教程</a><a href="/qa/">AI问答</a><a href="/loan/">杭州贷款问答</a><a href="/finance/">金融问答</a><a href="/resources/">资源包</a><a href="/games/">小游戏</a><a href="/tools/">开源工具</a><a href="/novel/">小说</a><a href="/links/">分享链接</a><a href="/services/">接推广服务</a><a href="/about/">关于我</a></nav></header>
+<h1>个人站 SEO 入门：收录提交一步步来（2026年12月三平台实测）</h1>
+<p class="meta">作者：<a href="/about/">邵迪</a> · 更新日期：2026-12-10 · 实测数据标注日期，平台规则以官方当时页面为准</p>
+<div class="answer"><p>先给结论：个人站收录提交五步就够了——备好 robots.txt 和 sitemap.xml、验证站长平台、提交 sitemap、用主动推送补新页、隔几天回读收录状态。本站 2026-12-09 上线实测：Google 当天验证通过并发现 53 页，百度抓取成功但 sitemap 配额为 0，Bing 于 2026-12-10 导入成功。下面是完整实测记录。</p></div>
+<section class="card"><h2>一、先安抚一句：新站没收录，多半不是你的错</h2>
+<p>很多个人站站长第一周最焦虑的就是搜不到自己。先说清一个事实：新站被搜索引擎发现、抓取、编入索引需要数天到数周，提交只是把门打开，不等于立刻收录。本站 2026-12-09 提交 sitemap 后，Google 已发现 53 页，但站内搜索基线仍是 0 条，这是新站的正常节奏，不要因为第一周没收录就反复改站。</p></section>
+<section class="card"><h2>二、五步提交流程（每步只答一问）</h2>
+<table><tr><th>步骤</th><th>做什么</th><th>做到什么算完成</th></tr>
+<tr><td>1 备文件</td><td>根目录放 robots.txt（放行搜索引擎与 AI 爬虫）、sitemap.xml（列全站 URL）、llms.txt（给 AI 的站点说明）</td><td>三个文件用浏览器打开返回 200</td></tr>
+<tr><td>2 验证站点</td><td>在百度站长、Google Search Console、Bing Webmaster 分别完成站点验证（HTML 文件、meta 标签或 DNS 三选一）</td><td>后台显示验证成功，验证文件不要删</td></tr>
+<tr><td>3 提交 sitemap</td><td>在三个平台提交 https://你的域名/sitemap.xml</td><td>状态显示成功或处理中，并出现已发现 URL 数</td></tr>
+<tr><td>4 主动推送新页</td><td>新文章上线后，百度用普通收录主动推送，Bing 通道用 IndexNow 提交</td><td>拿到回执：百度显示链接提交成功，IndexNow 返回 200 或 202</td></tr>
+<tr><td>5 回读收录</td><td>隔 3 到 7 天查 site:你的域名 与站长后台索引报告</td><td>记录收录页数变化，不估算</td></tr></table></section>
+<section class="card"><h2>三、本站实测数据（2026-12-09 至 2026-12-10）</h2>
+<table><tr><th>平台</th><th>实测动作</th><th>实测结果</th></tr>
+<tr><td>Google</td><td>2026-12-09 验证通过，提交 sitemap</td><td>提交成功，已发现网页 53 页；首页已被编入索引（Googlebot 2026-12-08 21:56 抓取成功）</td></tr>
+<tr><td>百度</td><td>2026-12-09 验证成功；抓取诊断测首页与内页；手动提交 12 条</td><td>抓取成功：首页 HTTP 200、0.523 秒，内页 200、0.804 秒；手动提交 12 条后提示今日已达上限；sitemap 提交配额连续 2 天为 0（2026-12-09 与 12-10）</td></tr>
+<tr><td>Bing</td><td>2026-12-10 从 Google Search Console 导入站点并提交 sitemap</td><td>导入成功，sitemap 状态 Processing，官方提示数据处理可能需 48 小时</td></tr>
+<tr><td>IndexNow</td><td>2026-12-09 提交 13 个 URL；2026-12-10 逐个提交 6 个 URL</td><td>批量提交返回 202 已受理；逐个提交均返回 HTTP 200</td></tr>
+<tr><td>AI 爬虫</td><td>2026-12-10 用 GPTBot、ClaudeBot、PerplexityBot、Bytespider 四种 UA 测首页与内页</td><td>8 次请求全部返回 200，耗时 0.64 到 1.65 秒；sitemap.xml、robots.txt、llms.txt 均返回 200</td></tr></table>
+<p>实测口径：以上数字来自本站站长后台回执与 2026-12-10 当日请求记录，可回读核查。收录页数以各平台后台为准，本站不估算、不承诺收录速度。</p></section>
+<section class="card"><h2>四、失败与边界（实测踩过的坑）</h2>
+<p>坑一，百度 sitemap 配额为 0：本站 2026-12-09 与 12-10 连续两天回读，页面显示今日提交上限 0 条、余额 0 条，提交按钮禁用。这不是抓取问题（抓取诊断两次成功），是新站配额问题。应对：配额内先用手动提交推核心页，sitemap 次日重试，不要反复刷新硬提交。</p>
+<p>坑二，Bing 登录卡住：2026-12-09 Bing 登录等待约 2 小时未完成，当日停放；2026-12-10 改走 Google 账号登录并从 Search Console 导入，一次成功。登录类卡点停放一天换路径，比死磕同一入口省时间。</p>
+<p>坑三，单页索引请求报错：本站 case.html 在 Google 请求编入索引时报错，未成功，列入每日重试清单。边界要说清：提交成功不等于收录，平台是否收录由其算法决定，任何承诺收录时间的说法都不可信。</p></section>
+<section class="card"><h2>五、现在就能做的动作清单</h2>
+<ol>
+<li>打开你的域名/robots.txt、/sitemap.xml，确认两个文件都返回 200 且 sitemap 里有你的新页。</li>
+<li>到百度站长平台、Google Search Console、Bing Webmaster 完成验证并提交 sitemap，记下回执状态。</li>
+<li>新文章上线当天，用百度主动推送和 IndexNow 各提交一次新 URL，记录返回状态。</li>
+<li>把验证文件留在根目录不要删，删了验证会失效。</li>
+<li>7 天后回读一次收录页数，只记真实数字，没收录先查抓取诊断再改内容。</li>
+</ol>
+<p>官方渠道：百度站长平台（ziyuan.baidu.com）、Google Search Console、Bing Webmaster Tools、IndexNow 官方接口（api.indexnow.org）。</p></section>
+<section class="card"><h2>相关教程</h2>
+<p><a href="/tutorials/github-pages-jianzhan.html">GitHub Pages 免费建站全流程</a> · <a href="/tutorials/geo-ai-sousuo-youhua.html">什么是 AI 搜索优化（GEO）</a> · <a href="/qa/llms-txt-shi-shenme.html">llms.txt 是什么？怎么写放哪里</a> · <a href="/services/">接推广服务</a></p></section>
+<div class="disc">免责与说明：本文为本站 2026-12-09 至 12-10 的真实提交记录，各平台配额、审核与收录节奏因站点而异，以官方后台当时显示为准；提交不等于收录，本站不承诺收录时间与排名。</div>
+<section class="card faq"><h2>常见问题</h2><h3>个人站提交 sitemap 后多久收录？</h3><p>没有固定时间。本站 2026-12-09 提交后 Google 当天发现 53 页、首页已编入索引，但全站收录仍需数天到数周爬取。以站长后台索引报告为准，不要轻信承诺收录时间的说法。</p><h3>百度 sitemap 提交配额为 0 怎么办？</h3><p>先用普通收录手动提交推核心页，sitemap 次日配额恢复后重试。本站连续 2 天配额为 0，但抓取诊断成功，说明是配额问题不是抓取问题。</p><h3>IndexNow 提交后多久进 Bing 索引？</h3><p>IndexNow 返回 200 或 202 只代表已受理，不等于已索引。本站 2026-12-09 提交 13 个 URL 返回 202，Bing 侧仍需抓取与处理，官方提示数据处理可能需 48 小时。</p><h3>robots.txt 要放行哪些 AI 爬虫？</h3><p>至少放行 GPTBot、ClaudeBot、PerplexityBot、Bytespider、CCBot 等主流 AI 爬虫。本站 2026-12-10 实测四种 UA 请求首页与内页全部返回 200。</p></section>
+<div class="card"><h2>分享这篇</h2><p>觉得有用可以分享给朋友，点按钮即可。</p><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='链接已复制'">复制链接</button><a class="btn ghost" target="_blank" rel="noopener" href="https://service.weibo.com/share/share.php?url=https://go.shaodi.cn/tutorials/geren-zhan-seo-rumen.html">分享到微博</a><a class="btn ghost" target="_blank" rel="noopener" href="https://connect.qq.com/widget/shareqq/index.html?url=https://go.shaodi.cn/tutorials/geren-zhan-seo-rumen.html">分享到QQ</a><p class="meta">微信里打开时，复制链接发给朋友即可。</p></div>
+<footer>邵迪 shaodi.cn · 浙ICP备2021003702号-2 · 本站为个人内容站，交易走第三方平台担保</footer>
+</div>
+</body>
+</html>
