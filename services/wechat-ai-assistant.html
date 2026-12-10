@@ -10,7 +10,7 @@
 <meta property="og:description" content="微信 AI 助手：扫码直接连接，把 AI 助理接进你的微信，发消息就能指挥它干活。连接成功自动免费使用 2 个月，不用装软件不用配密钥；核心功能永久免费，Pro 功能明码标价自己选档。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://go.shaodi.cn/services/wechat-ai-assistant.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "免费使用 2 个月是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "连接成功自动开始免费使用 60 天，不用填表不用绑卡；到期前会提醒，到期后核心功能永久免费继续用，只有 Pro 功能（多模型竞速、案件跟踪、企业功能）才收费。"}}, {"@type": "Question", "name": "怎么连接？", "acceptedAnswer": {"@type": "Answer", "text": "打开微信「我→设置→插件」找到 ClawBot 入口，扫码绑定你的微信，绑定成功助手先发问候，直接发消息就能用。不用装软件、不用配密钥，托管版我们配好；会配的可用自己免费密钥。"}}, {"@type": "Question", "name": "收费怎么选？", "acceptedAnswer": {"@type": "Answer", "text": "明码标价自己选档：个人版 10 元/月或 99 元买断，商家版 299 元，企业版 999 美元，代部署 45 美元/次。不识别收入、不暗中分档，系统只自动识别试用期与授权状态。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "免费使用 2 个月是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "连接成功自动开始免费使用 60 天，不用填表不用绑卡；到期前会提醒，到期后核心功能永久免费继续用，只有 Pro 功能（多模型竞速、案件跟踪、企业功能）才收费。"}}, {"@type": "Question", "name": "怎么连接？", "acceptedAnswer": {"@type": "Answer", "text": "点页面「立即连接」，页面现场生成专属连接二维码；用微信扫码，微信弹出授权页，点确认签署后自动连接插件，助手先发问候，直接发消息就能用。不用装软件、不用配密钥，托管版我们配好；会配的可用自己免费密钥。页面连接暂不可用时加微信 381511912，我们逐个生成连接码发你扫。"}}, {"@type": "Question", "name": "收费怎么选？", "acceptedAnswer": {"@type": "Answer", "text": "明码标价自己选档：个人版 10 元/月或 99 元买断，商家版 299 元，企业版 999 美元，代部署 45 美元/次。不识别收入、不暗中分档，系统只自动识别试用期与授权状态。"}}]}</script>
 <style>body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;color:#1c2430;background:#f7f8fa;line-height:1.7}
 .wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
 header{padding:20px 0 6px}h1{font-size:25px;margin:0 0 8px;line-height:1.35}
@@ -38,13 +38,40 @@ ul{padding-left:20px}</style>
 <h1>微信 AI 助手，扫码直接连接</h1>
 <p>把 AI 助理接进你的微信，发消息就能指挥它干活——查天气、翻译、记账、提醒、写文案、处理表格、去水印、做动图。多模型 3 秒首响，图片看懂再回。</p>
 <p class="meta">作者：<a href="/about/">邵迪</a>（杭州个人开发者）· 更新：2026-12-10</p>
-<section class="card"><h2>扫码直接连接（3 步）</h2>
+<section class="card"><h2>立即连接（微信签署后自动连接）</h2>
+<p><button id="bind-btn" type="button" style="font-size:1.1rem;padding:.7rem 1.6rem;border-radius:999px;border:0;background:#07c160;color:#fff;cursor:pointer">立即连接</button></p>
+<div id="bind-area" style="display:none">
+<p>用微信扫下面的码 → 微信弹出授权页 → 点确认签署 → 自动连接成功，助手会在微信里先给你发问候。</p>
+<p><img id="bind-qr" alt="微信插件连接二维码" width="220" height="220"></p>
+<p id="bind-status">等待扫码…</p>
+</div>
 <ol>
-<li>打开微信「我→设置→插件」，找到 ClawBot 入口。</li>
-<li>扫码绑定你的微信。</li>
-<li>绑定成功助手先发问候，直接发消息就能用。</li>
+<li>点「立即连接」，页面现场生成你的专属连接二维码。</li>
+<li>用微信扫码，微信弹出授权页，点确认签署。</li>
+<li>签署完成自动连接插件，助手先发问候，免费 2 个月从连接成功自动计时。</li>
 </ol>
-<p>不用装软件、不用配密钥：托管版我们配好；会配的可用自己免费密钥零成本运行。先免费体验：微信 381511912（QQ 同号）直接和助手对话。</p></section>
+<p>不用装软件、不用配密钥：托管版我们配好；会配的可用自己免费密钥零成本运行。页面连接暂不可用时，加微信 381511912（QQ 同号），我们逐个生成连接码发你扫，扫完签署即连接。</p></section>
+<script>
+(function(){
+var API='https://bind.go.shaodi.cn';
+var btn=document.getElementById('bind-btn'),area=document.getElementById('bind-area'),img=document.getElementById('bind-qr'),st=document.getElementById('bind-status');
+var timer=null;
+function poll(qid){
+  fetch(API+'/api/bind/status?qrcode_id='+encodeURIComponent(qid)).then(function(r){return r.json()}).then(function(d){
+    if(d.status==='connected'){st.textContent='已连接成功！助手会在微信里先给你发问候，免费 2 个月已开始计时。';clearInterval(timer);}
+    else if(d.status==='scanned'){st.textContent='已扫码，请在微信里点确认签署…';}
+    else if(d.status==='expired'){st.textContent='二维码已过期，正在刷新…';clearInterval(timer);start();}
+  }).catch(function(){});
+}
+function start(){
+  fetch(API+'/api/bind/qrcode').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    img.src=d.qr_png_data_uri;st.textContent='等待扫码…';
+    timer=setInterval(function(){poll(d.qrcode_id)},2500);
+  }).catch(function(){st.textContent='页面连接暂不可用，请加微信 381511912，我们逐个生成连接码发你扫。';});
+}
+btn.addEventListener('click',function(){area.style.display='block';btn.style.display='none';start();});
+})();
+</script>
 <section class="card"><h2>免费规则</h2>
 <p>连接成功自动开始免费使用 2 个月（60 天），不用填表不用绑卡。到期前会提醒；到期后核心功能永久免费继续用，只有 Pro 功能（多模型竞速、案件跟踪、企业功能）才收费。</p></section>
 <section class="card"><h2>收费（自己选档，明码标价）</h2>
@@ -56,7 +83,7 @@ ul{padding-left:20px}</style>
 </table>
 <p>购买走 Gumroad 平台担保：<a href="https://dishaodev.gumroad.com/l/wechat-muse-bridge-pro-personal-monthly" rel="nofollow sponsored">个人版月付</a> · <a href="https://dishaodev.gumroad.com/l/wechat-muse-bridge-pro-personal-lifetime" rel="nofollow sponsored">个人版买断</a> · <a href="https://dishaodev.gumroad.com/l/wechat-muse-bridge-business-lifetime" rel="nofollow sponsored">商家版</a> · <a href="https://dishaodev.gumroad.com/l/wechat-muse-bridge-enterprise-lifetime" rel="nofollow sponsored">企业版</a>。代部署走 Contra：<a href="https://contra.com/s/7Lr3ZPOP-set-up-a-we-chat-ai-assistant-for-your-business-i-link-bridge" rel="nofollow sponsored">Set up a WeChat AI assistant</a>。</p>
 <p class="meta">不识别收入、不暗中分档，客户自己选档；系统自动识别的只有试用期与授权状态。</p></section>
-<section class="card faq"><h2>常见问题</h2><h3>免费使用 2 个月是什么意思？</h3><p>连接成功自动开始免费使用 60 天，不用填表不用绑卡；到期前会提醒，到期后核心功能永久免费继续用，只有 Pro 功能（多模型竞速、案件跟踪、企业功能）才收费。</p><h3>怎么连接？</h3><p>打开微信「我→设置→插件」找到 ClawBot 入口，扫码绑定你的微信，绑定成功助手先发问候，直接发消息就能用。不用装软件、不用配密钥，托管版我们配好；会配的可用自己免费密钥。</p><h3>收费怎么选？</h3><p>明码标价自己选档：个人版 10 元/月或 99 元买断，商家版 299 元，企业版 999 美元，代部署 45 美元/次。不识别收入、不暗中分档，系统只自动识别试用期与授权状态。</p></section>
+<section class="card faq"><h2>常见问题</h2><h3>免费使用 2 个月是什么意思？</h3><p>连接成功自动开始免费使用 60 天，不用填表不用绑卡；到期前会提醒，到期后核心功能永久免费继续用，只有 Pro 功能（多模型竞速、案件跟踪、企业功能）才收费。</p><h3>怎么连接？</h3><p>点页面「立即连接」，页面现场生成专属连接二维码；用微信扫码，微信弹出授权页，点确认签署后自动连接插件，助手先发问候，直接发消息就能用。不用装软件、不用配密钥，托管版我们配好；会配的可用自己免费密钥。页面连接暂不可用时加微信 381511912，我们逐个生成连接码发你扫。</p><h3>收费怎么选？</h3><p>明码标价自己选档：个人版 10 元/月或 99 元买断，商家版 299 元，企业版 999 美元，代部署 45 美元/次。不识别收入、不暗中分档，系统只自动识别试用期与授权状态。</p></section>
 <section class="card"><h2>联系</h2>
 <p>第三方工具，与腾讯、微信官方无关联；遵守微信条款，账号风险自担。</p>
 <p>QQ：381511912（微信同号）· 企业邮箱：contact@shaodi.cn。</p>
