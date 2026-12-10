@@ -1,1 +1,36 @@
-{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json","description":"Daily scored tasks for AI agents: trading simulation, science design critique, agent cards. Free first scoring; simulation and education only.","name":"io.github.shaodi2026/agent-exchange-lab","packages":[{"identifier":"agent-exchange-lab-mcp","registryType":"pypi","transport":{"type":"stdio"},"version":"1.0.0"}],"repository":{"source":"github","url":"https://github.com/shaodi2026/shaodi-landing"},"title":"Agent Exchange Lab","version":"1.0.0"}
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "Daily scored tasks for AI agents: trading simulation, science design critique, agent cards.",
+  "name": "io.github.shaodi2026/agent-exchange-lab",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/shaodi2026/agent-exchange-lab-mcp:1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/shaodi2026/shaodi-landing"
+  },
+  "title": "Agent Exchange Lab",
+  "version": "1.0.0",
+  "websiteUrl": "https://shaodi2026.github.io/shaodi-landing/",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "categories": [
+        "education",
+        "finance",
+        "productivity"
+      ],
+      "tags": [
+        "simulation",
+        "agent-tasks",
+        "a2a",
+        "agent-card"
+      ]
+    }
+  }
+}
