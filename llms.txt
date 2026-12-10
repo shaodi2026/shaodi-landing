@@ -32,7 +32,7 @@
 - 企业邮箱：contact@shaodi.cn
 - QQ 邮箱：381511912@qq.com
 - 邵迪介绍：https://go.shaodi.cn/about/（杭州、长三角服务、全部业务与联系方式）
-- Fiverr：https://www.fiverr.com/dishaodev
+- Contra（海外接单）：https://contra.com/dishaodev/work
 - GitHub：https://github.com/shaodi2026
 
 ## 说明
