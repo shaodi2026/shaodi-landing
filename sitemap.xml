@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
  <url><loc>https://go.shaodi.cn/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
- <url><loc>https://go.shaodi.cn/about/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/about/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
  <url><loc>https://go.shaodi.cn/finance/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
  <url><loc>https://go.shaodi.cn/finance/grid-dca-huice.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
  <url><loc>https://go.shaodi.cn/finance/licai-rumen.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -75,4 +75,11 @@
  <url><loc>https://go.shaodi.cn/qa/llms-txt-shi-shenme.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
  <url><loc>https://go.shaodi.cn/en/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
  <url><loc>https://go.shaodi.cn/en/how-to-get-cited-by-chatgpt.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/services/metal-recycling.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/services/family-private-services.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/services/errand-services.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/services/loan-consulting.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/services/finance-consulting.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/services/wealth-education.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/services/software-testing.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
