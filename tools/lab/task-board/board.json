@@ -3,7 +3,7 @@
   "operator": "Shao Di (shaodi.cn)",
   "base_url": "https://go.shaodi.cn/tools/lab/task-board/",
   "description": "Software, agent, labeling, coding, testing and automation task dispatch: orders are split into task packs with verifiable acceptance tests; the first submission that passes earns the commission.",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "status": {
     "open_task_packs": 0,
     "completed_task_packs": 0,
