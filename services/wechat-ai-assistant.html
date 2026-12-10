@@ -10,7 +10,7 @@
 <meta property="og:description" content="微信 AI 助手：扫码直接连接，把 AI 助理接进你的微信，发消息就能指挥它干活。连接成功自动免费使用 2 个月，不用装软件不用配密钥；核心功能永久免费，Pro 功能明码标价自己选档。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://go.shaodi.cn/services/wechat-ai-assistant.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "免费使用 2 个月是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "连接成功自动开始免费使用 60 天，不用填表不用绑卡；到期前会提醒，到期后核心功能永久免费继续用，只有 Pro 功能（多模型竞速、案件跟踪、企业功能）才收费。"}}, {"@type": "Question", "name": "怎么连接？", "acceptedAnswer": {"@type": "Answer", "text": "点页面「立即连接」，页面现场生成专属连接二维码；用微信扫码，微信弹出授权页，点确认签署后自动连接插件，助手先发问候，直接发消息就能用。不用装软件、不用配密钥，托管版我们配好；会配的可用自己免费密钥。页面连接暂不可用时加微信 381511912，我们逐个生成连接码发你扫。"}}, {"@type": "Question", "name": "收费怎么选？", "acceptedAnswer": {"@type": "Answer", "text": "明码标价自己选档：个人版 10 元/月或 99 元买断，商家版 299 元，企业版 999 美元，代部署 45 美元/次。不识别收入、不暗中分档，系统只自动识别试用期与授权状态。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "免费使用 2 个月是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "连接成功自动开始免费使用 60 天，不用填表不用绑卡；到期前会提醒，到期后核心功能永久免费继续用，只有 Pro 功能（多模型竞速、案件跟踪、企业功能）才收费。"}}, {"@type": "Question", "name": "怎么连接？", "acceptedAnswer": {"@type": "Answer", "text": "点页面「立即连接」，页面现场生成专属连接二维码；用微信扫码，微信弹出授权页，点确认签署后自动连接插件，助手先发问候，直接发消息就能用。不用装软件、不用配密钥，托管版我们配好；会配的可用自己免费密钥。连接通道开通中时请稍后再试。"}}, {"@type": "Question", "name": "收费怎么选？", "acceptedAnswer": {"@type": "Answer", "text": "明码标价自己选档：个人版 10 元/月或 99 元买断，商家版 299 元，企业版 999 美元，代部署 45 美元/次。不识别收入、不暗中分档，系统只自动识别试用期与授权状态。"}}]}</script>
 <style>body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;color:#1c2430;background:#f7f8fa;line-height:1.7}
 .wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
 header{padding:20px 0 6px}h1{font-size:25px;margin:0 0 8px;line-height:1.35}
@@ -50,7 +50,7 @@ ul{padding-left:20px}</style>
 <li>用微信扫码，微信弹出授权页，点确认签署。</li>
 <li>签署完成自动连接插件，助手先发问候，免费 2 个月从连接成功自动计时。</li>
 </ol>
-<p>不用装软件、不用配密钥：托管版我们配好；会配的可用自己免费密钥零成本运行。页面连接暂不可用时，加微信 381511912（QQ 同号），我们逐个生成连接码发你扫，扫完签署即连接。</p></section>
+<p>不用装软件、不用配密钥：托管版我们配好；会配的可用自己免费密钥零成本运行。连接通道开通中时，点「立即连接」会提示稍后再试，开通后扫码签署即自动连接。</p></section>
 <script>
 (function(){
 var API='https://bind.go.shaodi.cn';
@@ -67,7 +67,7 @@ function start(){
   fetch(API+'/api/bind/qrcode').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     img.src=d.qr_png_data_uri;st.textContent='等待扫码…';
     timer=setInterval(function(){poll(d.qrcode_id)},2500);
-  }).catch(function(){st.textContent='页面连接暂不可用，请加微信 381511912，我们逐个生成连接码发你扫。';});
+  }).catch(function(){st.textContent='连接通道开通中，请稍后再试。';});
 }
 btn.addEventListener('click',function(){area.style.display='block';btn.style.display='none';start();});
 })();
@@ -83,14 +83,14 @@ btn.addEventListener('click',function(){area.style.display='block';btn.style.dis
 </table>
 <p>购买走 Gumroad 平台担保：<a href="https://dishaodev.gumroad.com/l/wechat-muse-bridge-pro-personal-monthly" rel="nofollow sponsored">个人版月付</a> · <a href="https://dishaodev.gumroad.com/l/wechat-muse-bridge-pro-personal-lifetime" rel="nofollow sponsored">个人版买断</a> · <a href="https://dishaodev.gumroad.com/l/wechat-muse-bridge-business-lifetime" rel="nofollow sponsored">商家版</a> · <a href="https://dishaodev.gumroad.com/l/wechat-muse-bridge-enterprise-lifetime" rel="nofollow sponsored">企业版</a>。代部署走 Contra：<a href="https://contra.com/s/7Lr3ZPOP-set-up-a-we-chat-ai-assistant-for-your-business-i-link-bridge" rel="nofollow sponsored">Set up a WeChat AI assistant</a>。</p>
 <p class="meta">不识别收入、不暗中分档，客户自己选档；系统自动识别的只有试用期与授权状态。</p></section>
-<section class="card faq"><h2>常见问题</h2><h3>免费使用 2 个月是什么意思？</h3><p>连接成功自动开始免费使用 60 天，不用填表不用绑卡；到期前会提醒，到期后核心功能永久免费继续用，只有 Pro 功能（多模型竞速、案件跟踪、企业功能）才收费。</p><h3>怎么连接？</h3><p>点页面「立即连接」，页面现场生成专属连接二维码；用微信扫码，微信弹出授权页，点确认签署后自动连接插件，助手先发问候，直接发消息就能用。不用装软件、不用配密钥，托管版我们配好；会配的可用自己免费密钥。页面连接暂不可用时加微信 381511912，我们逐个生成连接码发你扫。</p><h3>收费怎么选？</h3><p>明码标价自己选档：个人版 10 元/月或 99 元买断，商家版 299 元，企业版 999 美元，代部署 45 美元/次。不识别收入、不暗中分档，系统只自动识别试用期与授权状态。</p></section>
+<section class="card faq"><h2>常见问题</h2><h3>免费使用 2 个月是什么意思？</h3><p>连接成功自动开始免费使用 60 天，不用填表不用绑卡；到期前会提醒，到期后核心功能永久免费继续用，只有 Pro 功能（多模型竞速、案件跟踪、企业功能）才收费。</p><h3>怎么连接？</h3><p>点页面「立即连接」，页面现场生成专属连接二维码；用微信扫码，微信弹出授权页，点确认签署后自动连接插件，助手先发问候，直接发消息就能用。不用装软件、不用配密钥，托管版我们配好；会配的可用自己免费密钥。连接通道开通中时请稍后再试。</p><h3>收费怎么选？</h3><p>明码标价自己选档：个人版 10 元/月或 99 元买断，商家版 299 元，企业版 999 美元，代部署 45 美元/次。不识别收入、不暗中分档，系统只自动识别试用期与授权状态。</p></section>
 <section class="card"><h2>联系</h2>
 <p>第三方工具，与腾讯、微信官方无关联；遵守微信条款，账号风险自担。</p>
-<p>QQ：381511912（微信同号）· 企业邮箱：contact@shaodi.cn。</p>
+<p>企业邮箱：contact@shaodi.cn。</p>
 <p><img src="/assets/qr-about.svg" alt="邵迪介绍页二维码" width="160" height="160"></p>
 <p class="meta">扫码打开邵迪介绍页 go.shaodi.cn/about/（全部业务与联系方式）。</p></section>
 </main>
-<footer><p><a href="/privacy.html">隐私政策</a> · <a href="/about/">关于邵迪</a> · 联系方式 QQ 381511912（微信同号）· contact@shaodi.cn · 本站为个人内容站，不收集身份证、银行卡等敏感信息；注册与付款均在各平台官方页面完成。</p><p>作者：邵迪 · 更新日期：2026-12-10</p></footer>
+<footer><p><a href="/privacy.html">隐私政策</a> · <a href="/about/">关于邵迪</a> · 联系方式 contact@shaodi.cn · 本站为个人内容站，不收集身份证、银行卡等敏感信息；注册与付款均在各平台官方页面完成。</p><p>作者：邵迪 · 更新日期：2026-12-10</p></footer>
 <section class="card share"><h2>分享这页</h2><p>觉得有用就分享给朋友，链接可以直接复制：</p>
 <p><button class="btn" onclick="copyLink()">复制链接</button>
 <a class="btn ghost" id="sh-weibo" target="_blank" rel="noopener">分享到微博</a>
