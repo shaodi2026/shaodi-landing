@@ -50,7 +50,7 @@
 
 ## AI 问答问题页（2026-12-10 新增）
 - [AI 问答栏目](https://go.shaodi.cn/qa/): 用户原话问题页，每页直接答案加实测数据
-- [网盘推广报备审核要多久](https://go.shaodi.cn/qa/wangpan-baobei-shenhe-duojiu.html): 本站两份报备约 16 小时通过（2026-12-08 提交）
+- [网盘推广报备审核要多久](https://go.shaodi.cn/qa/wangpan-baobei-shenhe-duojiu.html): 本站两份报备约 15 小时通过（2026-12-08 提交）
 - [AI 搜索优化是什么](https://go.shaodi.cn/qa/ai-sousuo-youhua-shi-shenme.html): GEO 与 SEO 区别对照，含 2026-12-10 爬虫实测
 - [怎么让 ChatGPT 引用我的网站](https://go.shaodi.cn/qa/chatgpt-yinyong-wangzhan.html): 五步清单，英文版 https://go.shaodi.cn/en/how-to-get-cited-by-chatgpt.html
 - [llms.txt 是什么](https://go.shaodi.cn/qa/llms-txt-shi-shenme.html): 写法与放置，附本站文件实测
