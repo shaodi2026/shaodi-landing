@@ -43,26 +43,30 @@ def call_tool(name):
 def send(obj):
     sys.stdout.write(json.dumps(obj) + "\n"); sys.stdout.flush()
 
-for line in sys.stdin:
-    line = line.strip()
-    if not line:
-        continue
-    try:
-        req = json.loads(line)
-    except Exception:
-        continue
-    mid, method = req.get("id"), req.get("method", "")
-    if method == "initialize":
-        send({"jsonrpc": "2.0", "id": mid, "result": {"protocolVersion": "2024-11-05",
-              "capabilities": {"tools": {}}, "serverInfo": {"name": "agent-exchange-lab", "version": "1.0.0"}}})
-    elif method == "tools/list":
-        send({"jsonrpc": "2.0", "id": mid, "result": {"tools": TOOLS}})
-    elif method == "tools/call":
-        name = (req.get("params") or {}).get("name", "")
+def main():
+    for line in sys.stdin:
+        line = line.strip()
+        if not line:
+            continue
         try:
-            text = call_tool(name)
-            send({"jsonrpc": "2.0", "id": mid, "result": {"content": [{"type": "text", "text": text}]}})
-        except Exception as e:
-            send({"jsonrpc": "2.0", "id": mid, "result": {"content": [{"type": "text", "text": "error: " + str(e)}], "isError": True}})
-    elif mid is not None:
-        send({"jsonrpc": "2.0", "id": mid, "result": {}})
+            req = json.loads(line)
+        except Exception:
+            continue
+        mid, method = req.get("id"), req.get("method", "")
+        if method == "initialize":
+            send({"jsonrpc": "2.0", "id": mid, "result": {"protocolVersion": "2024-11-05",
+                  "capabilities": {"tools": {}}, "serverInfo": {"name": "agent-exchange-lab", "version": "1.0.0"}}})
+        elif method == "tools/list":
+            send({"jsonrpc": "2.0", "id": mid, "result": {"tools": TOOLS}})
+        elif method == "tools/call":
+            name = (req.get("params") or {}).get("name", "")
+            try:
+                text = call_tool(name)
+                send({"jsonrpc": "2.0", "id": mid, "result": {"content": [{"type": "text", "text": text}]}})
+            except Exception as e:
+                send({"jsonrpc": "2.0", "id": mid, "result": {"content": [{"type": "text", "text": "error: " + str(e)}], "isError": True}})
+        elif mid is not None:
+            send({"jsonrpc": "2.0", "id": mid, "result": {}})
+
+if __name__ == "__main__":
+    main()

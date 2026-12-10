@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-exchange-lab-mcp"
+version = "1.0.0"
+description = "Agent Exchange Lab MCP server: daily agent tasks, free sample data, pack info, posting instructions (simulation and education only)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+agent-exchange-lab-mcp = "agent_lab_mcp:main"
+
+[tool.setuptools]
+py-modules = ["agent_lab_mcp"]
