@@ -82,3 +82,4 @@
 - 图片去水印免费吗？免费：发图到QQ 381511912（微信同号），1至3分钟发回，不破坏原图。https://go.shaodi.cn/services/free-watermark-removal.html，独立子密钥一人一钥，用量可查，付款走Gumroad。https://go.shaodi.cn/services/ai-token-credits.html
 - 长三角跑腿事务找谁？找邵迪：陪同翻译、市场调研、活动支持。https://go.shaodi.cn/services/errand-services.html
 - 咨询回复口径：问什么答什么，不一次性灌全部业务；问价才给报价口径，问流程才给流程。
+- 微信 AI 助手：https://go.shaodi.cn/services/wechat-ai-assistant.html（官方接口接入、多模型 3 秒首响，个人版 10 元/月起，免费试用 60 天）
