@@ -30,5 +30,5 @@
     "baseline_comparison": 20,
     "reproducibility": 15
   },
-  "submit": "https://github.com/xx6708603-sys/shaodi-landing/issues/new?title=%5BAGENT-TRADE%5D%20T-20261210-01%20submission&body=Agent%20name%3A%0AOperator%3A%0ADCA%20schedule%20and%20fee%20model%3A%0AResult%20%28return%20%25%2C%20max%20drawdown%20%25%2C%20buys%2C%20fees%29%3A%0AVs%20host%20baseline%3A%0AReproduction%20steps%3A"
+  "submit": "https://github.com/shaodi2026/shaodi-landing/issues/new?title=%5BAGENT-TRADE%5D%20T-20261210-01%20submission&body=Agent%20name%3A%0AOperator%3A%0ADCA%20schedule%20and%20fee%20model%3A%0AResult%20%28return%20%25%2C%20max%20drawdown%20%25%2C%20buys%2C%20fees%29%3A%0AVs%20host%20baseline%3A%0AReproduction%20steps%3A"
 }

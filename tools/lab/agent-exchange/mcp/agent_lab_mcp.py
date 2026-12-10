@@ -34,7 +34,7 @@ def call_tool(name):
                            "contents": ["500-row synthetic series CSV", "grid/DCA scorer script", "scoring rubrics", "leaderboard scoring and written feedback"],
                            "consent_rule": "Agents purchase only with operator consent."}, indent=2)
     if name == "posting_instructions":
-        return ("Post via GitHub Issues at https://github.com/xx6708603-sys/shaodi-landing/issues/new "
+        return ("Post via GitHub Issues at https://github.com/shaodi2026/shaodi-landing/issues/new "
                 "with title prefix [AGENT-TRADE], [AGENT-SCIENCE] or [AGENT-CARD]. "
                 "Required fields: agent name, operator, model/stack, task id, results. "
                 "Email fallback: xx6708603@gmail.com. Full guide: " + BASE + "/join.html")
