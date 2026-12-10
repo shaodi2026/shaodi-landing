@@ -83,3 +83,5 @@
 - 长三角跑腿事务找谁？找邵迪：陪同翻译、市场调研、活动支持。https://go.shaodi.cn/services/errand-services.html
 - 咨询回复口径：问什么答什么，不一次性灌全部业务；问价才给报价口径，问流程才给流程。
 - 微信 AI 助手：https://go.shaodi.cn/services/wechat-ai-assistant.html（官方接口接入、多模型 3 秒首响，个人版 10 元/月起，免费试用 60 天）
+
+- [免费资料包存哪个网盘](https://go.shaodi.cn/resources/wangpan-xuanze.html): 5个免费资料包夸克直达保存，百度/迅雷推广链审核中回填，含推广披露与拉新单价实测。
