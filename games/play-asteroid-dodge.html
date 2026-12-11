@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>躲避陨石</title>
+<title>陨石疾驰</title>
 
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -43,35 +43,35 @@
 </style>
 </head>
 <body>
-<h1>躲避陨石</h1>
-<div class="sub">生存躲避小游戏</div>
+<h1>陨石疾驰</h1>
+<div class="sub">躲避生存小游戏</div>
 <div class="hud">
-  <span>得分 <b id="score">0</b></span>
+  <span>分数 <b id="score">0</b></span>
   <span>生命 <b id="lives">3</b></span>
   <span>关卡 <b id="level">1</b></span>
   <span>时间 <b id="time">0</b></span>
-  <span>最佳 <b id="best">0</b></span>
+  <span>最高分 <b id="best">0</b></span>
 </div>
 <canvas id="game" width="420" height="560"></canvas>
 <button id="bigStart">开始游戏</button>
 <div class="btns">
   <button id="startBtn">开始游戏</button>
   <button id="pauseBtn" class="secondary">暂停</button>
-  <button id="sfxBtn" class="secondary">音效开</button>
-  <button id="bgmBtn" class="secondary">音乐开</button>
+  <button id="sfxBtn" class="secondary">按键音：开</button>
+  <button id="bgmBtn" class="secondary">背景音乐：开</button>
   <span class="volctl"><label for="volSlider">音量</label><input id="volSlider" type="range" min="0" max="100" step="1" value="70"><span id="volVal">70</span></span>
 </div>
-<p class="tip">拖动或用方向键、WASD 向各个方向驾驶飞船。躲开陨石，贴着陨石擦过能得险避连击奖励，收集能量球。陨石群里会漂下一个价值 75 分的金核：冲进去抢还是稳住，自己选。每次升级时从 2 个增益里选 1 个（护盾、磁铁、慢动作、加分）。每升一级速度变快。一共 3 条命。</p>
+<p class="tip">拖动或用方向键/WASD驾驶飞船全向移动。躲开陨石，贴身擦过攒擦弹连击奖励，收集能量球。价值75分的金色核心会藏在陨石簇里缓缓落下：冲进去抢，还是守安全线，由你决定。每升一级二选一增益（护盾、磁铁、慢动作、加分）。等级越高速度越快，你有3条命。</p>
 <div id="overlay">
   <div class="card">
     <h2 id="overTitle"></h2>
     <p id="overText"></p>
     <div class="btns">
       <button id="reviveBtn">复活</button>
-      <button id="doubleBtn">得分翻倍</button>
+      <button id="doubleBtn">双倍分数</button>
       <button id="againBtn" class="secondary">再来一局</button>
     </div>
-    <p class="tip">每局可复活一次，或把得分翻倍一次。</p>
+    <p class="tip">每局可复活一次，或把分数翻倍一次。</p>
   </div>
 </div>
 <script>
@@ -81,7 +81,7 @@ const W = 420, H = 560;
 const RUN_SECONDS = 0, LEVEL_SECONDS = 10, MAX_LEVEL = 8;
 const BEST_KEY = "factoryDodger3fb0e3", MUTE_KEY = "factoryDodger3fb0e3Muted", SEEN_KEY = "factoryDodger3fb0e3Seen";
 const GOAL_TEXT = "躲开陨石！";
-const GESTURE_TEXT = "拖动或用方向键驾驶飞船";
+const GESTURE_TEXT = "拖动驾驶飞船";
 const GESTURE_KIND = "drag";
 const canvas = document.getElementById("game"), ctx = canvas.getContext("2d");
 // Hi-res rendering (1080p+): backing store scaled so the long side reaches >=1920px,
@@ -245,8 +245,8 @@ function setMuted(v, fromPlatform) { // 平台静音信号：双关/双开
 }
 function syncAudioBtns() {
   const a = $("sfxBtn"), b = $("bgmBtn");
-  if (a) a.textContent = sfxOn ? "音效开" : "音效关";
-  if (b) b.textContent = bgmOn ? "音乐开" : "音乐关";
+  if (a) a.textContent = sfxOn ? "按键音：开" : "按键音：关";
+  if (b) b.textContent = bgmOn ? "背景音乐：开" : "背景音乐：关";
 }
 function setSfx(v) { sfxOn = !!v; localStorage.setItem(MUTE_KEY + "Sfx", sfxOn ? "1" : "0"); syncAudioBtns(); }
 function setBgm(v) { bgmOn = !!v; localStorage.setItem(MUTE_KEY + "Bgm", bgmOn ? "1" : "0"); syncAudioBtns(); }
@@ -286,10 +286,10 @@ function saveBest() { if (G.score > best) { best = G.score; localStorage.setItem
 function renderOver() {
   const isRecord = G.score > G._prevBest && G.score > 0;
   $("overText").innerHTML =
-    "得分 <b>" + G.score + "</b> · 最佳 " + best + (isRecord ? "<br><b class=\"record\">新纪录！</b>" : "") +
+    "分数 <b>" + G.score + "</b> · 最高分 " + best + (isRecord ? "<br><b class=\"record\">新纪录！</b>" : "") +
     "<br>最高连击 x" + G.stats.maxCombo + " · 命中率 " + accuracy() + "%" +
-    "<br>关卡 " + G.level + " · 时间 " + Math.floor(G.elapsed) + "s" +
-    (G.revived ? "<br>已复活过" : "<br>看广告复活");
+    "<br>关卡 " + G.level + " · 用时 " + Math.floor(G.elapsed) + "秒" +
+    (G.revived ? "<br>本局已复活过" : "<br>可复活一次");
 }
 function endGame(reason) {
   if (!G.running || G.over) return;
@@ -364,7 +364,7 @@ function loop(ts) {
     for (const k in EFFECTS) if (EFFECTS[k] > 0) EFFECTS[k] = Math.max(0, EFFECTS[k] - dt);
     if (RUN_SECONDS > 0) { G.timeLeft -= dt; if (G.timeLeft <= 0) { updateHud(); endGame("time"); } }
     const nl = Math.min(MAX_LEVEL, 1 + Math.floor(G.elapsed / LEVEL_SECONDS));
-    if (nl > G.level) { G.level = nl; banner("关卡 " + nl + "!"); SFX.levelUp(); FX.burst(W / 2, H / 2, TH.accent, 26, 240); FX.burst(W / 2, H / 2, TH.accent2, 18, 180); updateHud(); }
+    if (nl > G.level) { G.level = nl; banner("关卡 " + nl + "！"); SFX.levelUp(); FX.burst(W / 2, H / 2, TH.accent, 26, 240); FX.burst(W / 2, H / 2, TH.accent2, 18, 180); updateHud(); }
     if (G.running) update(dt * timeScale());
     updateHud();
   }
@@ -395,7 +395,7 @@ function loop(ts) {
   if (!G.running || G.paused) {
     ctx.fillStyle = "rgba(5,8,25,.55)"; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = TH.text; ctx.font = "bold 22px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(!G.running && !G.over ? "点开始" : (G.paused ? "已暂停" : ""), W / 2, H / 2);
+    ctx.fillText(!G.running && !G.over ? "点按开始" : (G.paused ? "已暂停" : ""), W / 2, H / 2);
   }
 }
 function canvasPos(e) {
@@ -405,6 +405,8 @@ function canvasPos(e) {
 canvas.addEventListener("pointerdown", e => { initAudio(); G._acted = true; const p = canvasPos(e); if (G.running && !G.paused) pointer(p.x, p.y, "down"); });
 canvas.addEventListener("pointermove", e => { const p = canvasPos(e); if (G.running && !G.paused) pointer(p.x, p.y, "move"); });
 canvas.addEventListener("pointerup", e => { const p = canvasPos(e); if (G.running && !G.paused) pointer(p.x, p.y, "up"); });
+canvas.addEventListener("pointercancel", e => { const p = canvasPos(e); if (G.running && !G.paused) pointer(p.x, p.y, "up"); });
+canvas.addEventListener("touchcancel", e => { const t = e.changedTouches && e.changedTouches[0]; if (t && G.running && !G.paused) { const p = canvasPos(t); pointer(p.x, p.y, "up"); } }, { passive: true });
 document.addEventListener("keydown", e => {
   const k = e.key;
   if (k === " " || k === "Spacebar") { e.preventDefault(); initAudio(); if (!G.running && !G.over) startGame(); else if (G.running) setPaused(!G.paused); else if (G.over) startGame(); return; }
@@ -453,9 +455,9 @@ let ship = { x: W / 2, y: H - 90, tx: W / 2, ty: H - 90 }, rocks = [], orbs = []
 let core = null, coreT = 11, perkPending = null, perkTimer = 0, lastLevel = 1;
 const PERKS = [
   { id: "shield", label: "护盾 +1", apply() { setEffect("shield", 600); } },
-  { id: "magnet", label: "磁铁 8 秒", apply() { setEffect("magnet", 8); } },
-  { id: "slow", label: "慢动作 5 秒", apply() { setEffect("slowmo", 5); } },
-  { id: "points", label: "+100 分", apply() { G._bonus = (G._bonus || 0) + 100; FX.float(ship.x, ship.y - 40, "+100", TH.accent, 20); } },
+  { id: "magnet", label: "磁铁 8秒", apply() { setEffect("magnet", 8); } },
+  { id: "slow", label: "慢动作 5秒", apply() { setEffect("slowmo", 5); } },
+  { id: "points", label: "+100分", apply() { G._bonus = (G._bonus || 0) + 100; FX.float(ship.x, ship.y - 40, "+100", TH.accent, 20); } },
 ];
 function choosePerk(i) {
   if (!perkPending) return;
@@ -469,7 +471,7 @@ function spawnCore() {
   // flanking meteors make the core a real risk/reward dive
   for (const dx of [-58, 58, (Math.random() * 30 - 15)]) rocks.push({ x: Math.max(20, Math.min(W - 20, x + dx)), y: -30 - Math.random() * 50, vy: (3 + Math.random() * 2) * rampMul(0.14) * SPEED, vx: (Math.random() - 0.5) * 1.2, r: 12 + Math.random() * 8, scored: false });
   statTry();
-  FX.float(x, 70, "金核 75！", TH.accent, 21); SFX.great();
+  FX.float(x, 70, "金色核心 75分！", TH.accent, 21); SFX.great();
 }
 const keysDown = {};
 function resetGame() { ship = { x: W / 2, y: H - 90, tx: W / 2, ty: H - 90 }; rocks = []; orbs = []; pickups = []; spawnT = 0; invuln = 0; dist = 0; G._bonus = 0; nearStreak = 0; shieldT = 13; magnetT = 17; trailT = 0; core = null; coreT = 11; perkPending = null; perkTimer = 0; lastLevel = 1; }
@@ -507,9 +509,9 @@ function update(dt) {
     core.y += core.vy * slowMul;
     if (Math.hypot(core.x - ship.x, core.y - ship.y) < 28) {
       statHit(); G._bonus = (G._bonus || 0) + 75; G.progress++;
-      FX.float(core.x, core.y - 16, "+75 CORE!", TH.accent, 21); FX.burst(core.x, core.y, TH.accent, 26, 230); SFX.powerup();
+      FX.float(core.x, core.y - 16, "+75 核心！", TH.accent, 21); FX.burst(core.x, core.y, TH.accent, 26, 230); SFX.powerup();
       core = null;
-    } else if (core.y > H + 30) { FX.float(core.x, H - 60, "金核错过了", TH.muted, 14); core = null; }
+    } else if (core.y > H + 30) { FX.float(core.x, H - 60, "核心错过", TH.muted, 14); core = null; }
   }
   if (shieldT <= 0) { pickups.push({ x: 24 + Math.random() * (W - 48), y: -20, vy: 2.2 * SPEED, type: "shield" }); statTry(); shieldT = 15 + Math.random() * 6; }
   if (magnetT <= 0) { pickups.push({ x: 24 + Math.random() * (W - 48), y: -20, vy: 2.2 * SPEED, type: "magnet" }); statTry(); magnetT = 18 + Math.random() * 6; }
@@ -519,7 +521,7 @@ function update(dt) {
     if (d < r.r + 14 && invuln <= 0) {
       rocks.splice(i, 1); invuln = 1.2; G.moves++; nearStreak = 0; resetCombo();
       FX.burst(ship.x, ship.y, TH.danger, 22, 240);
-      if (effectOn("shield")) { EFFECTS.shield = 0; SFX.shieldHit(); FX.float(ship.x, ship.y - 30, "护盾挡住了！", TH.good, 19); }
+      if (effectOn("shield")) { EFFECTS.shield = 0; SFX.shieldHit(); FX.float(ship.x, ship.y - 30, "护盾抵挡！", TH.good, 19); }
       else loseLife();
       continue;
     }
@@ -529,7 +531,7 @@ function update(dt) {
         nearStreak++; setCombo(nearStreak + 1);
         const pts = 5 * Math.min(nearStreak, 5);
         G._bonus = (G._bonus || 0) + pts; G.progress++;
-        FX.float(ship.x, ship.y - 28, "险避 +" + pts, TH.accent, 16);
+        FX.float(ship.x, ship.y - 28, "擦弹 +" + pts, TH.accent, 16);
         SFX.streak(nearStreak + 1);
       }
     }
@@ -569,7 +571,7 @@ function draw() {
     ctx.fillStyle = p.type === "shield" ? TH.good : TH.accent2;
     ctx.beginPath(); ctx.arc(p.x, p.y, 12 * pulse, 0, 6.29); ctx.fill();
     ctx.fillStyle = "#231a00"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(p.type === "shield" ? "S" : "M", p.x, p.y + 5);
+    ctx.fillText(p.type === "shield" ? "盾" : "磁", p.x, p.y + 5);
   }
   for (const r of rocks) { ctx.fillStyle = TH.danger; ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, 6.29); ctx.fill(); }
   if (effectOn("shield")) { ctx.strokeStyle = TH.good; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ship.x, ship.y, 26, 0, 6.29); ctx.stroke(); }
@@ -582,7 +584,7 @@ function draw() {
   if (perkPending) {
     ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(0, H / 2 - 90, W, 180);
     ctx.fillStyle = TH.text; ctx.font = "bold 18px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText("升级！选一个（" + Math.ceil(perkTimer) + "s)", W / 2, H / 2 - 58);
+    ctx.fillText("升级！二选一（" + Math.ceil(perkTimer) + "秒）", W / 2, H / 2 - 58);
     ctx.font = "bold 16px sans-serif";
     ctx.fillStyle = TH.accent2; ctx.fillRect(20, H / 2 - 40, W / 2 - 30, 64);
     ctx.fillStyle = TH.accent; ctx.fillRect(W / 2 + 10, H / 2 - 40, W / 2 - 30, 64);
@@ -607,7 +609,7 @@ requestAnimationFrame(loop);
     document.body.classList.toggle("fit-compact", window.innerHeight < 620);
     var chrome = 0;
     Array.prototype.forEach.call(document.body.children, function (el) {
-      if (el === c || el.id === "overlay" || el.id === "bigStart" || el.tagName === "SCRIPT" || el.tagName === "风格") return;
+      if (el === c || el.id === "overlay" || el.id === "bigStart" || el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
       var r = el.getBoundingClientRect();
       if (!r.height) return;
       var cs = getComputedStyle(el);
@@ -633,7 +635,7 @@ requestAnimationFrame(loop);
 (function () {
   var r = document.getElementById("reviveBtn"), d = document.getElementById("doubleBtn");
   if (r) r.textContent = "复活";
-  if (d) d.textContent = "得分翻倍";
+  if (d) d.textContent = "双倍分数";
 })();
 </script>
 
@@ -646,7 +648,7 @@ requestAnimationFrame(loop);
     document.body.classList.toggle("fit-compact", window.innerHeight < 620);
     var chrome = 0;
     Array.prototype.forEach.call(document.body.children, function (el) {
-      if (el === c || el.id === "overlay" || el.id === "bigStart" || el.tagName === "SCRIPT" || el.tagName === "风格") return;
+      if (el === c || el.id === "overlay" || el.id === "bigStart" || el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
       var r = el.getBoundingClientRect();
       if (!r.height) return;
       var cs = getComputedStyle(el);
