@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Fruit Fall Rush</title>
+<title>果园接果大作战</title>
 
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -43,23 +43,23 @@
 </style>
 </head>
 <body>
-<h1>Fruit Fall Rush</h1>
-<div class="sub">Catch & dodge arcade</div>
+<h1>果园接果大作战</h1>
+<div class="sub">接住与躲避小游戏</div>
 <div class="hud">
-  <span>Score <b id="score">0</b></span>
-  <span>Lives <b id="lives">3</b></span>
-  <span>Level <b id="level">1</b></span>
-  <span>Time <b id="time">40</b></span>
-  <span>Best <b id="best">0</b></span>
+  <span>得分 <b id="score">0</b></span>
+  <span>生命 <b id="lives">3</b></span>
+  <span>关卡 <b id="level">1</b></span>
+  <span>时间 <b id="time">40</b></span>
+  <span>最佳 <b id="best">0</b></span>
 </div>
 <canvas id="game" width="420" height="560"></canvas>
-<button id="bigStart">Start Game</button>
+<button id="bigStart">开始游戏</button>
 <div class="btns">
-  <button id="startBtn">Start Game</button>
-  <button id="pauseBtn" class="secondary">Pause</button>
-  <button id="sfxBtn" class="secondary">SFX On</button>
-  <button id="bgmBtn" class="secondary">Music On</button>
-  <span class="volctl"><label for="volSlider">Vol</label><input id="volSlider" type="range" min="0" max="100" step="1" value="70"><span id="volVal">70</span></span>
+  <button id="startBtn">开始游戏</button>
+  <button id="pauseBtn" class="secondary">暂停</button>
+  <button id="sfxBtn" class="secondary">音效开</button>
+  <button id="bgmBtn" class="secondary">音乐开</button>
+  <span class="volctl"><label for="volSlider">音量</label><input id="volSlider" type="range" min="0" max="100" step="1" value="70"><span id="volVal">70</span></span>
 </div>
 <p class="tip">Drag or use arrow keys to move the basket. Catch falling candys for points, grab the cake for 5x, and dodge the chilis. A golden JACKPOT worth 50 falls fast at the screen edge: chase it or play safe. Every level-up, choose 1 of 2 perks (wide basket, magnet, shield, points). Powerups: M = magnet, S = shield, T = slow-mo. Chain catches to build your combo.</p>
 <div id="overlay">
@@ -67,11 +67,11 @@
     <h2 id="overTitle"></h2>
     <p id="overText"></p>
     <div class="btns">
-      <button id="reviveBtn">Revive</button>
-      <button id="doubleBtn">Double score</button>
-      <button id="againBtn" class="secondary">Play again</button>
+      <button id="reviveBtn">复活</button>
+      <button id="doubleBtn">得分翻倍</button>
+      <button id="againBtn" class="secondary">再来一局</button>
     </div>
-    <p class="tip">Revive once or double your score once per run.</p>
+    <p class="tip">每局可复活一次，或把得分翻倍一次。</p>
   </div>
 </div>
 <script>
@@ -80,8 +80,8 @@
 const W = 420, H = 560;
 const RUN_SECONDS = 40, LEVEL_SECONDS = 10, MAX_LEVEL = 8;
 const BEST_KEY = "factoryCatcher60ca8b", MUTE_KEY = "factoryCatcher60ca8bMuted", SEEN_KEY = "factoryCatcher60ca8bSeen";
-const GOAL_TEXT = "Catch the candys!";
-const GESTURE_TEXT = "Drag to move the basket";
+const GOAL_TEXT = "接住糖果！";
+const GESTURE_TEXT = "拖动或用方向键移动篮子";
 const GESTURE_KIND = "drag";
 const canvas = document.getElementById("game"), ctx = canvas.getContext("2d");
 // Hi-res rendering (1080p+): backing store scaled so the long side reaches >=1920px,
@@ -203,7 +203,7 @@ const FX = {
       ctx.save(); ctx.translate(W / 2, H * 0.3); ctx.scale(sc, sc);
       ctx.globalAlpha = Math.min(1, this.comboT / 0.3);
       ctx.fillStyle = TH.accent; ctx.font = "bold 34px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("COMBO x" + this.comboN, 0, 0);
+      ctx.fillText("连击 x" + this.comboN, 0, 0);
       ctx.restore(); ctx.globalAlpha = 1;
     }
     if (this.flashT > 0) { ctx.globalAlpha = this.flashT * 1.6; ctx.strokeStyle = this.flashColor; ctx.lineWidth = 10; ctx.strokeRect(5, 5, W - 10, H - 10); ctx.globalAlpha = 1; }
@@ -216,7 +216,7 @@ function setEffect(name, sec) { EFFECTS[name] = Math.max(EFFECTS[name] || 0, sec
 function effectOn(name) { return (EFFECTS[name] || 0) > 0; }
 function timeScale() { return effectOn("slowmo") ? 0.45 : 1; }
 function drawEffectChips() {
-  const names = { shield: "SHIELD", magnet: "MAGNET", slowmo: "SLOW-MO", freeze: "FREEZE", boost: "BOOST" };
+  const names = { shield: "护盾", magnet: "磁铁", slowmo: "慢动作", freeze: "冻结", boost: "加速" };
   let x = W - 12;
   ctx.font = "bold 11px sans-serif"; ctx.textAlign = "right";
   for (const k in EFFECTS) {
@@ -245,8 +245,8 @@ function setMuted(v, fromPlatform) { // 平台静音信号：双关/双开
 }
 function syncAudioBtns() {
   const a = $("sfxBtn"), b = $("bgmBtn");
-  if (a) a.textContent = sfxOn ? "SFX On" : "SFX Off";
-  if (b) b.textContent = bgmOn ? "Music On" : "Music Off";
+  if (a) a.textContent = sfxOn ? "音效开" : "音效关";
+  if (b) b.textContent = bgmOn ? "音乐开" : "音乐关";
 }
 function setSfx(v) { sfxOn = !!v; localStorage.setItem(MUTE_KEY + "Sfx", sfxOn ? "1" : "0"); syncAudioBtns(); }
 function setBgm(v) { bgmOn = !!v; localStorage.setItem(MUTE_KEY + "Bgm", bgmOn ? "1" : "0"); syncAudioBtns(); }
@@ -286,10 +286,10 @@ function saveBest() { if (G.score > best) { best = G.score; localStorage.setItem
 function renderOver() {
   const isRecord = G.score > G._prevBest && G.score > 0;
   $("overText").innerHTML =
-    "Score <b>" + G.score + "</b> · Best " + best + (isRecord ? "<br><b class=\"record\">NEW RECORD!</b>" : "") +
-    "<br>Max Combo x" + G.stats.maxCombo + " · Accuracy " + accuracy() + "%" +
-    "<br>Level " + G.level + " · Time " + Math.floor(G.elapsed) + "s" +
-    (G.revived ? "<br>Revive already used" : "<br>Watch an ad to revive");
+    "得分 <b>" + G.score + "</b> · 最佳 " + best + (isRecord ? "<br><b class=\"record\">新纪录！</b>" : "") +
+    "<br>最高连击 x" + G.stats.maxCombo + " · 命中率 " + accuracy() + "%" +
+    "<br>关卡 " + G.level + " · 时间 " + Math.floor(G.elapsed) + "s" +
+    (G.revived ? "<br>已复活过" : "<br>Watch an ad to revive");
 }
 function endGame(reason) {
   if (!G.running || G.over) return;
@@ -300,7 +300,7 @@ function endGame(reason) {
   if (isRecord) { SFX.record(); for (let i = 0; i < 5; i++) FX.burst(W * (0.2 + i * 0.15), H * 0.35, [TH.accent, TH.accent2, TH.good][i % 3], 22, 220); }
   else SFX.over();
   if (showHint) { localStorage.setItem(SEEN_KEY, "1"); showHint = false; }
-  $("overTitle").textContent = reason === "time" ? "Time's up!" : (reason === "win" ? "You win!" : "Game over");
+  $("overTitle").textContent = reason === "time" ? "时间's up!" : (reason === "win" ? "你赢了！" : "游戏结束");
   renderOver();
   $("reviveBtn").style.display = G.revived ? "none" : "";
   $("doubleBtn").style.display = G.doubled ? "none" : "";
@@ -309,7 +309,7 @@ function endGame(reason) {
 function setPaused(v) {
   if (!G.running) return;
   G.paused = v;
-  $("pauseBtn").textContent = G.paused ? "Resume" : "Pause";
+  $("pauseBtn").textContent = G.paused ? "继续" : "暂停";
   if (G.paused) AdSDK.gameplayStop(); else AdSDK.gameplayStart();
 }
 function startGame() {
@@ -321,7 +321,7 @@ function startGame() {
   FX.parts.length = 0; FX.floats.length = 0; FX.comboT = 0; FX.shakeT = 0; FX.flashT = 0;
   resetGame();
   G.running = true; G.paused = false;
-  $("pauseBtn").textContent = "Pause";
+  $("pauseBtn").textContent = "暂停";
   $("overlay").style.display = "none"; $("bigStart").style.display = "none";
   updateHud(); AdSDK.gameplayStart();
 }
@@ -364,7 +364,7 @@ function loop(ts) {
     for (const k in EFFECTS) if (EFFECTS[k] > 0) EFFECTS[k] = Math.max(0, EFFECTS[k] - dt);
     if (RUN_SECONDS > 0) { G.timeLeft -= dt; if (G.timeLeft <= 0) { updateHud(); endGame("time"); } }
     const nl = Math.min(MAX_LEVEL, 1 + Math.floor(G.elapsed / LEVEL_SECONDS));
-    if (nl > G.level) { G.level = nl; banner("Level " + nl + "!"); SFX.levelUp(); FX.burst(W / 2, H / 2, TH.accent, 26, 240); FX.burst(W / 2, H / 2, TH.accent2, 18, 180); updateHud(); }
+    if (nl > G.level) { G.level = nl; banner("关卡 " + nl + "!"); SFX.levelUp(); FX.burst(W / 2, H / 2, TH.accent, 26, 240); FX.burst(W / 2, H / 2, TH.accent2, 18, 180); updateHud(); }
     if (G.running) update(dt * timeScale());
     updateHud();
   }
@@ -395,7 +395,7 @@ function loop(ts) {
   if (!G.running || G.paused) {
     ctx.fillStyle = "rgba(5,8,25,.55)"; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = TH.text; ctx.font = "bold 22px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(!G.running && !G.over ? "Tap to Start" : (G.paused ? "Paused" : ""), W / 2, H / 2);
+    ctx.fillText(!G.running && !G.over ? "点开始" : (G.paused ? "已暂停" : ""), W / 2, H / 2);
   }
 }
 function canvasPos(e) {
@@ -452,9 +452,9 @@ let basket = { x: W / 2, targetX: W / 2 }, drops = [], spawnT = 0, combo = 1, in
 // 决策升级（2026-12-11）：限时金色大奖（边缘快落、追赶取舍）+ 升级二选一增益（build 选择）
 let basketW = 0, jackpotT = 11, perkPending = null, perkTimer = 0, lastLevel = 1;
 const PERKS = [
-  { id: "wide", label: "WIDE BASKET", apply() { basketW = Math.min(42, basketW + 14); } },
-  { id: "magnet", label: "MAGNET 8s", apply() { setEffect("magnet", 8); } },
-  { id: "shield", label: "SHIELD +1", apply() { setEffect("shield", 600); } },
+  { id: "wide", label: "宽篮子", apply() { basketW = Math.min(42, basketW + 14); } },
+  { id: "magnet", label: "磁铁 8 秒", apply() { setEffect("magnet", 8); } },
+  { id: "shield", label: "护盾 +1", apply() { setEffect("shield", 600); } },
   { id: "points", label: "+60 PTS", apply() { addScore(60, W / 2, H / 2 - 40); } },
 ];
 function choosePerk(i) {
@@ -467,7 +467,7 @@ function spawnJackpot() {
   const leftSide = Math.random() < 0.5;
   const x = leftSide ? 30 + Math.random() * 80 : W - 110 + Math.random() * 80; // edge-biased: chasing it means leaving the safe zone
   drops.push({ x, y: -24, vy: (3.4 + Math.random()) * rampMul(0.16) * SPEED * 1.35, type: "jackpot", rot: 0 });
-  FX.float(x, 70, "JACKPOT 50!", TH.accent, 21); SFX.great();
+  FX.float(x, 70, "大奖 50！", TH.accent, 21); SFX.great();
 }
 function resetGame() { basket.x = basket.targetX = W / 2; drops = []; spawnT = 0; combo = 1; invulnT = 0; sinceGoodT = 0; basketW = 0; jackpotT = 11; perkPending = null; perkTimer = 0; lastLevel = 1; drops.push({ x: W / 2, y: 190, vy: 9, type: "good", rot: 0 }); } // first-reward drop from y=120, slightly faster: first catch within ~1s (人性三查 ttfs)
 function spawn() {
@@ -484,9 +484,9 @@ function spawn() {
 }
 function applyPowerup(type, x, y) {
   SFX.powerup();
-  if (type === "magnet") { setEffect("magnet", 6); FX.float(x, y, "MAGNET!", TH.accent2, 20); }
-  if (type === "shield") { setEffect("shield", 600); FX.float(x, y, "SHIELD!", TH.good, 20); }
-  if (type === "slowmo") { setEffect("slowmo", 5); FX.float(x, y, "SLOW-MO!", TH.accent, 20); }
+  if (type === "magnet") { setEffect("magnet", 6); FX.float(x, y, "磁铁！", TH.accent2, 20); }
+  if (type === "shield") { setEffect("shield", 600); FX.float(x, y, "护盾！", TH.good, 20); }
+  if (type === "slowmo") { setEffect("slowmo", 5); FX.float(x, y, "慢动作!", TH.accent, 20); }
   FX.burst(x, y, TH.accent2, 20, 200);
 }
 function update(dt) {
@@ -518,7 +518,7 @@ function update(dt) {
       drops.splice(i, 1); G.moves++;
       if (d.type === "bad") {
         statTry();
-        if (effectOn("shield")) { EFFECTS.shield = 0; SFX.shieldHit(); FX.burst(basket.x, H - 52, TH.good, 18, 200); FX.float(basket.x, H - 90, "BLOCKED!", TH.good, 19); combo = 1; resetCombo(); }
+        if (effectOn("shield")) { EFFECTS.shield = 0; SFX.shieldHit(); FX.burst(basket.x, H - 52, TH.good, 18, 200); FX.float(basket.x, H - 90, "挡住了！", TH.good, 19); combo = 1; resetCombo(); }
         else { combo = 1; invulnT = 1.4; loseLife(); FX.burst(basket.x, H - 52, TH.danger, 16, 190); }
       } else if (d.type === "magnet" || d.type === "shield" || d.type === "slowmo") {
         applyPowerup(d.type, d.x, H - 70);
@@ -529,12 +529,12 @@ function update(dt) {
         SFX.streak(combo);
         combo = Math.min(combo + 1, 8); setCombo(combo);
         if (d.type === "gold") FX.burst(d.x, H - 52, TH.accent, 20, 220);
-        if (d.type === "jackpot") { FX.burst(d.x, H - 52, TH.accent, 30, 260); FX.float(basket.x, H - 120, "JACKPOT!", TH.accent, 24); SFX.powerup(); }
+        if (d.type === "jackpot") { FX.burst(d.x, H - 52, TH.accent, 30, 260); FX.float(basket.x, H - 120, "大奖！", TH.accent, 24); SFX.powerup(); }
       }
       continue;
     }
     if (d.y > H + 30) {
-      if (d.type === "jackpot") FX.float(d.x, H - 80, "JACKPOT MISSED", TH.muted, 15); // optional risk: no combo penalty for skipping it
+      if (d.type === "jackpot") FX.float(d.x, H - 80, "大奖错过了", TH.muted, 15); // optional risk: no combo penalty for skipping it
       if (d.type === "good" || d.type === "gold") { statTry(); combo = Math.max(1, Math.floor(combo / 2)); setCombo(combo); SFX.miss(); }
       drops.splice(i, 1);
     }
@@ -572,11 +572,11 @@ function draw() {
   ctx.moveTo(basket.x - bw, H - 66); ctx.lineTo(basket.x + bw, H - 66); ctx.lineTo(basket.x + bw - 12, H - 34); ctx.lineTo(basket.x - bw + 12, H - 34); ctx.closePath(); ctx.fill();
   ctx.globalAlpha = 1;
   ctx.fillStyle = TH.text; ctx.font = "bold 15px sans-serif"; ctx.textAlign = "center";
-  ctx.fillText("Combo x" + combo, W / 2, 40);
+  ctx.fillText("连击 x" + combo, W / 2, 40);
   if (perkPending) {
     ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(0, H / 2 - 90, W, 180);
     ctx.fillStyle = TH.text; ctx.font = "bold 18px sans-serif";
-    ctx.fillText("LEVEL UP! CHOOSE (" + Math.ceil(perkTimer) + "s)", W / 2, H / 2 - 58);
+    ctx.fillText("升级！选一个（" + Math.ceil(perkTimer) + "s)", W / 2, H / 2 - 58);
     ctx.font = "bold 16px sans-serif";
     ctx.fillStyle = TH.accent2; ctx.fillRect(20, H / 2 - 40, W / 2 - 30, 64);
     ctx.fillStyle = TH.accent; ctx.fillRect(W / 2 + 10, H / 2 - 40, W / 2 - 30, 64);
@@ -600,7 +600,7 @@ requestAnimationFrame(loop);
     document.body.classList.toggle("fit-compact", window.innerHeight < 620);
     var chrome = 0;
     Array.prototype.forEach.call(document.body.children, function (el) {
-      if (el === c || el.id === "overlay" || el.id === "bigStart" || el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
+      if (el === c || el.id === "overlay" || el.id === "bigStart" || el.tagName === "SCRIPT" || el.tagName === "风格") return;
       var r = el.getBoundingClientRect();
       if (!r.height) return;
       var cs = getComputedStyle(el);
@@ -625,8 +625,8 @@ requestAnimationFrame(loop);
 // Plain build: no ads, so relabel reward buttons.
 (function () {
   var r = document.getElementById("reviveBtn"), d = document.getElementById("doubleBtn");
-  if (r) r.textContent = "Revive";
-  if (d) d.textContent = "Double score";
+  if (r) r.textContent = "复活";
+  if (d) d.textContent = "得分翻倍";
 })();
 </script>
 
@@ -639,7 +639,7 @@ requestAnimationFrame(loop);
     document.body.classList.toggle("fit-compact", window.innerHeight < 620);
     var chrome = 0;
     Array.prototype.forEach.call(document.body.children, function (el) {
-      if (el === c || el.id === "overlay" || el.id === "bigStart" || el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
+      if (el === c || el.id === "overlay" || el.id === "bigStart" || el.tagName === "SCRIPT" || el.tagName === "风格") return;
       var r = el.getBoundingClientRect();
       if (!r.height) return;
       var cs = getComputedStyle(el);
