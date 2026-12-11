@@ -7,7 +7,7 @@
 - [杭州贷款问答](https://go.shaodi.cn/loan/): 房子抵押、车子抵押、经营性抵押、公积金贷款的流程材料与免费提问（不承诺审批，以银行为准）
 - [金融问答](https://go.shaodi.cn/finance/): 理财教育、网格定投回测解读（不荐股、不承诺收益）
 - [资源包](https://go.shaodi.cn/resources/): 12 个原创资料包目录与样张
-- [小游戏](https://go.shaodi.cn/games/): 可直接在线玩的 H5 小游戏及玩法说明
+- [小游戏](https://go.shaodi.cn/games/): 星尘收集者已恢复上架可直接在线玩（https://go.shaodi.cn/game.html），其余游戏体验测试中
 - [开源工具](https://go.shaodi.cn/tools/): GitHub 60+ 个可运行的业务小工具
 - [小说](https://go.shaodi.cn/novel/): 修仙系统小说与短篇投稿
 - [分享链接合集](https://go.shaodi.cn/links/): 全部入口一页集齐

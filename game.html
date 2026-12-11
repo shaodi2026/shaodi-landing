@@ -1,1 +1,664 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>游戏体验中 - 邵迪</title><meta name="description" content="本站游戏正在体验测试中，试玩后决定是否恢复上架。"><link rel="canonical" href="https://go.shaodi.cn/games/"></head><body style="font-family:system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;line-height:1.7"><h1>游戏体验中</h1><p>本站游戏正在体验测试中，试玩后决定是否恢复上架。感谢关注。</p><p><a href="/">返回首页</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Star Catcher Deluxe</title>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body { background: #0a1f14; color: #ecfff2; font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 0; overflow: hidden; padding: 6px; }
+  body.fit-compact h1 { font-size: 15px; margin: 0; }
+  body.fit-compact .sub, body.fit-compact .tip { display: none; }
+  body.fit-compact .hud { margin-bottom: 4px; font-size: 12px; gap: 10px; }
+  body.fit-compact .btns { margin-top: 6px; }
+  body.fit-compact button { padding: 6px 14px; font-size: 13px; }
+  h1 { font-size: 20px; margin: 4px 0 2px; letter-spacing: 1px; }
+  .sub { font-size: 12px; color: #9ad8b4; margin-bottom: 10px; }
+  .hud { display: flex; gap: 14px; font-size: 14px; margin-bottom: 8px; flex-wrap: wrap; justify-content: center; }
+  .hud b { color: #ffe27d; font-size: 16px; }
+  canvas { background: #123524; border: 2px solid #2e6b4a; border-radius: 12px; touch-action: none; max-width: 100%; max-height: 100%; height: auto; }
+  .btns { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; justify-content: center; }
+  button { background: #ffe27d; color: #231a00; border: 0; border-radius: 999px; padding: 10px 22px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  button.secondary { background: #2e6b4a; color: #ecfff2; }
+  .tip { font-size: 12px; color: #9ad8b4; margin-top: 10px; text-align: center; line-height: 1.6; max-width: 440px; }
+  #overlay { position: fixed; inset: 0; background: rgba(5,8,25,.82); display: none; align-items: center; justify-content: center; z-index: 9; }
+  #bigStart { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 8; font-size: 22px; padding: 18px 44px; box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+  .card { background: #123524; border: 1px solid #2e6b4a; border-radius: 16px; padding: 24px; text-align: center; max-width: 88vw; width: 340px; max-height: 92vh; overflow-y: auto; }
+  .card h2 { margin-bottom: 8px; }
+  .card p { font-size: 14px; line-height: 1.7; margin-bottom: 14px; }
+  .record { color: #ffe27d; font-size: 17px; letter-spacing: 1px; }
+</style>
+
+<style>
+  html, body { height: 100%; }
+  body { overflow: hidden; padding: 6px; min-height: 0; }
+  canvas { max-width: 100%; max-height: 100%; }
+  body.fit-compact h1 { font-size: 15px; margin: 0; }
+  body.fit-compact .sub, body.fit-compact .tip { display: none; }
+  body.fit-compact .hud { margin-bottom: 4px; font-size: 12px; gap: 10px; }
+  body.fit-compact .btns { margin-top: 6px; }
+  body.fit-compact button { padding: 6px 14px; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Star Catcher Deluxe</h1>
+<div class="sub">Catch & dodge arcade</div>
+<div class="hud">
+  <span>Score <b id="score">0</b></span>
+  <span>Lives <b id="lives">3</b></span>
+  <span>Level <b id="level">1</b></span>
+  <span>Time <b id="time">40</b></span>
+  <span>Best <b id="best">0</b></span>
+</div>
+<canvas id="game" width="420" height="560"></canvas>
+<button id="bigStart">Start Game</button>
+<div class="btns">
+  <button id="startBtn">Start Game</button>
+  <button id="pauseBtn" class="secondary">Pause</button>
+  <button id="sfxBtn" class="secondary">SFX On</button>
+  <button id="bgmBtn" class="secondary">Music On</button>
+  <span class="volctl"><label for="volSlider">Vol</label><input id="volSlider" type="range" min="0" max="100" step="1" value="70"><span id="volVal">70</span></span>
+</div>
+<p class="tip">Drag or use arrow keys to move the basket. Catch falling orbs for points, grab the crown for 5x, and dodge the spikes. A golden JACKPOT worth 50 falls fast at the screen edge: chase it or play safe. Every level-up, choose 1 of 2 perks (wide basket, magnet, shield, points). Powerups: M = magnet, S = shield, T = slow-mo. Chain catches to build your combo.</p>
+<div id="overlay">
+  <div class="card">
+    <h2 id="overTitle"></h2>
+    <p id="overText"></p>
+    <div class="btns">
+      <button id="reviveBtn">Revive</button>
+      <button id="doubleBtn">Double score</button>
+      <button id="againBtn" class="secondary">Play again</button>
+    </div>
+    <p class="tip">Revive once or double your score once per run.</p>
+  </div>
+</div>
+<script>
+
+"use strict";
+const W = 420, H = 560;
+const RUN_SECONDS = 40, LEVEL_SECONDS = 10, MAX_LEVEL = 8;
+const BEST_KEY = "factoryCatcher3fb0e3", MUTE_KEY = "factoryCatcher3fb0e3Muted", SEEN_KEY = "factoryCatcher3fb0e3Seen";
+const GOAL_TEXT = "Catch the orbs!";
+const GESTURE_TEXT = "Drag to move the basket";
+const GESTURE_KIND = "drag";
+const canvas = document.getElementById("game"), ctx = canvas.getContext("2d");
+// Hi-res rendering (1080p+): backing store scaled so the long side reaches >=1920px,
+// capped for performance; all game code keeps drawing in logical W/H coordinates.
+const RS = (() => { let r = Math.max(2, Math.ceil(1920 / Math.max(W, H))); while (r > 1 && W * r * H * r > 4200000) r--; return r; })();
+canvas.width = W * RS; canvas.height = H * RS;
+ctx.imageSmoothingEnabled = true;
+const $ = id => document.getElementById(id);
+const TH = {"name":"forest","bg":"#0a1f14","panel":"#123524","border":"#2e6b4a","accent":"#ffe27d","accent2":"#7dffb2","text":"#ecfff2","muted":"#9ad8b4","danger":"#ff7d6b","good":"#c6ff7d"};
+
+// ===== Ad adapter: plain build (no third-party SDK; local fallback grants rewards) =====
+
+function __platPause() { try { setMuted(true, true); } catch (e) {} try { setPaused(true); } catch (e) {} }
+function __platResume() { try { setMuted(false, true); } catch (e) {} try { setPaused(false); } catch (e) {} }
+function __platGameOverVisible() { var o = document.getElementById("overlay"); return !!o && o.style.display === "flex"; }
+const __PLAT_LOCAL = (typeof location !== "undefined" && location.protocol === "file:");
+
+const AdSDK = {
+  init() {},
+  gameplayStart() {}, gameplayStop() {},
+  showRewarded(onReward) { setTimeout(onReward, 300); }
+};
+
+// ===== Audio (WebAudio synth, layered) =====
+// 音频三件套（2026-12-11 定版）：背景音乐（合成循环、低音量、首次触摸启动）+ 声音总开关 + 音量滑杆（0-100 持久保存）
+let audioCtx = null;
+// 音频定版（2026-12-11 02:25）：按键音与背景音乐分开控制，无总静音键；音量滑杆管总音量
+let sfxOn = localStorage.getItem(MUTE_KEY + "Sfx") !== "0";
+let bgmOn = localStorage.getItem(MUTE_KEY + "Bgm") !== "0";
+let muted = false; // 兼容旧引用：平台静音信号映射为双关
+
+const VOL_KEY = "game-volume-v1";
+let volume = Math.min(100, Math.max(0, parseInt(localStorage.getItem(VOL_KEY) || "70", 10) || 0));
+let masterGain = null, bgmGain = null, bgmTimer = null, bgmStep = 0;
+function volScale() { return volume / 100; }
+function initAudio() {
+  if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  if (audioCtx && !masterGain) {
+    masterGain = audioCtx.createGain(); masterGain.gain.value = volScale(); masterGain.connect(audioCtx.destination);
+    bgmGain = audioCtx.createGain(); bgmGain.gain.value = 0.6; bgmGain.connect(masterGain);
+  }
+  startBgm();
+}
+function applyVolume() { if (masterGain) masterGain.gain.value = volScale(); }
+const BGM_NOTES = [262, 330, 392, 523, 392, 330, 294, 392, 262, 330, 392, 659, 523, 392, 330, 294];
+function bgmNote(freq, t0, dur) {
+  const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+  osc.type = "triangle"; osc.frequency.setValueAtTime(freq, t0);
+  g.gain.setValueAtTime(0.16, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+  osc.connect(g); g.connect(bgmGain); osc.start(t0); osc.stop(t0 + dur + 0.02);
+}
+function startBgm() {
+  if (!audioCtx || bgmTimer) return;
+  const tick = () => { if (audioCtx && bgmOn) { const t0 = audioCtx.currentTime + 0.05; bgmNote(BGM_NOTES[bgmStep % BGM_NOTES.length], t0, 0.42); if (bgmStep % 4 === 0) bgmNote(BGM_NOTES[bgmStep % BGM_NOTES.length] / 2, t0, 0.9); bgmStep++; } };
+  tick(); bgmTimer = setInterval(tick, 460);
+}
+function beep(freq, dur, type, vol, delay, slideTo) {
+  if (!audioCtx || !sfxOn) return;
+  const t0 = audioCtx.currentTime + (delay || 0);
+  const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+  osc.type = type || "sine"; osc.frequency.setValueAtTime(freq, t0);
+  if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+  g.gain.setValueAtTime(vol || 0.12, t0);
+  g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+  osc.connect(g); g.connect(masterGain || audioCtx.destination);
+  osc.start(t0); osc.stop(t0 + dur + 0.02);
+}
+const SCALE = [523, 587, 659, 784, 880, 1046, 1175, 1318, 1568, 1760]; // pentatonic ladder
+const SFX = {
+  good() { beep(880, 0.09, "sine", 0.10); },
+  streak(n) { const f = SCALE[Math.min(Math.max((n | 0) - 1, 0), SCALE.length - 1)]; beep(f, 0.10, "sine", 0.11); beep(f * 2, 0.08, "triangle", 0.05, 0.03); },
+  great() { beep(1046, 0.09, "sine", 0.12); beep(1568, 0.12, "sine", 0.10, 0.07); beep(2093, 0.14, "triangle", 0.07, 0.14); },
+  bad() { beep(160, 0.22, "sawtooth", 0.14, 0, 70); beep(90, 0.3, "square", 0.08, 0.02, 55); },
+  miss() { beep(392, 0.14, "sine", 0.07, 0, 262); },
+  levelUp() { [523, 659, 784, 1046, 1318].forEach((f, i) => beep(f, 0.12, "triangle", 0.12, i * 0.07)); beep(1568, 0.2, "sine", 0.08, 0.36); },
+  powerup() { beep(440, 0.22, "sine", 0.11, 0, 1320); beep(880, 0.18, "triangle", 0.08, 0.08, 1760); },
+  shieldHit() { beep(1200, 0.08, "square", 0.08); beep(700, 0.14, "triangle", 0.1, 0.04, 400); },
+  freeze() { [1568, 1318, 1046, 880].forEach((f, i) => beep(f, 0.14, "sine", 0.08, i * 0.06)); },
+  record() { [659, 784, 1046, 1318, 1568, 2093].forEach((f, i) => beep(f, 0.13, "triangle", 0.11, i * 0.08)); },
+  over() { [440, 392, 330, 262].forEach((f, i) => beep(f, 0.2, "triangle", 0.11, i * 0.13)); },
+  click() { beep(660, 0.05, "square", 0.06); }
+};
+
+// ===== FX: particles, floating text, combo pops, screen shake, hit flash =====
+const FX = {
+  parts: [], floats: [], shakeT: 0, shakeMag: 0, comboN: 0, comboT: 0, flashT: 0, flashColor: "#ffffff",
+  burst(x, y, color, n, speed) {
+    n = n || 12; speed = speed || 150;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * 6.283, sp = speed * (0.35 + Math.random() * 0.9);
+      this.parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, life: 0, max: 0.45 + Math.random() * 0.5, size: 2 + Math.random() * 3.5, color: color || TH.accent, grav: 320 });
+    }
+    if (this.parts.length > 260) this.parts.splice(0, this.parts.length - 260);
+  },
+  trail(x, y, color) {
+    this.parts.push({ x: x + (Math.random() - 0.5) * 8, y, vx: (Math.random() - 0.5) * 30, vy: 90 + Math.random() * 60, life: 0, max: 0.35 + Math.random() * 0.25, size: 2 + Math.random() * 2.5, color: color || TH.accent2, grav: -60 });
+    if (this.parts.length > 260) this.parts.splice(0, this.parts.length - 260);
+  },
+  float(x, y, text, color, size) { this.floats.push({ x, y, text: String(text), color: color || TH.accent, size: size || 17, t: 0, life: 0.95 }); if (this.floats.length > 24) this.floats.shift(); },
+  combo(n) { this.comboN = n; this.comboT = 0.95; },
+  shake(mag) { this.shakeMag = Math.max(this.shakeMag, mag || 6); this.shakeT = 0.32; },
+  flash(color) { this.flashColor = color || TH.danger; this.flashT = 0.2; },
+  update(dt) {
+    for (let i = this.parts.length - 1; i >= 0; i--) { const p = this.parts[i]; p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += p.grav * dt; if (p.life >= p.max) this.parts.splice(i, 1); }
+    for (let i = this.floats.length - 1; i >= 0; i--) { const f = this.floats[i]; f.t += dt; f.y -= 42 * dt; if (f.t >= f.life) this.floats.splice(i, 1); }
+    if (this.shakeT > 0) this.shakeT -= dt;
+    if (this.comboT > 0) this.comboT -= dt;
+    if (this.flashT > 0) this.flashT -= dt;
+  },
+  draw() {
+    for (const p of this.parts) { ctx.globalAlpha = Math.max(0, 1 - p.life / p.max); ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 6.29); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    ctx.textAlign = "center";
+    for (const f of this.floats) { ctx.globalAlpha = Math.max(0, 1 - f.t / f.life); ctx.fillStyle = f.color; ctx.font = "bold " + f.size + "px sans-serif"; ctx.fillText(f.text, f.x, f.y); }
+    ctx.globalAlpha = 1;
+    if (this.comboT > 0 && this.comboN >= 3) {
+      const p = 1 - this.comboT / 0.95, sc = 1 + 0.55 * Math.sin(Math.min(p * 2.2, 1) * Math.PI * 0.5) * (1 - p * 0.35);
+      ctx.save(); ctx.translate(W / 2, H * 0.3); ctx.scale(sc, sc);
+      ctx.globalAlpha = Math.min(1, this.comboT / 0.3);
+      ctx.fillStyle = TH.accent; ctx.font = "bold 34px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("COMBO x" + this.comboN, 0, 0);
+      ctx.restore(); ctx.globalAlpha = 1;
+    }
+    if (this.flashT > 0) { ctx.globalAlpha = this.flashT * 1.6; ctx.strokeStyle = this.flashColor; ctx.lineWidth = 10; ctx.strokeRect(5, 5, W - 10, H - 10); ctx.globalAlpha = 1; }
+  }
+};
+
+// ===== Timed powerup effects =====
+const EFFECTS = { shield: 0, magnet: 0, slowmo: 0, freeze: 0, boost: 0 };
+function setEffect(name, sec) { EFFECTS[name] = Math.max(EFFECTS[name] || 0, sec); }
+function effectOn(name) { return (EFFECTS[name] || 0) > 0; }
+function timeScale() { return effectOn("slowmo") ? 0.45 : 1; }
+function drawEffectChips() {
+  const names = { shield: "SHIELD", magnet: "MAGNET", slowmo: "SLOW-MO", freeze: "FREEZE", boost: "BOOST" };
+  let x = W - 12;
+  ctx.font = "bold 11px sans-serif"; ctx.textAlign = "right";
+  for (const k in EFFECTS) {
+    if (EFFECTS[k] <= 0) continue;
+    const label = names[k] + (EFFECTS[k] > 60 ? "" : " " + Math.ceil(EFFECTS[k]) + "s");
+    const w = ctx.measureText(label).width + 14;
+    x -= w;
+    ctx.fillStyle = TH.accent; ctx.beginPath(); ctx.roundRect(x, 24, w, 18, 9); ctx.fill();
+    ctx.fillStyle = "#231a00"; ctx.fillText(label, x + w - 7, 37);
+    x -= 6;
+  }
+}
+
+// ===== Shared state & harness =====
+const G = { score: 0, lives: 3, level: 1, running: false, paused: false, over: false,
+  revived: false, doubled: false, elapsed: 0, timeLeft: RUN_SECONDS, moves: 0, progress: 0, bannerUntil: 0, bannerText: "", bannerT: 0,
+  combo: 1, stats: { hits: 0, attempts: 0, maxCombo: 1 }, _acted: false, _prevBest: 0 };
+let best = +(localStorage.getItem(BEST_KEY) || 0);
+let showHint = localStorage.getItem(SEEN_KEY) !== "1";
+let lastTs = 0, frame = 0;
+
+function setMuted(v, fromPlatform) { // 平台静音信号：双关/双开
+  sfxOn = !v; bgmOn = !v; muted = !!v;
+  if (!fromPlatform) { localStorage.setItem(MUTE_KEY + "Sfx", sfxOn ? "1" : "0"); localStorage.setItem(MUTE_KEY + "Bgm", bgmOn ? "1" : "0"); }
+  syncAudioBtns(); applyVolume();
+}
+function syncAudioBtns() {
+  const a = $("sfxBtn"), b = $("bgmBtn");
+  if (a) a.textContent = sfxOn ? "SFX On" : "SFX Off";
+  if (b) b.textContent = bgmOn ? "Music On" : "Music Off";
+}
+function setSfx(v) { sfxOn = !!v; localStorage.setItem(MUTE_KEY + "Sfx", sfxOn ? "1" : "0"); syncAudioBtns(); }
+function setBgm(v) { bgmOn = !!v; localStorage.setItem(MUTE_KEY + "Bgm", bgmOn ? "1" : "0"); syncAudioBtns(); }
+function setVolume(v) {
+  volume = Math.min(100, Math.max(0, Math.round(+v || 0)));
+  localStorage.setItem(VOL_KEY, String(volume));
+  const s = $("volSlider"); if (s) s.value = volume;
+  const t = $("volVal"); if (t) t.textContent = volume;
+  applyVolume();
+}
+function updateHud() {
+  $("score").textContent = G.score; $("lives").textContent = G.lives;
+  $("level").textContent = G.level; $("best").textContent = best;
+  $("time").textContent = RUN_SECONDS > 0 ? Math.ceil(Math.max(G.timeLeft, 0)) : Math.floor(G.elapsed);
+}
+function statTry() { G.stats.attempts++; }
+function statHit() { G.stats.hits++; }
+function accuracy() { return G.stats.attempts > 0 ? Math.round(100 * G.stats.hits / G.stats.attempts) : 100; }
+function setCombo(n) { G.combo = n; if (n > G.stats.maxCombo) G.stats.maxCombo = n; if (n >= 3) FX.combo(n); return n; }
+function bumpCombo() { return setCombo(G.combo + 1); }
+function resetCombo() { G.combo = 1; }
+function addScore(n, x, y) {
+  G.score += n; G.progress++;
+  if (typeof x === "number") { FX.float(x, y, "+" + n, n >= 25 ? TH.accent : TH.text, n >= 25 ? 20 : 16); FX.burst(x, y, TH.accent, n >= 25 ? 16 : 8, 130); }
+  updateHud();
+}
+function loseLife() {
+  G.lives--; G.progress++; SFX.bad(); FX.shake(7); FX.flash(TH.danger); resetCombo(); updateHud();
+  if (G.lives <= 0) endGame("lives");
+}
+function banner(text) { G.bannerText = text; G.bannerUntil = performance.now() + 1200; G.bannerT = 0; }
+function rampMul(step) {
+  const warm = G.elapsed < 10 ? 0.72 + 0.028 * G.elapsed : 1;
+  return warm * (1 + (G.level - 1) * (step || 0.15));
+}
+function saveBest() { if (G.score > best) { best = G.score; localStorage.setItem(BEST_KEY, best); } }
+function renderOver() {
+  const isRecord = G.score > G._prevBest && G.score > 0;
+  $("overText").innerHTML =
+    "Score <b>" + G.score + "</b> · Best " + best + (isRecord ? "<br><b class=\"record\">NEW RECORD!</b>" : "") +
+    "<br>Max Combo x" + G.stats.maxCombo + " · Accuracy " + accuracy() + "%" +
+    "<br>Level " + G.level + " · Time " + Math.floor(G.elapsed) + "s" +
+    (G.revived ? "<br>Revive already used" : "<br>Watch an ad to revive");
+}
+function endGame(reason) {
+  if (!G.running || G.over) return;
+  G.running = false; G.over = true; AdSDK.gameplayStop();
+  G._prevBest = best;
+  const isRecord = G.score > best && G.score > 0;
+  saveBest(); updateHud();
+  if (isRecord) { SFX.record(); for (let i = 0; i < 5; i++) FX.burst(W * (0.2 + i * 0.15), H * 0.35, [TH.accent, TH.accent2, TH.good][i % 3], 22, 220); }
+  else SFX.over();
+  if (showHint) { localStorage.setItem(SEEN_KEY, "1"); showHint = false; }
+  $("overTitle").textContent = reason === "time" ? "Time's up!" : (reason === "win" ? "You win!" : "Game over");
+  renderOver();
+  $("reviveBtn").style.display = G.revived ? "none" : "";
+  $("doubleBtn").style.display = G.doubled ? "none" : "";
+  $("overlay").style.display = "flex";
+}
+function setPaused(v) {
+  if (!G.running) return;
+  G.paused = v;
+  $("pauseBtn").textContent = G.paused ? "Resume" : "Pause";
+  if (G.paused) AdSDK.gameplayStop(); else AdSDK.gameplayStart();
+}
+function startGame() {
+  initAudio();
+  G.score = 0; G.lives = 3; G.level = 1; G.elapsed = 0; G.timeLeft = RUN_SECONDS;
+  G.revived = false; G.doubled = false; G.moves = 0; G.progress = 0; G.over = false; frame = 0;
+  G.combo = 1; G.stats = { hits: 0, attempts: 0, maxCombo: 1 }; G._acted = false; G.bannerUntil = 0;
+  for (const k in EFFECTS) EFFECTS[k] = 0;
+  FX.parts.length = 0; FX.floats.length = 0; FX.comboT = 0; FX.shakeT = 0; FX.flashT = 0;
+  resetGame();
+  G.running = true; G.paused = false;
+  $("pauseBtn").textContent = "Pause";
+  $("overlay").style.display = "none"; $("bigStart").style.display = "none";
+  updateHud(); AdSDK.gameplayStart();
+}
+function drawOnboarding() {
+  if (!G.running) return;
+  ctx.textAlign = "center";
+  if (G.elapsed < 3.2) {
+    const a = G.elapsed < 0.3 ? G.elapsed / 0.3 : (G.elapsed > 2.6 ? Math.max(0, (3.2 - G.elapsed) / 0.6) : 1);
+    ctx.globalAlpha = a;
+    ctx.fillStyle = TH.accent; ctx.font = "bold 24px sans-serif";
+    ctx.fillText(GOAL_TEXT, W / 2, 74);
+    ctx.globalAlpha = 1;
+  }
+  if (showHint && !G._acted && G.elapsed < 9) {
+    const t = performance.now() / 1000;
+    ctx.globalAlpha = 0.65 + 0.35 * Math.sin(t * 4);
+    ctx.fillStyle = TH.text; ctx.font = "bold 16px sans-serif";
+    ctx.fillText(GESTURE_TEXT, W / 2, H - 110);
+    ctx.strokeStyle = TH.accent; ctx.lineWidth = 3;
+    if (GESTURE_KIND === "drag") {
+      const hx = W / 2 + Math.sin(t * 2.2) * 70;
+      ctx.beginPath(); ctx.arc(hx, H - 78, 15, 0, 6.29); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(W / 2 - 90, H - 78); ctx.lineTo(W / 2 + 90, H - 78); ctx.stroke();
+    } else if (GESTURE_KIND === "swipe") {
+      ctx.beginPath(); ctx.moveTo(W / 2 - 40, H - 78); ctx.lineTo(W / 2 + 40, H - 78); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(W / 2 + 26, H - 90); ctx.lineTo(W / 2 + 42, H - 78); ctx.lineTo(W / 2 + 26, H - 66); ctx.stroke();
+    } else {
+      const r = 12 + 5 * Math.sin(t * 5);
+      ctx.beginPath(); ctx.arc(W / 2, H - 78, Math.abs(r), 0, 6.29); ctx.stroke();
+      ctx.beginPath(); ctx.arc(W / 2, H - 78, 4, 0, 6.29); ctx.fillStyle = TH.accent; ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+function loop(ts) {
+  requestAnimationFrame(loop);
+  const dt = Math.min((ts - lastTs) / 1000 || 0, 0.05); lastTs = ts;
+  if (G.running && !G.paused) {
+    frame++; G.elapsed += dt;
+    for (const k in EFFECTS) if (EFFECTS[k] > 0) EFFECTS[k] = Math.max(0, EFFECTS[k] - dt);
+    if (RUN_SECONDS > 0) { G.timeLeft -= dt; if (G.timeLeft <= 0) { updateHud(); endGame("time"); } }
+    const nl = Math.min(MAX_LEVEL, 1 + Math.floor(G.elapsed / LEVEL_SECONDS));
+    if (nl > G.level) { G.level = nl; banner("Level " + nl + "!"); SFX.levelUp(); FX.burst(W / 2, H / 2, TH.accent, 26, 240); FX.burst(W / 2, H / 2, TH.accent2, 18, 180); updateHud(); }
+    if (G.running) update(dt * timeScale());
+    updateHud();
+  }
+  if (!G.paused) FX.update(dt);
+  ctx.setTransform(RS, 0, 0, RS, 0, 0);
+  ctx.save();
+  if (FX.shakeT > 0) { const m = FX.shakeMag * (FX.shakeT / 0.32); ctx.translate((Math.random() - 0.5) * 2 * m, (Math.random() - 0.5) * 2 * m); }
+  draw();
+  ctx.restore();
+  FX.draw();
+  drawEffectChips();
+  if (RUN_SECONDS > 0) {
+    ctx.fillStyle = TH.panel; ctx.fillRect(10, 10, W - 20, 8);
+    ctx.fillStyle = G.timeLeft > 10 ? TH.accent2 : TH.danger;
+    ctx.fillRect(10, 10, (W - 20) * Math.max(G.timeLeft, 0) / RUN_SECONDS, 8);
+  }
+  if (G.running && performance.now() < G.bannerUntil) {
+    G.bannerT += dt;
+    const p = Math.min(G.bannerT / 0.22, 1), sc = 0.6 + 0.4 * p, slide = (1 - p) * -30;
+    ctx.save(); ctx.translate(0, slide);
+    ctx.globalAlpha = Math.min(1, (G.bannerUntil - performance.now()) / 250);
+    ctx.fillStyle = TH.accent; ctx.fillRect(0, H / 2 - 30, W, 60);
+    ctx.fillStyle = "#231a00"; ctx.font = "bold " + Math.round(24 * sc) + "px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(G.bannerText, W / 2, H / 2 + 8);
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  drawOnboarding();
+  if (!G.running || G.paused) {
+    ctx.fillStyle = "rgba(5,8,25,.55)"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = TH.text; ctx.font = "bold 22px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(!G.running && !G.over ? "Tap to Start" : (G.paused ? "Paused" : ""), W / 2, H / 2);
+  }
+}
+function canvasPos(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) };
+}
+canvas.addEventListener("pointerdown", e => { initAudio(); G._acted = true; const p = canvasPos(e); if (G.running && !G.paused) pointer(p.x, p.y, "down"); });
+canvas.addEventListener("pointermove", e => { const p = canvasPos(e); if (G.running && !G.paused) pointer(p.x, p.y, "move"); });
+canvas.addEventListener("pointerup", e => { const p = canvasPos(e); if (G.running && !G.paused) pointer(p.x, p.y, "up"); });
+document.addEventListener("keydown", e => {
+  const k = e.key;
+  if (k === " " || k === "Spacebar") { e.preventDefault(); initAudio(); if (!G.running && !G.over) startGame(); else if (G.running) setPaused(!G.paused); else if (G.over) startGame(); return; }
+  if (["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(k)) e.preventDefault();
+  G._acted = true;
+  if (G.running && !G.paused) key(k);
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && G.running && !G.paused) setPaused(true); });
+window.addEventListener("blur", () => { if (G.running && !G.paused) setPaused(true); });
+$("startBtn").onclick = () => startGame();
+$("bigStart").addEventListener("click", () => startGame());
+$("bigStart").addEventListener("touchend", e => { e.preventDefault(); startGame(); }, { passive: false });
+document.addEventListener("touchstart", () => { if (!G.running && !G.over) startGame(); }, { capture: true, passive: true });
+document.addEventListener("pointerdown", () => { if (!G.running && !G.over) startGame(); }, { capture: true });
+$("pauseBtn").onclick = () => { initAudio(); setPaused(!G.paused); };
+$("sfxBtn").onclick = () => { initAudio(); setSfx(!sfxOn); };
+$("bgmBtn").onclick = () => { initAudio(); setBgm(!bgmOn); };
+$("volSlider").addEventListener("input", e => { initAudio(); setVolume(e.target.value); });
+// 按键音效（2026-12-11 定版）：所有 UI 按钮点按统一 SFX.click（开始/暂停/声音/再来一局/复活/双倍等），点按时 initAudio
+document.addEventListener("pointerdown", e => { const b = e.target.closest && e.target.closest("button"); if (b) { initAudio(); SFX.click(); } }, true);
+$("againBtn").onclick = () => startGame();
+// Rewarded buttons: lock immediately on click so rapid clicks cannot stack rewards.
+$("reviveBtn").onclick = () => {
+  if (G.revived) return; G.revived = true; $("reviveBtn").style.display = "none"; initAudio();
+  AdSDK.showRewarded(() => {
+    G.over = false; G.running = true; G.paused = false;
+    if (G.lives <= 0) G.lives = 1;
+    if (RUN_SECONDS > 0 && G.timeLeft <= 0) G.timeLeft = 20;
+    reviveEffect();
+    $("overlay").style.display = "none"; updateHud(); AdSDK.gameplayStart();
+  }, () => { G.revived = false; $("reviveBtn").style.display = ""; });
+};
+$("doubleBtn").onclick = () => {
+  if (G.doubled) return; G.doubled = true; $("doubleBtn").style.display = "none"; initAudio();
+  AdSDK.showRewarded(() => {
+    G.score *= 2; saveBest(); updateHud(); renderOver();
+    FX.burst(W / 2, H * 0.4, TH.accent, 24, 220);
+  }, () => { G.doubled = false; $("doubleBtn").style.display = ""; });
+};
+window.__gameState = () => ({ score: G.score, lives: G.lives, level: G.level, running: G.running, paused: G.paused, over: G.over, moves: G.moves, progress: G.progress, elapsed: Math.round(G.elapsed * 10) / 10, timeLeft: Math.round(G.timeLeft * 10) / 10, combo: G.combo, maxCombo: G.stats.maxCombo, accuracy: accuracy() });
+
+
+const SPEED = 1.12;
+let basket = { x: W / 2, targetX: W / 2 }, drops = [], spawnT = 0, combo = 1, invulnT = 0, sinceGoodT = 0;
+// 决策升级（2026-12-11）：限时金色大奖（边缘快落、追赶取舍）+ 升级二选一增益（build 选择）
+let basketW = 0, jackpotT = 11, perkPending = null, perkTimer = 0, lastLevel = 1;
+const PERKS = [
+  { id: "wide", label: "WIDE BASKET", apply() { basketW = Math.min(42, basketW + 14); } },
+  { id: "magnet", label: "MAGNET 8s", apply() { setEffect("magnet", 8); } },
+  { id: "shield", label: "SHIELD +1", apply() { setEffect("shield", 600); } },
+  { id: "points", label: "+60 PTS", apply() { addScore(60, W / 2, H / 2 - 40); } },
+];
+function choosePerk(i) {
+  if (!perkPending) return;
+  const p = perkPending[i]; perkPending = null;
+  p.apply(); SFX.powerup();
+  FX.float(W / 2, H / 2 - 60, p.label + "!", TH.good, 20); FX.burst(W / 2, H / 2, TH.good, 20, 210);
+}
+function spawnJackpot() {
+  const leftSide = Math.random() < 0.5;
+  const x = leftSide ? 30 + Math.random() * 80 : W - 110 + Math.random() * 80; // edge-biased: chasing it means leaving the safe zone
+  drops.push({ x, y: -24, vy: (3.4 + Math.random()) * rampMul(0.16) * SPEED * 1.35, type: "jackpot", rot: 0 });
+  FX.float(x, 70, "JACKPOT 50!", TH.accent, 21); SFX.great();
+}
+function resetGame() { basket.x = basket.targetX = W / 2; drops = []; spawnT = 0; combo = 1; invulnT = 0; sinceGoodT = 0; basketW = 0; jackpotT = 11; perkPending = null; perkTimer = 0; lastLevel = 1; drops.push({ x: W / 2, y: 190, vy: 9, type: "good", rot: 0 }); } // first-reward drop from y=120, slightly faster: first catch within ~1s (人性三查 ttfs)
+function spawn() {
+  const r = Math.random();
+  const grace = G.elapsed < 10 ? 0.45 + G.elapsed * 0.055 : 1; // friendly opening: fewer hazards
+  const rockRatio = G.elapsed < 3 ? 0 : (0.16 + (G.level - 1) * 0.02) * grace; // no hazards in the first 3 seconds
+  let type;
+  if (sinceGoodT > 1.2) type = "good"; // pity timer: keep the action flowing
+  else if (r < 0.09) type = ["magnet", "shield", "slowmo"][Math.floor(Math.random() * 3)];
+  else type = r < 0.66 ? "good" : (r < 1 - rockRatio ? "gold" : "bad");
+  if (type === "good" || type === "gold") sinceGoodT = 0;
+  const isPower = type === "magnet" || type === "shield" || type === "slowmo";
+  drops.push({ x: 24 + Math.random() * (W - 48), y: -24, vy: (2.4 + Math.random() * 2) * rampMul(0.16) * SPEED * (isPower ? 0.7 : 1), type, rot: Math.random() * 6.28 });
+}
+function applyPowerup(type, x, y) {
+  SFX.powerup();
+  if (type === "magnet") { setEffect("magnet", 6); FX.float(x, y, "MAGNET!", TH.accent2, 20); }
+  if (type === "shield") { setEffect("shield", 600); FX.float(x, y, "SHIELD!", TH.good, 20); }
+  if (type === "slowmo") { setEffect("slowmo", 5); FX.float(x, y, "SLOW-MO!", TH.accent, 20); }
+  FX.burst(x, y, TH.accent2, 20, 200);
+}
+function update(dt) {
+  if (invulnT > 0) invulnT -= dt;
+  jackpotT -= dt; if (jackpotT <= 0) { spawnJackpot(); jackpotT = 12 + Math.random() * 4; }
+  if (G.level > lastLevel && !perkPending) {
+    lastLevel = G.level;
+    const a = PERKS[Math.floor(Math.random() * PERKS.length)];
+    let b = PERKS[Math.floor(Math.random() * PERKS.length)]; if (b === a) b = PERKS[(PERKS.indexOf(a) + 1) % PERKS.length];
+    perkPending = [a, b]; perkTimer = 4;
+  }
+  if (perkPending) { perkTimer -= dt; if (perkTimer <= 0) choosePerk(0); }
+  sinceGoodT += dt;
+  basket.x += (basket.targetX - basket.x) * 0.25;
+  basket.x = Math.max(34, Math.min(W - 34, basket.x));
+  spawnT -= dt;
+  if (spawnT <= 0) { spawn(); spawnT = Math.max(0.3, 0.75 / rampMul(0.1)); }
+  for (let i = drops.length - 1; i >= 0; i--) {
+    const d = drops[i]; d.y += d.vy; d.rot += 0.03;
+    if ((d.type === "good" || d.type === "gold") && d.y > H - 260) {
+      const dx = basket.x - d.x;
+      const pull = effectOn("magnet") ? 260 : 110; // gentle catch-assist always on, magnet pulls harder
+      const range = effectOn("magnet") ? 150 : 64;
+      if (Math.abs(dx) < range) d.x += Math.sign(dx) * Math.min(Math.abs(dx), pull * dt);
+    }
+    const catchW = d.type === "bad" ? 34 : 46 + basketW; // forgiving catches, stricter hazard hits; wide-basket perk widens good catches only
+    if (Math.abs(d.x - basket.x) < catchW && Math.abs(d.y - (H - 52)) < 26) {
+      if (d.type === "bad" && invulnT > 0) continue; // mercy window: hazards pass through
+      drops.splice(i, 1); G.moves++;
+      if (d.type === "bad") {
+        statTry();
+        if (effectOn("shield")) { EFFECTS.shield = 0; SFX.shieldHit(); FX.burst(basket.x, H - 52, TH.good, 18, 200); FX.float(basket.x, H - 90, "BLOCKED!", TH.good, 19); combo = 1; resetCombo(); }
+        else { combo = 1; invulnT = 1.4; loseLife(); FX.burst(basket.x, H - 52, TH.danger, 16, 190); }
+      } else if (d.type === "magnet" || d.type === "shield" || d.type === "slowmo") {
+        applyPowerup(d.type, d.x, H - 70);
+      } else {
+        statTry(); statHit();
+        const pts = d.type === "jackpot" ? 50 : (d.type === "gold" ? 10 : 2) * combo;
+        addScore(pts, basket.x, H - 84);
+        SFX.streak(combo);
+        combo = Math.min(combo + 1, 8); setCombo(combo);
+        if (d.type === "gold") FX.burst(d.x, H - 52, TH.accent, 20, 220);
+        if (d.type === "jackpot") { FX.burst(d.x, H - 52, TH.accent, 30, 260); FX.float(basket.x, H - 120, "JACKPOT!", TH.accent, 24); SFX.powerup(); }
+      }
+      continue;
+    }
+    if (d.y > H + 30) {
+      if (d.type === "jackpot") FX.float(d.x, H - 80, "JACKPOT MISSED", TH.muted, 15); // optional risk: no combo penalty for skipping it
+      if (d.type === "good" || d.type === "gold") { statTry(); combo = Math.max(1, Math.floor(combo / 2)); setCombo(combo); SFX.miss(); }
+      drops.splice(i, 1);
+    }
+  }
+}
+function drawShape(d) {
+  ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.rot);
+  if (d.type === "bad") { ctx.fillStyle = TH.danger; ctx.beginPath(); ctx.moveTo(-13,-6); ctx.lineTo(-4,-13); ctx.lineTo(10,-9); ctx.lineTo(13,4); ctx.lineTo(3,13); ctx.lineTo(-10,9); ctx.closePath(); ctx.fill(); }
+  else if (d.type === "magnet" || d.type === "shield" || d.type === "slowmo") {
+    const pulse = 1 + 0.12 * Math.sin(performance.now() / 160);
+    ctx.scale(pulse, pulse);
+    ctx.fillStyle = d.type === "magnet" ? TH.accent2 : (d.type === "shield" ? TH.good : TH.accent);
+    ctx.beginPath(); ctx.arc(0, 0, 13, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "#231a00"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(d.type === "magnet" ? "M" : (d.type === "shield" ? "S" : "T"), 0, 5);
+  }
+  else if (d.type === "jackpot") {
+    const pulse = 1 + 0.15 * Math.sin(performance.now() / 120);
+    ctx.scale(pulse, pulse);
+    ctx.strokeStyle = TH.accent; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 21, 0, 6.29); ctx.stroke();
+    ctx.fillStyle = TH.accent; ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = -Math.PI/2 + i * (Math.PI*4/5); const px = Math.cos(a)*15, py = Math.sin(a)*15; i === 0 ? ctx.moveTo(px,py) : ctx.lineTo(px,py); } ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#231a00"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.fillText("50", 0, 4);
+  }
+  else { ctx.fillStyle = d.type === "gold" ? TH.accent : TH.accent2; ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = -Math.PI/2 + i * (Math.PI*4/5); const px = Math.cos(a)*12, py = Math.sin(a)*12; i === 0 ? ctx.moveTo(px,py) : ctx.lineTo(px,py); } ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+}
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = TH.bg; ctx.fillRect(0, 0, W, H);
+  for (const d of drops) drawShape(d);
+  if (effectOn("shield")) { ctx.strokeStyle = TH.good; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(basket.x, H - 50, 52, Math.PI, 2 * Math.PI); ctx.stroke(); }
+  if (invulnT > 0) ctx.globalAlpha = Math.floor(performance.now() / 110) % 2 === 0 ? 0.45 : 1;
+  const bw = 42 + basketW;
+  ctx.fillStyle = TH.accent; ctx.beginPath();
+  ctx.moveTo(basket.x - bw, H - 66); ctx.lineTo(basket.x + bw, H - 66); ctx.lineTo(basket.x + bw - 12, H - 34); ctx.lineTo(basket.x - bw + 12, H - 34); ctx.closePath(); ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = TH.text; ctx.font = "bold 15px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("Combo x" + combo, W / 2, 40);
+  if (perkPending) {
+    ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(0, H / 2 - 90, W, 180);
+    ctx.fillStyle = TH.text; ctx.font = "bold 18px sans-serif";
+    ctx.fillText("LEVEL UP! CHOOSE (" + Math.ceil(perkTimer) + "s)", W / 2, H / 2 - 58);
+    ctx.font = "bold 16px sans-serif";
+    ctx.fillStyle = TH.accent2; ctx.fillRect(20, H / 2 - 40, W / 2 - 30, 64);
+    ctx.fillStyle = TH.accent; ctx.fillRect(W / 2 + 10, H / 2 - 40, W / 2 - 30, 64);
+    ctx.fillStyle = TH.bg;
+    ctx.fillText("1: " + perkPending[0].label, W / 4 + 5, H / 2 - 2);
+    ctx.fillText("2: " + perkPending[1].label, W * 3 / 4 - 5, H / 2 - 2);
+  }
+}
+function pointer(x, y, kind) { if (perkPending && kind === "down") { choosePerk(x < W / 2 ? 0 : 1); return; } basket.targetX = x; if (kind === "down") G.moves++; }
+function key(k) { if (perkPending && (k === "1" || k === "2")) { choosePerk(k === "1" ? 0 : 1); return; } if (k === "ArrowLeft" || k === "a") basket.targetX -= 40; if (k === "ArrowRight" || k === "d") basket.targetX += 40; }
+function reviveEffect() { drops = drops.filter(d => d.type !== "bad"); G.timeLeft += 15; }
+
+// ===== Init (after genre code so its state variables exist) =====
+resetGame(); updateHud(); syncAudioBtns(); setVolume(volume); AdSDK.init();
+requestAnimationFrame(loop);
+// Fit the canvas inside short iframes (e.g. 800x450 portals): scale by width AND height.
+(function () {
+  function fit() {
+    var c = document.getElementById("game");
+    if (!c || !document.body) return;
+    document.body.classList.toggle("fit-compact", window.innerHeight < 620);
+    var chrome = 0;
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el === c || el.id === "overlay" || el.id === "bigStart" || el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
+      var r = el.getBoundingClientRect();
+      if (!r.height) return;
+      var cs = getComputedStyle(el);
+      chrome += r.height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+    });
+    var availH = window.innerHeight - chrome - 16;
+    var availW = window.innerWidth - 16;
+    var ratio = c.width / c.height;
+    var h = Math.max(Math.min(availH, availW / ratio), 120);
+    c.style.width = (h * ratio) + "px";
+    c.style.height = h + "px";
+  }
+  window.addEventListener("resize", fit);
+  window.addEventListener("orientationchange", fit);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  fit(); setTimeout(fit, 50); setTimeout(fit, 300);
+})();
+</script>
+
+<script>
+// Plain build: no ads, so relabel reward buttons.
+(function () {
+  var r = document.getElementById("reviveBtn"), d = document.getElementById("doubleBtn");
+  if (r) r.textContent = "Revive";
+  if (d) d.textContent = "Double score";
+})();
+</script>
+
+<script>
+// Fit the canvas inside the iframe: scale by available width AND height.
+(function () {
+  function fit() {
+    var c = document.getElementById("game");
+    if (!c || !document.body) return;
+    document.body.classList.toggle("fit-compact", window.innerHeight < 620);
+    var chrome = 0;
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el === c || el.id === "overlay" || el.id === "bigStart" || el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
+      var r = el.getBoundingClientRect();
+      if (!r.height) return;
+      var cs = getComputedStyle(el);
+      chrome += r.height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+    });
+    var availH = window.innerHeight - chrome - 16;
+    var availW = window.innerWidth - 16;
+    var ratio = c.width / c.height;
+    var h = Math.min(availH, availW / ratio);
+    h = Math.max(h, 120);
+    c.style.width = (h * ratio) + "px";
+    c.style.height = h + "px";
+  }
+  window.addEventListener("resize", fit);
+  window.addEventListener("orientationchange", fit);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  fit(); setTimeout(fit, 50); setTimeout(fit, 300);
+})();
+</script>
+</body>
+</html>
