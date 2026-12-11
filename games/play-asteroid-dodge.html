@@ -455,7 +455,7 @@ const PERKS = [
   { id: "shield", label: "护盾 +1", apply() { setEffect("shield", 600); } },
   { id: "magnet", label: "磁铁 8 秒", apply() { setEffect("magnet", 8); } },
   { id: "slow", label: "慢动作 5 秒", apply() { setEffect("slowmo", 5); } },
-  { id: "points", label: "+100 PTS", apply() { G._bonus = (G._bonus || 0) + 100; FX.float(ship.x, ship.y - 40, "+100", TH.accent, 20); } },
+  { id: "points", label: "+100 分", apply() { G._bonus = (G._bonus || 0) + 100; FX.float(ship.x, ship.y - 40, "+100", TH.accent, 20); } },
 ];
 function choosePerk(i) {
   if (!perkPending) return;

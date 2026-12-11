@@ -456,7 +456,7 @@ const PERKS = [
   { id: "peek", label: "看全部牌", apply() { peekT = 1.2; } },
   { id: "time", label: "+8s TIME", apply() { G.timeLeft += 8; } },
   { id: "double", label: "双倍 x2", apply() { setEffect("boost", 10); } },
-  { id: "points", label: "+120 PTS", apply() { addScore(120, W / 2, H / 2 - 40); } },
+  { id: "points", label: "+120 分", apply() { addScore(120, W / 2, H / 2 - 40); } },
 ];
 function choosePerk(i) {
   if (!perkPending) return;

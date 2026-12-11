@@ -456,7 +456,7 @@ const PERKS = [
   { id: "freeze", label: "冻结 3 秒", apply() { setEffect("freeze", 3); SFX.freeze(); } },
   { id: "double", label: "双倍 x2", apply() { setEffect("boost", 6); } },
   { id: "time", label: "+5s TIME", apply() { G.timeLeft += 5; } },
-  { id: "points", label: "+80 PTS", apply() { addScore(80, W / 2, H / 2 - 40); } },
+  { id: "points", label: "+80 分", apply() { addScore(80, W / 2, H / 2 - 40); } },
 ];
 function choosePerk(i) {
   if (!perkPending) return;

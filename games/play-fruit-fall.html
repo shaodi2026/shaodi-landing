@@ -455,7 +455,7 @@ const PERKS = [
   { id: "wide", label: "宽篮子", apply() { basketW = Math.min(42, basketW + 14); } },
   { id: "magnet", label: "磁铁 8 秒", apply() { setEffect("magnet", 8); } },
   { id: "shield", label: "护盾 +1", apply() { setEffect("shield", 600); } },
-  { id: "points", label: "+60 PTS", apply() { addScore(60, W / 2, H / 2 - 40); } },
+  { id: "points", label: "+60 分", apply() { addScore(60, W / 2, H / 2 - 40); } },
 ];
 function choosePerk(i) {
   if (!perkPending) return;
