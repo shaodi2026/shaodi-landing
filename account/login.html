@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录 - 邵迪</title><meta name="description" content="登录邵迪站账号，查看服务与额度。"><link rel="canonical" href="https://go.shaodi.cn/account/login.html"></head><body style="font-family:system-ui,sans-serif;max-width:520px;margin:40px auto;padding:0 20px;line-height:1.7"><h1>登录</h1><form id="f"><p><label>邮箱<br><input id="email" type="email" required style="width:100%;padding:10px;font-size:16px"></label></p><p><label>密码<br><input id="pw" type="password" required style="width:100%;padding:10px;font-size:16px"></label></p><p><button type="submit" style="width:100%;padding:12px;font-size:16px;background:#2563eb;color:#fff;border:0;border-radius:8px">登录</button></p></form><p id="msg"></p><p>还没有账号？<a href="/account/register.html">去注册</a></p><p>忘记密码：发邮件到 contact@shaodi.cn 说明注册邮箱，我们核实后帮你重置。</p><p><a href="/">返回首页</a></p><script>
+const API='https://bind.go.shaodi.cn';
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('msg');m.textContent='正在登录…';
+try{const r=await fetch(API+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value.trim(),password:document.getElementById('pw').value})});const d=await r.json();
+if(r.ok){localStorage.setItem('shaodi_token',d.token);m.textContent='登录成功，正在进入账号中心…';location.href='/account/';}
+else m.textContent='邮箱或密码不对，请检查。';}
+catch(_){m.textContent='登录通道开通中，请稍后再试，或先浏览服务页面。';}});
+</script></body></html>

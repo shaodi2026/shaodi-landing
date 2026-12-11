@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>注册账号 - 邵迪</title><meta name="description" content="注册邵迪站账号：一个账号使用微信AI助手、AI模型额度与各项服务。邮箱加密码注册，免费。"><link rel="canonical" href="https://go.shaodi.cn/account/register.html"></head><body style="font-family:system-ui,sans-serif;max-width:520px;margin:40px auto;padding:0 20px;line-height:1.7"><h1>注册账号</h1><p>一个账号使用本站服务：微信AI助手绑定、AI模型额度、服务进度查询。注册免费。</p><form id="f"><p><label>邮箱<br><input id="email" type="email" required style="width:100%;padding:10px;font-size:16px"></label></p><p><label>密码（至少8位）<br><input id="pw" type="password" required minlength="8" style="width:100%;padding:10px;font-size:16px"></label></p><p><label>称呼（选填）<br><input id="name" type="text" style="width:100%;padding:10px;font-size:16px"></label></p><p><button type="submit" style="width:100%;padding:12px;font-size:16px;background:#2563eb;color:#fff;border:0;border-radius:8px">注册</button></p></form><p id="msg"></p><p>已有账号？<a href="/account/login.html">去登录</a></p><p><a href="/">返回首页</a></p><script>
+const API='https://bind.go.shaodi.cn';
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('msg');m.textContent='正在注册…';
+const email=document.getElementById('email').value.trim(),password=document.getElementById('pw').value,name=document.getElementById('name').value.trim();
+try{const r=await fetch(API+'/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,name})});const d=await r.json();
+if(r.ok){localStorage.setItem('shaodi_token',d.token);m.textContent='注册成功，正在进入账号中心…';location.href='/account/';}
+else if(d.error==='exists')m.textContent='这个邮箱已注册，请直接登录。';
+else if(d.error==='weak_password')m.textContent='密码至少8位。';
+else if(d.error==='bad_email')m.textContent='邮箱格式不对，请检查。';
+else m.textContent='注册失败，请稍后再试。';}
+catch(_){m.innerHTML='注册通道开通中。先把注册意向发给我们，通道开通后优先为你建号：<a href="mailto:contact@shaodi.cn?subject='+encodeURIComponent('注册意向')+'&body='+encodeURIComponent('邮箱：'+email+'\n称呼：'+name+'\n想用的服务：')+'">点这里发邮件登记</a>（不要在邮件里写密码）。';}});
+</script></body></html>
