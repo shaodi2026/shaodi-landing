@@ -3,7 +3,7 @@ let API='https://bind.go.shaodi.cn';
 const apiReady=fetch('/bind-config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{if(c&&c.base)API=c.base;}).catch(()=>{});
 document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('msg');m.textContent='正在注册…';
 const email=document.getElementById('email').value.trim(),password=document.getElementById('pw').value,name=document.getElementById('name').value.trim();
-try{await apiReady;const r=await fetch(API+'/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,name})});const d=await r.json();
+try{await apiReady;const r=await fetch(API+'/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json','X-Pinggy-No-Screen':'1'},body:JSON.stringify({email,password,name})});const d=await r.json();
 if(r.ok){m.innerHTML='注册成功！激活码已发到你的邮箱（几分钟内到），请到<a href="/account/login.html">登录页</a>输入激活码完成激活。';}
 else if(d.error==='exists')m.textContent='这个邮箱已注册，请直接登录。';
 else if(d.error==='weak_password')m.textContent='密码至少8位。';

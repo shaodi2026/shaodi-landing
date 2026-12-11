@@ -2,6 +2,6 @@
 let API='https://bind.go.shaodi.cn';
 const apiReady=fetch('/bind-config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{if(c&&c.base)API=c.base;}).catch(()=>{});const t=localStorage.getItem('shaodi_token');const box=document.getElementById('box');
 if(!t){box.innerHTML='你还没有登录。<a href="/account/login.html">去登录</a> 或 <a href="/account/register.html">注册新账号</a>。';}
-else{apiReady.then(()=>fetch(API+'/api/auth/me',{headers:{Authorization:'Bearer '+t}}).then(async r=>{if(!r.ok)throw 0;const d=await r.json();box.innerHTML='账号邮箱：'+d.email+(d.name?'<br>称呼：'+d.name:'')+'<br>注册时间：'+new Date(d.created_at*1000).toLocaleString('zh-CN')+'<br>状态：正常';}).catch(()=>{box.innerHTML='登录已过期或通道开通中。<a href="/account/login.html">重新登录</a>';}));}
+else{apiReady.then(()=>fetch(API+'/api/auth/me',{headers:{Authorization:'Bearer '+t,'X-Pinggy-No-Screen':'1'}}).then(async r=>{if(!r.ok)throw 0;const d=await r.json();box.innerHTML='账号邮箱：'+d.email+(d.name?'<br>称呼：'+d.name:'')+'<br>注册时间：'+new Date(d.created_at*1000).toLocaleString('zh-CN')+'<br>状态：正常';}).catch(()=>{box.innerHTML='登录已过期或通道开通中。<a href="/account/login.html">重新登录</a>';}));}
 document.getElementById('out').addEventListener('click',()=>{localStorage.removeItem('shaodi_token');location.href='/account/login.html';});
 </script></body></html>

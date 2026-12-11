@@ -58,14 +58,14 @@ var apiReady=fetch('/bind-config.json',{cache:'no-store'}).then(function(r){retu
 var btn=document.getElementById('bind-btn'),area=document.getElementById('bind-area'),img=document.getElementById('bind-qr'),st=document.getElementById('bind-status');
 var timer=null;
 function poll(qid){
-  fetch(API+'/api/bind/status?qrcode_id='+encodeURIComponent(qid)).then(function(r){return r.json()}).then(function(d){
+  fetch(API+'/api/bind/status?qrcode_id='+encodeURIComponent(qid),{headers:{'X-Pinggy-No-Screen':'1'}}).then(function(r){return r.json()}).then(function(d){
     if(d.status==='connected'){st.textContent='已连接成功！助手会在微信里先给你发问候，免费 2 个月已开始计时。';clearInterval(timer);}
     else if(d.status==='scanned'){st.textContent='已扫码，请在微信里点确认签署…';}
     else if(d.status==='expired'){st.textContent='二维码已过期，正在刷新…';clearInterval(timer);start();}
   }).catch(function(){});
 }
 function start(){
-  apiReady.then(function(){fetch(API+'/api/bind/qrcode').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  apiReady.then(function(){fetch(API+'/api/bind/qrcode',{headers:{'X-Pinggy-No-Screen':'1'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     img.src=d.qr_png_data_uri;st.textContent='等待扫码…';
     timer=setInterval(function(){poll(d.qrcode_id)},2500);
   }).catch(function(){st.textContent='连接通道开通中，请稍后再试。';});});
