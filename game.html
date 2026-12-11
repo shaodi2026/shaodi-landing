@@ -3,32 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>星尘收集者</title>
+<title>宝石雨</title>
 
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; }
-  body { background: #0a1f14; color: #ecfff2; font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 0; overflow: hidden; padding: 6px; }
+  body { background: #06182b; color: #eaf6ff; font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 0; overflow: hidden; padding: 6px; }
   body.fit-compact h1 { font-size: 15px; margin: 0; }
   body.fit-compact .sub, body.fit-compact .tip { display: none; }
   body.fit-compact .hud { margin-bottom: 4px; font-size: 12px; gap: 10px; }
   body.fit-compact .btns { margin-top: 6px; }
   body.fit-compact button { padding: 6px 14px; font-size: 13px; }
   h1 { font-size: 20px; margin: 4px 0 2px; letter-spacing: 1px; }
-  .sub { font-size: 12px; color: #9ad8b4; margin-bottom: 10px; }
+  .sub { font-size: 12px; color: #9ac2d8; margin-bottom: 10px; }
   .hud { display: flex; gap: 14px; font-size: 14px; margin-bottom: 8px; flex-wrap: wrap; justify-content: center; }
-  .hud b { color: #ffe27d; font-size: 16px; }
-  canvas { background: #123524; border: 2px solid #2e6b4a; border-radius: 12px; touch-action: none; max-width: 100%; max-height: 100%; height: auto; }
+  .hud b { color: #7dd7ff; font-size: 16px; }
+  canvas { background: #0d2c47; border: 2px solid #2e5f8a; border-radius: 12px; touch-action: none; max-width: 100%; max-height: 100%; height: auto; }
   .btns { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; justify-content: center; }
-  button { background: #ffe27d; color: #231a00; border: 0; border-radius: 999px; padding: 10px 22px; font-size: 15px; font-weight: 700; cursor: pointer; }
-  button.secondary { background: #2e6b4a; color: #ecfff2; }
-  .tip { font-size: 12px; color: #9ad8b4; margin-top: 10px; text-align: center; line-height: 1.6; max-width: 440px; }
+  button { background: #7dd7ff; color: #231a00; border: 0; border-radius: 999px; padding: 10px 22px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  button.secondary { background: #2e5f8a; color: #eaf6ff; }
+  .tip { font-size: 12px; color: #9ac2d8; margin-top: 10px; text-align: center; line-height: 1.6; max-width: 440px; }
   #overlay { position: fixed; inset: 0; background: rgba(5,8,25,.82); display: none; align-items: center; justify-content: center; z-index: 9; }
   #bigStart { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 8; font-size: 22px; padding: 18px 44px; box-shadow: 0 6px 24px rgba(0,0,0,.45); }
-  .card { background: #123524; border: 1px solid #2e6b4a; border-radius: 16px; padding: 24px; text-align: center; max-width: 88vw; width: 340px; max-height: 92vh; overflow-y: auto; }
+  .card { background: #0d2c47; border: 1px solid #2e5f8a; border-radius: 16px; padding: 24px; text-align: center; max-width: 88vw; width: 340px; max-height: 92vh; overflow-y: auto; }
   .card h2 { margin-bottom: 8px; }
   .card p { font-size: 14px; line-height: 1.7; margin-bottom: 14px; }
-  .record { color: #ffe27d; font-size: 17px; letter-spacing: 1px; }
+  .record { color: #7dd7ff; font-size: 17px; letter-spacing: 1px; }
 </style>
 
 <style>
@@ -43,8 +43,8 @@
 </style>
 </head>
 <body>
-<h1>星尘收集者</h1>
-<div class="sub">接星尘躲尖刺</div>
+<h1>宝石雨</h1>
+<div class="sub">接宝石躲炸弹</div>
 <div class="hud">
   <span>分数 <b id="score">0</b></span>
   <span>生命 <b id="lives">3</b></span>
@@ -61,7 +61,7 @@
   <button id="bgmBtn" class="secondary">背景音乐：开</button>
   <span class="volctl"><label for="volSlider">音量</label><input id="volSlider" type="range" min="0" max="100" step="1" value="70"><span id="volVal">70</span></span>
 </div>
-<p class="tip">拖动或用左右方向键移动篮子。接住掉落的星尘得分，接到皇冠5倍分，躲开尖刺。价值50分的金色大奖会在屏幕边缘快速落下：追过去抢，还是稳住安全区？每升一级二选一增益（加宽篮子、磁铁、护盾、加分）。道具：磁=磁铁、盾=护盾、慢=慢动作。连续接住攒连击。</p>
+<p class="tip">拖动或用左右方向键移动篮子。接住掉落的苹果得分，接到西瓜5倍分，躲开炸弹。价值50分的金色大奖会在屏幕边缘快速落下：追过去抢，还是稳住安全区？每升一级二选一增益（加宽篮子、磁铁、护盾、加分）。道具：磁=磁铁、盾=护盾、慢=慢动作。连续接住攒连击。</p>
 <div id="overlay">
   <div class="card">
     <h2 id="overTitle"></h2>
@@ -79,8 +79,8 @@
 "use strict";
 const W = 420, H = 560;
 const RUN_SECONDS = 40, LEVEL_SECONDS = 10, MAX_LEVEL = 8;
-const BEST_KEY = "factoryCatcher3fb0e3", MUTE_KEY = "factoryCatcher3fb0e3Muted", SEEN_KEY = "factoryCatcher3fb0e3Seen";
-const GOAL_TEXT = "接住掉落的星尘！";
+const BEST_KEY = "factoryCatcher710752", MUTE_KEY = "factoryCatcher710752Muted", SEEN_KEY = "factoryCatcher710752Seen";
+const GOAL_TEXT = "接住掉落的宝石！";
 const GESTURE_TEXT = "拖动移动篮子";
 const GESTURE_KIND = "drag";
 const canvas = document.getElementById("game"), ctx = canvas.getContext("2d");
@@ -90,7 +90,7 @@ const RS = (() => { let r = Math.max(2, Math.ceil(1920 / Math.max(W, H))); while
 canvas.width = W * RS; canvas.height = H * RS;
 ctx.imageSmoothingEnabled = true;
 const $ = id => document.getElementById(id);
-const TH = {"name":"forest","bg":"#0a1f14","panel":"#123524","border":"#2e6b4a","accent":"#ffe27d","accent2":"#7dffb2","text":"#ecfff2","muted":"#9ad8b4","danger":"#ff7d6b","good":"#c6ff7d"};
+const TH = {"name":"ocean","bg":"#06182b","panel":"#0d2c47","border":"#2e5f8a","accent":"#7dd7ff","accent2":"#ffd75e","text":"#eaf6ff","muted":"#9ac2d8","danger":"#ff8a6b","good":"#7dffce"};
 
 // ===== Ad adapter: plain build (no third-party SDK; local fallback grants rewards) =====
 
@@ -449,7 +449,7 @@ $("doubleBtn").onclick = () => {
 window.__gameState = () => ({ score: G.score, lives: G.lives, level: G.level, running: G.running, paused: G.paused, over: G.over, moves: G.moves, progress: G.progress, elapsed: Math.round(G.elapsed * 10) / 10, timeLeft: Math.round(G.timeLeft * 10) / 10, combo: G.combo, maxCombo: G.stats.maxCombo, accuracy: accuracy() });
 
 
-const SPEED = 1.12;
+const SPEED = 1.16;
 let basket = { x: W / 2, targetX: W / 2 }, drops = [], spawnT = 0, combo = 1, invulnT = 0, sinceGoodT = 0;
 // 决策升级（2026-12-11）：限时金色大奖（边缘快落、追赶取舍）+ 升级二选一增益（build 选择）
 let basketW = 0, jackpotT = 11, perkPending = null, perkTimer = 0, lastLevel = 1;
@@ -457,7 +457,7 @@ const PERKS = [
   { id: "wide", label: "加宽篮子", apply() { basketW = Math.min(42, basketW + 14); } },
   { id: "magnet", label: "磁铁 8秒", apply() { setEffect("magnet", 8); } },
   { id: "shield", label: "护盾 +1", apply() { setEffect("shield", 600); } },
-  { id: "points", label: "+60分", apply() { addScore(60, W / 2, H / 2 - 40); } },
+  { id: "points", label: "+60 分", apply() { addScore(60, W / 2, H / 2 - 40); } },
 ];
 function choosePerk(i) {
   if (!perkPending) return;
@@ -469,7 +469,7 @@ function spawnJackpot() {
   const leftSide = Math.random() < 0.5;
   const x = leftSide ? 30 + Math.random() * 80 : W - 110 + Math.random() * 80; // edge-biased: chasing it means leaving the safe zone
   drops.push({ x, y: -24, vy: (3.4 + Math.random()) * rampMul(0.16) * SPEED * 1.35, type: "jackpot", rot: 0 });
-  FX.float(x, 70, "金色大奖 50分！", TH.accent, 21); SFX.great();
+  FX.float(x, 70, "金色大奖 50！", TH.accent, 21); SFX.great();
 }
 function resetGame() { basket.x = basket.targetX = W / 2; drops = []; spawnT = 0; combo = 1; invulnT = 0; sinceGoodT = 0; basketW = 0; jackpotT = 11; perkPending = null; perkTimer = 0; lastLevel = 1; drops.push({ x: W / 2, y: 190, vy: 9, type: "good", rot: 0 }); } // first-reward drop from y=120, slightly faster: first catch within ~1s (人性三查 ttfs)
 function spawn() {
@@ -488,7 +488,7 @@ function applyPowerup(type, x, y) {
   SFX.powerup();
   if (type === "magnet") { setEffect("magnet", 6); FX.float(x, y, "磁铁！", TH.accent2, 20); }
   if (type === "shield") { setEffect("shield", 600); FX.float(x, y, "护盾！", TH.good, 20); }
-  if (type === "slowmo") { setEffect("slowmo", 5); FX.float(x, y, "慢动作！", TH.accent, 20); }
+  if (type === "slowmo") { setEffect("slowmo", 5); FX.float(x, y, "SLOW-MO!", TH.accent, 20); }
   FX.burst(x, y, TH.accent2, 20, 200);
 }
 function update(dt) {
@@ -520,7 +520,7 @@ function update(dt) {
       drops.splice(i, 1); G.moves++;
       if (d.type === "bad") {
         statTry();
-        if (effectOn("shield")) { EFFECTS.shield = 0; SFX.shieldHit(); FX.burst(basket.x, H - 52, TH.good, 18, 200); FX.float(basket.x, H - 90, "护盾抵挡！", TH.good, 19); combo = 1; resetCombo(); }
+        if (effectOn("shield")) { EFFECTS.shield = 0; SFX.shieldHit(); FX.burst(basket.x, H - 52, TH.good, 18, 200); FX.float(basket.x, H - 90, "BLOCKED!", TH.good, 19); combo = 1; resetCombo(); }
         else { combo = 1; invulnT = 1.4; loseLife(); FX.burst(basket.x, H - 52, TH.danger, 16, 190); }
       } else if (d.type === "magnet" || d.type === "shield" || d.type === "slowmo") {
         applyPowerup(d.type, d.x, H - 70);
@@ -551,7 +551,7 @@ function drawShape(d) {
     ctx.fillStyle = d.type === "magnet" ? TH.accent2 : (d.type === "shield" ? TH.good : TH.accent);
     ctx.beginPath(); ctx.arc(0, 0, 13, 0, 6.29); ctx.fill();
     ctx.fillStyle = "#231a00"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(d.type === "magnet" ? "磁" : (d.type === "shield" ? "盾" : "慢"), 0, 5);
+    ctx.fillText(d.type === "magnet" ? "M" : (d.type === "shield" ? "S" : "T"), 0, 5);
   }
   else if (d.type === "jackpot") {
     const pulse = 1 + 0.15 * Math.sin(performance.now() / 120);
