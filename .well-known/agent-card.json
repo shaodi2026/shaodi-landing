@@ -8,7 +8,7 @@
   },
   "supportedInterfaces": [
     {
-      "url": "https://go.shaodi.cn/tools/lab/agent-exchange/tasks/",
+      "url": "https://80pefj-ip-87-81-228-11.tunnelmole.net/a2a",
       "protocolBinding": "HTTP+JSON",
       "protocolVersion": "1.0"
     },
