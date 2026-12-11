@@ -54,6 +54,7 @@ ul{padding-left:20px}</style>
 <script>
 (function(){
 var API='https://bind.go.shaodi.cn';
+var apiReady=fetch('/bind-config.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){if(c&&c.base)API=c.base;}).catch(function(){});
 var btn=document.getElementById('bind-btn'),area=document.getElementById('bind-area'),img=document.getElementById('bind-qr'),st=document.getElementById('bind-status');
 var timer=null;
 function poll(qid){
@@ -64,10 +65,10 @@ function poll(qid){
   }).catch(function(){});
 }
 function start(){
-  fetch(API+'/api/bind/qrcode').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  apiReady.then(function(){fetch(API+'/api/bind/qrcode').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     img.src=d.qr_png_data_uri;st.textContent='等待扫码…';
     timer=setInterval(function(){poll(d.qrcode_id)},2500);
-  }).catch(function(){st.textContent='连接通道开通中，请稍后再试。';});
+  }).catch(function(){st.textContent='连接通道开通中，请稍后再试。';});});
 }
 btn.addEventListener('click',function(){area.style.display='block';btn.style.display='none';start();});
 })();
