@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Critter Pop Rush</title>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body { background: #06182b; color: #eaf6ff; font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 0; overflow: hidden; padding: 6px; }
+  body.fit-compact h1 { font-size: 15px; margin: 0; }
+  body.fit-compact .sub, body.fit-compact .tip { display: none; }
+  body.fit-compact .hud { margin-bottom: 4px; font-size: 12px; gap: 10px; }
+  body.fit-compact .btns { margin-top: 6px; }
+  body.fit-compact button { padding: 6px 14px; font-size: 13px; }
+  h1 { font-size: 20px; margin: 4px 0 2px; letter-spacing: 1px; }
+  .sub { font-size: 12px; color: #9ac2d8; margin-bottom: 10px; }
+  .hud { display: flex; gap: 14px; font-size: 14px; margin-bottom: 8px; flex-wrap: wrap; justify-content: center; }
+  .hud b { color: #7dd7ff; font-size: 16px; }
+  canvas { background: #0d2c47; border: 2px solid #2e5f8a; border-radius: 12px; touch-action: none; max-width: 100%; max-height: 100%; height: auto; }
+  .btns { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; justify-content: center; }
+  button { background: #7dd7ff; color: #231a00; border: 0; border-radius: 999px; padding: 10px 22px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  button.secondary { background: #2e5f8a; color: #eaf6ff; }
+  .tip { font-size: 12px; color: #9ac2d8; margin-top: 10px; text-align: center; line-height: 1.6; max-width: 440px; }
+  #overlay { position: fixed; inset: 0; background: rgba(5,8,25,.82); display: none; align-items: center; justify-content: center; z-index: 9; }
+  #bigStart { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 8; font-size: 22px; padding: 18px 44px; box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+  .card { background: #0d2c47; border: 1px solid #2e5f8a; border-radius: 16px; padding: 24px; text-align: center; max-width: 88vw; width: 340px; max-height: 92vh; overflow-y: auto; }
+  .card h2 { margin-bottom: 8px; }
+  .card p { font-size: 14px; line-height: 1.7; margin-bottom: 14px; }
+  .record { color: #7dd7ff; font-size: 17px; letter-spacing: 1px; }
+</style>
+
+<style>
+  html, body { height: 100%; }
+  body { overflow: hidden; padding: 6px; min-height: 0; }
+  canvas { max-width: 100%; max-height: 100%; }
+  body.fit-compact h1 { font-size: 15px; margin: 0; }
+  body.fit-compact .sub, body.fit-compact .tip { display: none; }
+  body.fit-compact .hud { margin-bottom: 4px; font-size: 12px; gap: 10px; }
+  body.fit-compact .btns { margin-top: 6px; }
+  body.fit-compact button { padding: 6px 14px; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Critter Pop Rush</h1>
+<div class="sub">Reaction tapping game</div>
+<div class="hud">
+  <span>Score <b id="score">0</b></span>
+  <span>Lives <b id="lives">3</b></span>
+  <span>Level <b id="level">1</b></span>
+  <span>Time <b id="time">45</b></span>
+  <span>Best <b id="best">0</b></span>
+</div>
+<canvas id="game" width="420" height="560"></canvas>
+<button id="bigStart">Start Game</button>
+<div class="btns">
+  <button id="startBtn">Start Game</button>
+  <button id="pauseBtn" class="secondary">Pause</button>
+  <button id="sfxBtn" class="secondary">SFX On</button>
+  <button id="bgmBtn" class="secondary">Music On</button>
+  <span class="volctl"><label for="volSlider">Vol</label><input id="volSlider" type="range" min="0" max="100" step="1" value="70"><span id="volVal">70</span></span>
+</div>
+<p class="tip">Tap the critters as they pop up. Normal critters score 10, golden ones 30. A RUSH critter worth 60 appears for less than a second: drop everything for it or keep your combo safe. Hit the snowflake to freeze every critter in place. Every combo of 8 opens a perk choice (freeze, double points, extra time, bonus points). Avoid the bombs or you lose a life. 45 seconds per run.</p>
+<div id="overlay">
+  <div class="card">
+    <h2 id="overTitle"></h2>
+    <p id="overText"></p>
+    <div class="btns">
+      <button id="reviveBtn">Revive</button>
+      <button id="doubleBtn">Double score</button>
+      <button id="againBtn" class="secondary">Play again</button>
+    </div>
+    <p class="tip">Revive once or double your score once per run.</p>
+  </div>
+</div>
+<script>
+
+"use strict";
+const W = 420, H = 560;
+const RUN_SECONDS = 45, LEVEL_SECONDS = 8, MAX_LEVEL = 8;
+const BEST_KEY = "factoryWhack60ca8b", MUTE_KEY = "factoryWhack60ca8bMuted", SEEN_KEY = "factoryWhack60ca8bSeen";
+const GOAL_TEXT = "Whack the critters!";
+const GESTURE_TEXT = "Tap critters as they pop up";
+const GESTURE_KIND = "tap";
+const canvas = document.getElementById("game"), ctx = canvas.getContext("2d");
+// Hi-res rendering (1080p+): backing store scaled so the long side reaches >=1920px,
+// capped for performance; all game code keeps drawing in logical W/H coordinates.
+const RS = (() => { let r = Math.max(2, Math.ceil(1920 / Math.max(W, H))); while (r > 1 && W * r * H * r > 4200000) r--; return r; })();
+canvas.width = W * RS; canvas.height = H * RS;
+ctx.imageSmoothingEnabled = true;
+const $ = id => document.getElementById(id);
+const TH = {"name":"ocean","bg":"#06182b","panel":"#0d2c47","border":"#2e5f8a","accent":"#7dd7ff","accent2":"#ffd75e","text":"#eaf6ff","muted":"#9ac2d8","danger":"#ff8a6b","good":"#7dffce"};
+
+// ===== Ad adapter: plain build (no third-party SDK; local fallback grants rewards) =====
+
+function __platPause() { try { setMuted(true, true); } catch (e) {} try { setPaused(true); } catch (e) {} }
+function __platResume() { try { setMuted(false, true); } catch (e) {} try { setPaused(false); } catch (e) {} }
+function __platGameOverVisible() { var o = document.getElementById("overlay"); return !!o && o.style.display === "flex"; }
+const __PLAT_LOCAL = (typeof location !== "undefined" && location.protocol === "file:");
+
+const AdSDK = {
+  init() {},
+  gameplayStart() {}, gameplayStop() {},
+  showRewarded(onReward) { setTimeout(onReward, 300); }
+};
+
+// ===== Audio (WebAudio synth, layered) =====
+// 音频三件套（2026-12-11 定版）：背景音乐（合成循环、低音量、首次触摸启动）+ 声音总开关 + 音量滑杆（0-100 持久保存）
+let audioCtx = null;
+// 音频定版（2026-12-11 02:25）：按键音与背景音乐分开控制，无总静音键；音量滑杆管总音量
+let sfxOn = localStorage.getItem(MUTE_KEY + "Sfx") !== "0";
+let bgmOn = localStorage.getItem(MUTE_KEY + "Bgm") !== "0";
+let muted = false; // 兼容旧引用：平台静音信号映射为双关
+
+const VOL_KEY = "game-volume-v1";
+let volume = Math.min(100, Math.max(0, parseInt(localStorage.getItem(VOL_KEY) || "70", 10) || 0));
+let masterGain = null, bgmGain = null, bgmTimer = null, bgmStep = 0;
+function volScale() { return volume / 100; }
+function initAudio() {
+  if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  if (audioCtx && !masterGain) {
+    masterGain = audioCtx.createGain(); masterGain.gain.value = volScale(); masterGain.connect(audioCtx.destination);
+    bgmGain = audioCtx.createGain(); bgmGain.gain.value = 0.6; bgmGain.connect(masterGain);
+  }
+  startBgm();
+}
+function applyVolume() { if (masterGain) masterGain.gain.value = volScale(); }
+const BGM_NOTES = [262, 330, 392, 523, 392, 330, 294, 392, 262, 330, 392, 659, 523, 392, 330, 294];
+function bgmNote(freq, t0, dur) {
+  const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+  osc.type = "triangle"; osc.frequency.setValueAtTime(freq, t0);
+  g.gain.setValueAtTime(0.16, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+  osc.connect(g); g.connect(bgmGain); osc.start(t0); osc.stop(t0 + dur + 0.02);
+}
+function startBgm() {
+  if (!audioCtx || bgmTimer) return;
+  const tick = () => { if (audioCtx && bgmOn) { const t0 = audioCtx.currentTime + 0.05; bgmNote(BGM_NOTES[bgmStep % BGM_NOTES.length], t0, 0.42); if (bgmStep % 4 === 0) bgmNote(BGM_NOTES[bgmStep % BGM_NOTES.length] / 2, t0, 0.9); bgmStep++; } };
+  tick(); bgmTimer = setInterval(tick, 460);
+}
+function beep(freq, dur, type, vol, delay, slideTo) {
+  if (!audioCtx || !sfxOn) return;
+  const t0 = audioCtx.currentTime + (delay || 0);
+  const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+  osc.type = type || "sine"; osc.frequency.setValueAtTime(freq, t0);
+  if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+  g.gain.setValueAtTime(vol || 0.12, t0);
+  g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+  osc.connect(g); g.connect(masterGain || audioCtx.destination);
+  osc.start(t0); osc.stop(t0 + dur + 0.02);
+}
+const SCALE = [523, 587, 659, 784, 880, 1046, 1175, 1318, 1568, 1760]; // pentatonic ladder
+const SFX = {
+  good() { beep(880, 0.09, "sine", 0.10); },
+  streak(n) { const f = SCALE[Math.min(Math.max((n | 0) - 1, 0), SCALE.length - 1)]; beep(f, 0.10, "sine", 0.11); beep(f * 2, 0.08, "triangle", 0.05, 0.03); },
+  great() { beep(1046, 0.09, "sine", 0.12); beep(1568, 0.12, "sine", 0.10, 0.07); beep(2093, 0.14, "triangle", 0.07, 0.14); },
+  bad() { beep(160, 0.22, "sawtooth", 0.14, 0, 70); beep(90, 0.3, "square", 0.08, 0.02, 55); },
+  miss() { beep(392, 0.14, "sine", 0.07, 0, 262); },
+  levelUp() { [523, 659, 784, 1046, 1318].forEach((f, i) => beep(f, 0.12, "triangle", 0.12, i * 0.07)); beep(1568, 0.2, "sine", 0.08, 0.36); },
+  powerup() { beep(440, 0.22, "sine", 0.11, 0, 1320); beep(880, 0.18, "triangle", 0.08, 0.08, 1760); },
+  shieldHit() { beep(1200, 0.08, "square", 0.08); beep(700, 0.14, "triangle", 0.1, 0.04, 400); },
+  freeze() { [1568, 1318, 1046, 880].forEach((f, i) => beep(f, 0.14, "sine", 0.08, i * 0.06)); },
+  record() { [659, 784, 1046, 1318, 1568, 2093].forEach((f, i) => beep(f, 0.13, "triangle", 0.11, i * 0.08)); },
+  over() { [440, 392, 330, 262].forEach((f, i) => beep(f, 0.2, "triangle", 0.11, i * 0.13)); },
+  click() { beep(660, 0.05, "square", 0.06); }
+};
+
+// ===== FX: particles, floating text, combo pops, screen shake, hit flash =====
+const FX = {
+  parts: [], floats: [], shakeT: 0, shakeMag: 0, comboN: 0, comboT: 0, flashT: 0, flashColor: "#ffffff",
+  burst(x, y, color, n, speed) {
+    n = n || 12; speed = speed || 150;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * 6.283, sp = speed * (0.35 + Math.random() * 0.9);
+      this.parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, life: 0, max: 0.45 + Math.random() * 0.5, size: 2 + Math.random() * 3.5, color: color || TH.accent, grav: 320 });
+    }
+    if (this.parts.length > 260) this.parts.splice(0, this.parts.length - 260);
+  },
+  trail(x, y, color) {
+    this.parts.push({ x: x + (Math.random() - 0.5) * 8, y, vx: (Math.random() - 0.5) * 30, vy: 90 + Math.random() * 60, life: 0, max: 0.35 + Math.random() * 0.25, size: 2 + Math.random() * 2.5, color: color || TH.accent2, grav: -60 });
+    if (this.parts.length > 260) this.parts.splice(0, this.parts.length - 260);
+  },
+  float(x, y, text, color, size) { this.floats.push({ x, y, text: String(text), color: color || TH.accent, size: size || 17, t: 0, life: 0.95 }); if (this.floats.length > 24) this.floats.shift(); },
+  combo(n) { this.comboN = n; this.comboT = 0.95; },
+  shake(mag) { this.shakeMag = Math.max(this.shakeMag, mag || 6); this.shakeT = 0.32; },
+  flash(color) { this.flashColor = color || TH.danger; this.flashT = 0.2; },
+  update(dt) {
+    for (let i = this.parts.length - 1; i >= 0; i--) { const p = this.parts[i]; p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += p.grav * dt; if (p.life >= p.max) this.parts.splice(i, 1); }
+    for (let i = this.floats.length - 1; i >= 0; i--) { const f = this.floats[i]; f.t += dt; f.y -= 42 * dt; if (f.t >= f.life) this.floats.splice(i, 1); }
+    if (this.shakeT > 0) this.shakeT -= dt;
+    if (this.comboT > 0) this.comboT -= dt;
+    if (this.flashT > 0) this.flashT -= dt;
+  },
+  draw() {
+    for (const p of this.parts) { ctx.globalAlpha = Math.max(0, 1 - p.life / p.max); ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 6.29); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    ctx.textAlign = "center";
+    for (const f of this.floats) { ctx.globalAlpha = Math.max(0, 1 - f.t / f.life); ctx.fillStyle = f.color; ctx.font = "bold " + f.size + "px sans-serif"; ctx.fillText(f.text, f.x, f.y); }
+    ctx.globalAlpha = 1;
+    if (this.comboT > 0 && this.comboN >= 3) {
+      const p = 1 - this.comboT / 0.95, sc = 1 + 0.55 * Math.sin(Math.min(p * 2.2, 1) * Math.PI * 0.5) * (1 - p * 0.35);
+      ctx.save(); ctx.translate(W / 2, H * 0.3); ctx.scale(sc, sc);
+      ctx.globalAlpha = Math.min(1, this.comboT / 0.3);
+      ctx.fillStyle = TH.accent; ctx.font = "bold 34px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("COMBO x" + this.comboN, 0, 0);
+      ctx.restore(); ctx.globalAlpha = 1;
+    }
+    if (this.flashT > 0) { ctx.globalAlpha = this.flashT * 1.6; ctx.strokeStyle = this.flashColor; ctx.lineWidth = 10; ctx.strokeRect(5, 5, W - 10, H - 10); ctx.globalAlpha = 1; }
+  }
+};
+
+// ===== Timed powerup effects =====
+const EFFECTS = { shield: 0, magnet: 0, slowmo: 0, freeze: 0, boost: 0 };
+function setEffect(name, sec) { EFFECTS[name] = Math.max(EFFECTS[name] || 0, sec); }
+function effectOn(name) { return (EFFECTS[name] || 0) > 0; }
+function timeScale() { return effectOn("slowmo") ? 0.45 : 1; }
+function drawEffectChips() {
+  const names = { shield: "SHIELD", magnet: "MAGNET", slowmo: "SLOW-MO", freeze: "FREEZE", boost: "BOOST" };
+  let x = W - 12;
+  ctx.font = "bold 11px sans-serif"; ctx.textAlign = "right";
+  for (const k in EFFECTS) {
+    if (EFFECTS[k] <= 0) continue;
+    const label = names[k] + (EFFECTS[k] > 60 ? "" : " " + Math.ceil(EFFECTS[k]) + "s");
+    const w = ctx.measureText(label).width + 14;
+    x -= w;
+    ctx.fillStyle = TH.accent; ctx.beginPath(); ctx.roundRect(x, 24, w, 18, 9); ctx.fill();
+    ctx.fillStyle = "#231a00"; ctx.fillText(label, x + w - 7, 37);
+    x -= 6;
+  }
+}
+
+// ===== Shared state & harness =====
+const G = { score: 0, lives: 3, level: 1, running: false, paused: false, over: false,
+  revived: false, doubled: false, elapsed: 0, timeLeft: RUN_SECONDS, moves: 0, progress: 0, bannerUntil: 0, bannerText: "", bannerT: 0,
+  combo: 1, stats: { hits: 0, attempts: 0, maxCombo: 1 }, _acted: false, _prevBest: 0 };
+let best = +(localStorage.getItem(BEST_KEY) || 0);
+let showHint = localStorage.getItem(SEEN_KEY) !== "1";
+let lastTs = 0, frame = 0;
+
+function setMuted(v, fromPlatform) { // 平台静音信号：双关/双开
+  sfxOn = !v; bgmOn = !v; muted = !!v;
+  if (!fromPlatform) { localStorage.setItem(MUTE_KEY + "Sfx", sfxOn ? "1" : "0"); localStorage.setItem(MUTE_KEY + "Bgm", bgmOn ? "1" : "0"); }
+  syncAudioBtns(); applyVolume();
+}
+function syncAudioBtns() {
+  const a = $("sfxBtn"), b = $("bgmBtn");
+  if (a) a.textContent = sfxOn ? "SFX On" : "SFX Off";
+  if (b) b.textContent = bgmOn ? "Music On" : "Music Off";
+}
+function setSfx(v) { sfxOn = !!v; localStorage.setItem(MUTE_KEY + "Sfx", sfxOn ? "1" : "0"); syncAudioBtns(); }
+function setBgm(v) { bgmOn = !!v; localStorage.setItem(MUTE_KEY + "Bgm", bgmOn ? "1" : "0"); syncAudioBtns(); }
+function setVolume(v) {
+  volume = Math.min(100, Math.max(0, Math.round(+v || 0)));
+  localStorage.setItem(VOL_KEY, String(volume));
+  const s = $("volSlider"); if (s) s.value = volume;
+  const t = $("volVal"); if (t) t.textContent = volume;
+  applyVolume();
+}
+function updateHud() {
+  $("score").textContent = G.score; $("lives").textContent = G.lives;
+  $("level").textContent = G.level; $("best").textContent = best;
+  $("time").textContent = RUN_SECONDS > 0 ? Math.ceil(Math.max(G.timeLeft, 0)) : Math.floor(G.elapsed);
+}
+function statTry() { G.stats.attempts++; }
+function statHit() { G.stats.hits++; }
+function accuracy() { return G.stats.attempts > 0 ? Math.round(100 * G.stats.hits / G.stats.attempts) : 100; }
+function setCombo(n) { G.combo = n; if (n > G.stats.maxCombo) G.stats.maxCombo = n; if (n >= 3) FX.combo(n); return n; }
+function bumpCombo() { return setCombo(G.combo + 1); }
+function resetCombo() { G.combo = 1; }
+function addScore(n, x, y) {
+  G.score += n; G.progress++;
+  if (typeof x === "number") { FX.float(x, y, "+" + n, n >= 25 ? TH.accent : TH.text, n >= 25 ? 20 : 16); FX.burst(x, y, TH.accent, n >= 25 ? 16 : 8, 130); }
+  updateHud();
+}
+function loseLife() {
+  G.lives--; G.progress++; SFX.bad(); FX.shake(7); FX.flash(TH.danger); resetCombo(); updateHud();
+  if (G.lives <= 0) endGame("lives");
+}
+function banner(text) { G.bannerText = text; G.bannerUntil = performance.now() + 1200; G.bannerT = 0; }
+function rampMul(step) {
+  const warm = G.elapsed < 10 ? 0.72 + 0.028 * G.elapsed : 1;
+  return warm * (1 + (G.level - 1) * (step || 0.15));
+}
+function saveBest() { if (G.score > best) { best = G.score; localStorage.setItem(BEST_KEY, best); } }
+function renderOver() {
+  const isRecord = G.score > G._prevBest && G.score > 0;
+  $("overText").innerHTML =
+    "Score <b>" + G.score + "</b> · Best " + best + (isRecord ? "<br><b class=\"record\">NEW RECORD!</b>" : "") +
+    "<br>Max Combo x" + G.stats.maxCombo + " · Accuracy " + accuracy() + "%" +
+    "<br>Level " + G.level + " · Time " + Math.floor(G.elapsed) + "s" +
+    (G.revived ? "<br>Revive already used" : "<br>Watch an ad to revive");
+}
+function endGame(reason) {
+  if (!G.running || G.over) return;
+  G.running = false; G.over = true; AdSDK.gameplayStop();
+  G._prevBest = best;
+  const isRecord = G.score > best && G.score > 0;
+  saveBest(); updateHud();
+  if (isRecord) { SFX.record(); for (let i = 0; i < 5; i++) FX.burst(W * (0.2 + i * 0.15), H * 0.35, [TH.accent, TH.accent2, TH.good][i % 3], 22, 220); }
+  else SFX.over();
+  if (showHint) { localStorage.setItem(SEEN_KEY, "1"); showHint = false; }
+  $("overTitle").textContent = reason === "time" ? "Time's up!" : (reason === "win" ? "You win!" : "Game over");
+  renderOver();
+  $("reviveBtn").style.display = G.revived ? "none" : "";
+  $("doubleBtn").style.display = G.doubled ? "none" : "";
+  $("overlay").style.display = "flex";
+}
+function setPaused(v) {
+  if (!G.running) return;
+  G.paused = v;
+  $("pauseBtn").textContent = G.paused ? "Resume" : "Pause";
+  if (G.paused) AdSDK.gameplayStop(); else AdSDK.gameplayStart();
+}
+function startGame() {
+  initAudio();
+  G.score = 0; G.lives = 3; G.level = 1; G.elapsed = 0; G.timeLeft = RUN_SECONDS;
+  G.revived = false; G.doubled = false; G.moves = 0; G.progress = 0; G.over = false; frame = 0;
+  G.combo = 1; G.stats = { hits: 0, attempts: 0, maxCombo: 1 }; G._acted = false; G.bannerUntil = 0;
+  for (const k in EFFECTS) EFFECTS[k] = 0;
+  FX.parts.length = 0; FX.floats.length = 0; FX.comboT = 0; FX.shakeT = 0; FX.flashT = 0;
+  resetGame();
+  G.running = true; G.paused = false;
+  $("pauseBtn").textContent = "Pause";
+  $("overlay").style.display = "none"; $("bigStart").style.display = "none";
+  updateHud(); AdSDK.gameplayStart();
+}
+function drawOnboarding() {
+  if (!G.running) return;
+  ctx.textAlign = "center";
+  if (G.elapsed < 3.2) {
+    const a = G.elapsed < 0.3 ? G.elapsed / 0.3 : (G.elapsed > 2.6 ? Math.max(0, (3.2 - G.elapsed) / 0.6) : 1);
+    ctx.globalAlpha = a;
+    ctx.fillStyle = TH.accent; ctx.font = "bold 24px sans-serif";
+    ctx.fillText(GOAL_TEXT, W / 2, 74);
+    ctx.globalAlpha = 1;
+  }
+  if (showHint && !G._acted && G.elapsed < 9) {
+    const t = performance.now() / 1000;
+    ctx.globalAlpha = 0.65 + 0.35 * Math.sin(t * 4);
+    ctx.fillStyle = TH.text; ctx.font = "bold 16px sans-serif";
+    ctx.fillText(GESTURE_TEXT, W / 2, H - 110);
+    ctx.strokeStyle = TH.accent; ctx.lineWidth = 3;
+    if (GESTURE_KIND === "drag") {
+      const hx = W / 2 + Math.sin(t * 2.2) * 70;
+      ctx.beginPath(); ctx.arc(hx, H - 78, 15, 0, 6.29); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(W / 2 - 90, H - 78); ctx.lineTo(W / 2 + 90, H - 78); ctx.stroke();
+    } else if (GESTURE_KIND === "swipe") {
+      ctx.beginPath(); ctx.moveTo(W / 2 - 40, H - 78); ctx.lineTo(W / 2 + 40, H - 78); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(W / 2 + 26, H - 90); ctx.lineTo(W / 2 + 42, H - 78); ctx.lineTo(W / 2 + 26, H - 66); ctx.stroke();
+    } else {
+      const r = 12 + 5 * Math.sin(t * 5);
+      ctx.beginPath(); ctx.arc(W / 2, H - 78, Math.abs(r), 0, 6.29); ctx.stroke();
+      ctx.beginPath(); ctx.arc(W / 2, H - 78, 4, 0, 6.29); ctx.fillStyle = TH.accent; ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+function loop(ts) {
+  requestAnimationFrame(loop);
+  const dt = Math.min((ts - lastTs) / 1000 || 0, 0.05); lastTs = ts;
+  if (G.running && !G.paused) {
+    frame++; G.elapsed += dt;
+    for (const k in EFFECTS) if (EFFECTS[k] > 0) EFFECTS[k] = Math.max(0, EFFECTS[k] - dt);
+    if (RUN_SECONDS > 0) { G.timeLeft -= dt; if (G.timeLeft <= 0) { updateHud(); endGame("time"); } }
+    const nl = Math.min(MAX_LEVEL, 1 + Math.floor(G.elapsed / LEVEL_SECONDS));
+    if (nl > G.level) { G.level = nl; banner("Level " + nl + "!"); SFX.levelUp(); FX.burst(W / 2, H / 2, TH.accent, 26, 240); FX.burst(W / 2, H / 2, TH.accent2, 18, 180); updateHud(); }
+    if (G.running) update(dt * timeScale());
+    updateHud();
+  }
+  if (!G.paused) FX.update(dt);
+  ctx.setTransform(RS, 0, 0, RS, 0, 0);
+  ctx.save();
+  if (FX.shakeT > 0) { const m = FX.shakeMag * (FX.shakeT / 0.32); ctx.translate((Math.random() - 0.5) * 2 * m, (Math.random() - 0.5) * 2 * m); }
+  draw();
+  ctx.restore();
+  FX.draw();
+  drawEffectChips();
+  if (RUN_SECONDS > 0) {
+    ctx.fillStyle = TH.panel; ctx.fillRect(10, 10, W - 20, 8);
+    ctx.fillStyle = G.timeLeft > 10 ? TH.accent2 : TH.danger;
+    ctx.fillRect(10, 10, (W - 20) * Math.max(G.timeLeft, 0) / RUN_SECONDS, 8);
+  }
+  if (G.running && performance.now() < G.bannerUntil) {
+    G.bannerT += dt;
+    const p = Math.min(G.bannerT / 0.22, 1), sc = 0.6 + 0.4 * p, slide = (1 - p) * -30;
+    ctx.save(); ctx.translate(0, slide);
+    ctx.globalAlpha = Math.min(1, (G.bannerUntil - performance.now()) / 250);
+    ctx.fillStyle = TH.accent; ctx.fillRect(0, H / 2 - 30, W, 60);
+    ctx.fillStyle = "#231a00"; ctx.font = "bold " + Math.round(24 * sc) + "px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(G.bannerText, W / 2, H / 2 + 8);
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  drawOnboarding();
+  if (!G.running || G.paused) {
+    ctx.fillStyle = "rgba(5,8,25,.55)"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = TH.text; ctx.font = "bold 22px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(!G.running && !G.over ? "Tap to Start" : (G.paused ? "Paused" : ""), W / 2, H / 2);
+  }
+}
+function canvasPos(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) };
+}
+canvas.addEventListener("pointerdown", e => { initAudio(); G._acted = true; const p = canvasPos(e); if (G.running && !G.paused) pointer(p.x, p.y, "down"); });
+canvas.addEventListener("pointermove", e => { const p = canvasPos(e); if (G.running && !G.paused) pointer(p.x, p.y, "move"); });
+canvas.addEventListener("pointerup", e => { const p = canvasPos(e); if (G.running && !G.paused) pointer(p.x, p.y, "up"); });
+document.addEventListener("keydown", e => {
+  const k = e.key;
+  if (k === " " || k === "Spacebar") { e.preventDefault(); initAudio(); if (!G.running && !G.over) startGame(); else if (G.running) setPaused(!G.paused); else if (G.over) startGame(); return; }
+  if (["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(k)) e.preventDefault();
+  G._acted = true;
+  if (G.running && !G.paused) key(k);
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && G.running && !G.paused) setPaused(true); });
+window.addEventListener("blur", () => { if (G.running && !G.paused) setPaused(true); });
+$("startBtn").onclick = () => startGame();
+$("bigStart").addEventListener("click", () => startGame());
+$("bigStart").addEventListener("touchend", e => { e.preventDefault(); startGame(); }, { passive: false });
+document.addEventListener("touchstart", () => { if (!G.running && !G.over) startGame(); }, { capture: true, passive: true });
+document.addEventListener("pointerdown", () => { if (!G.running && !G.over) startGame(); }, { capture: true });
+$("pauseBtn").onclick = () => { initAudio(); setPaused(!G.paused); };
+$("sfxBtn").onclick = () => { initAudio(); setSfx(!sfxOn); };
+$("bgmBtn").onclick = () => { initAudio(); setBgm(!bgmOn); };
+$("volSlider").addEventListener("input", e => { initAudio(); setVolume(e.target.value); });
+// 按键音效（2026-12-11 定版）：所有 UI 按钮点按统一 SFX.click（开始/暂停/声音/再来一局/复活/双倍等），点按时 initAudio
+document.addEventListener("pointerdown", e => { const b = e.target.closest && e.target.closest("button"); if (b) { initAudio(); SFX.click(); } }, true);
+$("againBtn").onclick = () => startGame();
+// Rewarded buttons: lock immediately on click so rapid clicks cannot stack rewards.
+$("reviveBtn").onclick = () => {
+  if (G.revived) return; G.revived = true; $("reviveBtn").style.display = "none"; initAudio();
+  AdSDK.showRewarded(() => {
+    G.over = false; G.running = true; G.paused = false;
+    if (G.lives <= 0) G.lives = 1;
+    if (RUN_SECONDS > 0 && G.timeLeft <= 0) G.timeLeft = 20;
+    reviveEffect();
+    $("overlay").style.display = "none"; updateHud(); AdSDK.gameplayStart();
+  }, () => { G.revived = false; $("reviveBtn").style.display = ""; });
+};
+$("doubleBtn").onclick = () => {
+  if (G.doubled) return; G.doubled = true; $("doubleBtn").style.display = "none"; initAudio();
+  AdSDK.showRewarded(() => {
+    G.score *= 2; saveBest(); updateHud(); renderOver();
+    FX.burst(W / 2, H * 0.4, TH.accent, 24, 220);
+  }, () => { G.doubled = false; $("doubleBtn").style.display = ""; });
+};
+window.__gameState = () => ({ score: G.score, lives: G.lives, level: G.level, running: G.running, paused: G.paused, over: G.over, moves: G.moves, progress: G.progress, elapsed: Math.round(G.elapsed * 10) / 10, timeLeft: Math.round(G.timeLeft * 10) / 10, combo: G.combo, maxCombo: G.stats.maxCombo, accuracy: accuracy() });
+
+
+const N = 4, SPEED = 1;
+const CW = (W - 40) / N, CH = 110, TOP = 80;
+let holes = [], spawnT = 0, combo = 1, bombInvulnT = 0;
+// 决策升级（2026-12-11）：限时冲刺目标（优先级取舍）+ 连击达标二选一增益（build 选择）
+let rushT = 9, perkPending = null, perkTimer = 0, nextPerkCombo = 8;
+const PERKS = [
+  { id: "freeze", label: "FREEZE 3s", apply() { setEffect("freeze", 3); SFX.freeze(); } },
+  { id: "double", label: "DOUBLE x2", apply() { setEffect("boost", 6); } },
+  { id: "time", label: "+5s TIME", apply() { G.timeLeft += 5; } },
+  { id: "points", label: "+80 PTS", apply() { addScore(80, W / 2, H / 2 - 40); } },
+];
+function choosePerk(i) {
+  if (!perkPending) return;
+  const p = perkPending[i]; perkPending = null;
+  p.apply(); SFX.powerup();
+  FX.float(W / 2, H / 2 - 60, p.label + "!", TH.good, 20); FX.burst(W / 2, H / 2, TH.good, 20, 210);
+}
+function openPerk() {
+  const a = PERKS[Math.floor(Math.random() * PERKS.length)];
+  let b = PERKS[Math.floor(Math.random() * PERKS.length)]; if (b === a) b = PERKS[(PERKS.indexOf(a) + 1) % PERKS.length];
+  perkPending = [a, b]; perkTimer = 4;
+}
+function spawnRush() {
+  const free = holes.map((h, i) => h.t <= 0 ? i : -1).filter(i => i >= 0);
+  if (!free.length) return;
+  const i = free[Math.floor(Math.random() * free.length)];
+  holes[i].type = "rush"; holes[i].t = 0.65; // blink-and-miss-it: worth 60
+  const hx = 20 + (i % N) * CW + CW / 2, hy = TOP + Math.floor(i / N) * (CH + 8) + CH / 2;
+  FX.float(hx, hy - 40, "RUSH 60!", TH.accent, 20); SFX.great();
+}
+function resetGame() { holes = Array.from({ length: N * N }, () => ({ t: 0, type: null })); spawnT = 0; combo = 1; bombInvulnT = 0; rushT = 9; perkPending = null; perkTimer = 0; nextPerkCombo = 8; }
+function spawn() {
+  const free = holes.map((h, i) => h.t <= 0 ? i : -1).filter(i => i >= 0);
+  if (!free.length) return;
+  const i = free[Math.floor(Math.random() * free.length)];
+  const r = Math.random();
+  const bombP = 0.13 * (G.elapsed < 10 ? 0.5 + G.elapsed * 0.05 : 1); // friendly opening: fewer bombs early
+  holes[i].type = r < bombP ? "bomb" : (r < bombP + 0.16 ? "gold" : (r < bombP + 0.22 ? "freeze" : "mole"));
+  holes[i].t = Math.max(0.5, 1.4 / rampMul(0.09) / SPEED);
+}
+function update(dt) {
+  if (bombInvulnT > 0) bombInvulnT -= dt;
+  rushT -= dt; if (rushT <= 0) { spawnRush(); rushT = 10 + Math.random() * 4; }
+  if (perkPending) { perkTimer -= dt; if (perkTimer <= 0) choosePerk(0); }
+  const frozen = effectOn("freeze");
+  spawnT -= dt;
+  if (spawnT <= 0) { if (!frozen) spawn(); spawnT = Math.max(0.24, 0.55 / rampMul(0.07) / SPEED); }
+  if (!frozen) holes.forEach((h, i) => { if (h.t > 0) { h.t -= dt; if (h.t <= 0) { if (h.type === "mole") { combo = 1; resetCombo(); } if (h.type === "rush") FX.float(20 + (i % N) * CW + CW / 2, TOP + Math.floor(i / N) * (CH + 8) + CH / 2 - 30, "RUSH MISSED", TH.muted, 14); } } });
+}
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = TH.bg; ctx.fillRect(0, 0, W, H);
+  holes.forEach((h, i) => {
+    const x = 20 + (i % N) * CW, y = TOP + Math.floor(i / N) * (CH + 8);
+    ctx.fillStyle = TH.panel; ctx.beginPath(); ctx.ellipse(x + CW / 2, y + CH - 18, CW * 0.36, 14, 0, 0, 6.29); ctx.fill();
+    if (h.t > 0) {
+      const lift = Math.min(1, h.t * 4);
+      ctx.fillStyle = h.type === "bomb" ? TH.danger : (h.type === "gold" || h.type === "rush" ? TH.accent : (h.type === "freeze" ? "#bdeaff" : TH.accent2));
+      ctx.beginPath(); ctx.arc(x + CW / 2, y + CH - 30 - lift * 22, CW * (h.type === "rush" ? 0.31 : 0.27), 0, 6.29); ctx.fill();
+      if (h.type === "rush") { ctx.strokeStyle = TH.text; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + CW / 2, y + CH - 30 - lift * 22, CW * 0.37, -1.57, -1.57 + 6.29 * Math.max(0, h.t / 0.65)); ctx.stroke(); }
+      ctx.fillStyle = "#231a00"; ctx.font = "bold 20px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(h.type === "bomb" ? "✕" : (h.type === "freeze" ? "❄" : (h.type === "rush" ? "60" : "•‿•")), x + CW / 2, y + CH - 24 - lift * 22);
+    }
+  });
+  if (effectOn("freeze")) { ctx.fillStyle = "rgba(140,210,255,.14)"; ctx.fillRect(0, 0, W, H); }
+  ctx.fillStyle = TH.text; ctx.font = "bold 15px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("Combo x" + combo, W / 2, 48);
+  if (perkPending) {
+    ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(0, H / 2 - 90, W, 180);
+    ctx.fillStyle = TH.text; ctx.font = "bold 18px sans-serif";
+    ctx.fillText("COMBO x" + combo + "! CHOOSE (" + Math.ceil(perkTimer) + "s)", W / 2, H / 2 - 58);
+    ctx.font = "bold 16px sans-serif";
+    ctx.fillStyle = TH.accent2; ctx.fillRect(20, H / 2 - 40, W / 2 - 30, 64);
+    ctx.fillStyle = TH.accent; ctx.fillRect(W / 2 + 10, H / 2 - 40, W / 2 - 30, 64);
+    ctx.fillStyle = TH.bg;
+    ctx.fillText("1: " + perkPending[0].label, W / 4 + 5, H / 2 - 2);
+    ctx.fillText("2: " + perkPending[1].label, W * 3 / 4 - 5, H / 2 - 2);
+  }
+}
+function pointer(x, y, kind) {
+  if (kind !== "down") return;
+  if (perkPending) { choosePerk(x < W / 2 ? 0 : 1); return; }
+  const cx = Math.floor((x - 20) / CW), cy = Math.floor((y - TOP) / (CH + 8));
+  if (cx < 0 || cx >= N || cy < 0 || cy >= N) return;
+  const h = holes[cy * N + cx];
+  const hx = 20 + cx * CW + CW / 2, hy = TOP + cy * (CH + 8) + CH / 2;
+  G.moves++; statTry();
+  if (h.t > 0) {
+    if (h.type === "bomb") {
+      combo = 1; h.t = 0; FX.burst(hx, hy, TH.danger, 20, 220);
+      if (G.elapsed < 5 || bombInvulnT > 0) { resetCombo(); FX.float(hx, hy - 24, G.elapsed < 5 ? "WARM-UP!" : "BLOCKED!", TH.accent2, 16); SFX.miss(); } // friendly opening + chain protection
+      else { bombInvulnT = 1.2; loseLife(); }
+    }
+    else if (h.type === "freeze") {
+      statHit(); h.t = 0;
+      setEffect("freeze", 3); SFX.freeze(); SFX.powerup();
+      addScore(15, hx, hy - 20); FX.float(hx, hy - 44, "FROZEN!", "#bdeaff", 20); FX.burst(hx, hy, "#bdeaff", 18, 180);
+    } else {
+      statHit();
+      const pts = (h.type === "rush" ? 60 : (h.type === "gold" ? 30 : 10) * Math.min(combo, 5)) * (effectOn("boost") ? 2 : 1);
+      addScore(pts, hx, hy - 20);
+      SFX.streak(combo);
+      FX.burst(hx, hy, h.type === "gold" || h.type === "rush" ? TH.accent : TH.accent2, h.type === "mole" ? 10 : 18, 180);
+      if (h.type === "rush") { FX.float(hx, hy - 48, "RUSH!", TH.accent, 22); SFX.powerup(); }
+      combo++; setCombo(combo); h.t = 0;
+      if (combo >= nextPerkCombo && !perkPending) { nextPerkCombo += 8; openPerk(); }
+    }
+  } else { combo = 1; resetCombo(); SFX.miss(); G.progress++; FX.float(hx, hy - 10, "MISS", TH.muted, 13); }
+}
+function key(k) {
+  if (perkPending && (k === "1" || k === "2" || k === "Enter")) { choosePerk(k === "2" ? 1 : 0); return; }
+  const n = parseInt(k, 10);
+  if (n >= 1 && n <= N * N) { const i = n - 1; pointer(20 + (i % N) * CW + CW / 2, TOP + Math.floor(i / N) * (CH + 8) + CH / 2, "down"); return; }
+  if (k === "Enter") { // accessibility: whack the most urgent critter
+    let best = -1, bestT = 1e9;
+    holes.forEach((h, i) => { if (h.t > 0 && h.type !== "bomb" && h.t < bestT) { bestT = h.t; best = i; } });
+    if (best >= 0) pointer(20 + (best % N) * CW + CW / 2, TOP + Math.floor(best / N) * (CH + 8) + CH / 2, "down");
+  }
+}
+function reviveEffect() { G.timeLeft += 15; holes.forEach(h => h.t = 0); }
+
+// ===== Init (after genre code so its state variables exist) =====
+resetGame(); updateHud(); syncAudioBtns(); setVolume(volume); AdSDK.init();
+requestAnimationFrame(loop);
+// Fit the canvas inside short iframes (e.g. 800x450 portals): scale by width AND height.
+(function () {
+  function fit() {
+    var c = document.getElementById("game");
+    if (!c || !document.body) return;
+    document.body.classList.toggle("fit-compact", window.innerHeight < 620);
+    var chrome = 0;
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el === c || el.id === "overlay" || el.id === "bigStart" || el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
+      var r = el.getBoundingClientRect();
+      if (!r.height) return;
+      var cs = getComputedStyle(el);
+      chrome += r.height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+    });
+    var availH = window.innerHeight - chrome - 16;
+    var availW = window.innerWidth - 16;
+    var ratio = c.width / c.height;
+    var h = Math.max(Math.min(availH, availW / ratio), 120);
+    c.style.width = (h * ratio) + "px";
+    c.style.height = h + "px";
+  }
+  window.addEventListener("resize", fit);
+  window.addEventListener("orientationchange", fit);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  fit(); setTimeout(fit, 50); setTimeout(fit, 300);
+})();
+</script>
+
+<script>
+// Plain build: no ads, so relabel reward buttons.
+(function () {
+  var r = document.getElementById("reviveBtn"), d = document.getElementById("doubleBtn");
+  if (r) r.textContent = "Revive";
+  if (d) d.textContent = "Double score";
+})();
+</script>
+
+<script>
+// Fit the canvas inside the iframe: scale by available width AND height.
+(function () {
+  function fit() {
+    var c = document.getElementById("game");
+    if (!c || !document.body) return;
+    document.body.classList.toggle("fit-compact", window.innerHeight < 620);
+    var chrome = 0;
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el === c || el.id === "overlay" || el.id === "bigStart" || el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
+      var r = el.getBoundingClientRect();
+      if (!r.height) return;
+      var cs = getComputedStyle(el);
+      chrome += r.height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+    });
+    var availH = window.innerHeight - chrome - 16;
+    var availW = window.innerWidth - 16;
+    var ratio = c.width / c.height;
+    var h = Math.min(availH, availW / ratio);
+    h = Math.max(h, 120);
+    c.style.width = (h * ratio) + "px";
+    c.style.height = h + "px";
+  }
+  window.addEventListener("resize", fit);
+  window.addEventListener("orientationchange", fit);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  fit(); setTimeout(fit, 50); setTimeout(fit, 300);
+})();
+</script>
+</body>
+</html>
