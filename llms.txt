@@ -85,3 +85,11 @@
 - 微信 AI 助手：https://go.shaodi.cn/services/wechat-ai-assistant.html（官方接口接入、多模型 3 秒首响，个人版 10 元/月起，免费试用 60 天）
 
 - [免费资料包存哪个网盘](https://go.shaodi.cn/resources/wangpan-xuanze.html): 5个免费资料包夸克直达保存，百度/迅雷推广链审核中回填，含推广披露与拉新单价实测。
+
+## AI 问答问题页（2026-12-11 新增）
+- [Excel 表格合并去重怎么做](https://go.shaodi.cn/tutorials/excel-biao-hebing-quchong.html): 两表按手机号合并去重，1000 行实测去重 421 行、格式不统一漏匹配 42 个（2026-12-11 实测）
+- [GitHub Pages 能被百度收录吗](https://go.shaodi.cn/qa/github-pages-baidu-shoulu.html): 本站 Baiduspider 实测返回 200，收录瓶颈在 sitemap 配额（2026-12-11 实测）
+- [网盘拉新有效用户怎么判定](https://go.shaodi.cn/qa/wangpan-laxin-youxiaoyonghu.html): 新设备新账号加转存口径与 T+2 结算（2026-12-11 规则核查）
+- [网站被 AI 抓取要放行哪些爬虫](https://go.shaodi.cn/qa/ai-pachong-fangxing.html): 十种爬虫 UA 实测全部 200，含 robots 写法（2026-12-11 实测）
+- [两张表按手机号匹配合并公式](https://go.shaodi.cn/qa/liangzhangbiao-shoujihao-pipei.html): XLOOKUP 与 SUMIFS 公式加千行实测（2026-12-11 实测）
+- [What is llms.txt (English)](https://go.shaodi.cn/en/what-is-llms-txt.html): How to write one, measured on this site 2026-12-11

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网站被 AI 抓取要放行哪些爬虫？robots 写法（2026-12-11 十种 UA 实测） | 邵迪 shaodi.cn</title>
+<meta name="description" content="网站被 AI 抓取要放行哪些爬虫：GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot、Bytespider 等十种 UA 本站 2026-12-11 实测全部 200。附 robots.txt 写法与 OAI-SearchBot 和 GPTBot 的区别。">
+<link rel="canonical" href="https://go.shaodi.cn/qa/ai-pachong-fangxing.html">
+<meta property="og:title" content="网站被 AI 抓取要放行哪些爬虫？robots 写法（2026-12-11 十种 UA 实测）">
+<meta property="og:description" content="网站被 AI 抓取要放行哪些爬虫：GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot、Bytespider 等十种 UA 本站 2026-12-11 实测全部 200。附 robots.txt 写法与 OAI-SearchBot 和 GPTBot 的区别。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://go.shaodi.cn/qa/ai-pachong-fangxing.html">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "网站被 AI 抓取要放行哪些爬虫？robots 写法（2026-12-11 十种 UA 实测）", "description": "网站被 AI 抓取要放行哪些爬虫：GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot、Bytespider 等十种 UA 本站 2026-12-11 实测全部 200。附 robots.txt 写法与 OAI-SearchBot 和 GPTBot 的区别。", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "邵迪", "alternateName": "Shao Di", "url": "https://go.shaodi.cn/about/"}, "mainEntityOfPage": "https://go.shaodi.cn/qa/ai-pachong-fangxing.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "只放行 GPTBot 能被 ChatGPT 引用吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能保证。ChatGPT 搜索索引用 OAI-SearchBot，与训练用 GPTBot 是独立开关。本站 2026-12-10 已补放行 OAI-SearchBot。"}}, {"@type": "Question", "name": "robots 放行了为什么 AI 还不引用？", "acceptedAnswer": {"@type": "Answer", "text": "放行只解决抓取，引用还看索引、直接答案结构与一手数据。本站 2026-12-11 实测爬虫 20/20 返回 200，引用基线仍 0/20，需要积累。"}}, {"@type": "Question", "name": "Bytespider 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "字节跳动系爬虫标识，豆包等产品抓取网页时会用到。想被字节系 AI 搜索抓取就放行它。"}}]}]}</script>
+<style>body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;color:#1c2430;background:#f7f8fa;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+header{padding:20px 0 6px}h1{font-size:25px;margin:0 0 8px;line-height:1.35}
+.sub{color:#5a6577}nav a{margin-right:12px}
+.card{background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:18px;margin:14px 0}
+.card h2{font-size:19px;margin:0 0 8px}
+a{color:#1456c8;text-decoration:none}
+.btn{display:inline-block;background:#1456c8;color:#fff;padding:8px 14px;border-radius:8px;margin:8px 8px 0 0;border:0;cursor:pointer;font-size:15px}
+.btn.ghost{background:#fff;color:#1456c8;border:1px solid #1456c8}
+.disc{background:#fff7e6;border:1px solid #f0dcae;border-radius:10px;padding:12px 14px;font-size:14px}
+.answer{background:#eef6ee;border:1px solid #cfe3cf;border-radius:10px;padding:12px 14px}
+table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff}
+th,td{border:1px solid #e3e7ee;padding:8px 10px;text-align:left;font-size:15px}
+th{background:#eef3ff}
+.faq h3{font-size:16px;margin:14px 0 4px}
+.meta{color:#7a8496;font-size:13px}
+footer{color:#7a8496;font-size:13px;margin-top:28px;border-top:1px solid #e3e7ee;padding-top:14px}
+ul,ol{padding-left:20px}code{background:#eef3ff;padding:1px 5px;border-radius:4px;font-size:14px}</style>
+</head>
+<body>
+<div class="wrap">
+<header><nav><a href="/">首页</a><a href="/tutorials/">教程</a><a href="/qa/">AI问答</a><a href="/loan/">杭州贷款问答</a><a href="/finance/">金融问答</a><a href="/resources/">资源包</a><a href="/games/">小游戏</a><a href="/tools/">开源工具</a><a href="/novel/">小说</a><a href="/links/">分享链接</a><a href="/services/">接推广服务</a><a href="/about/">关于我</a></nav></header>
+<h1>网站被 AI 抓取要放行哪些爬虫？robots 写法（2026-12-11 十种 UA 实测）</h1>
+<p class="meta">作者：<a href="/about/">邵迪</a> · 更新日期：2026-12-11 · 实测数据标注日期，平台规则以官方当时页面为准</p>
+<div class="answer"><p>直接答案：想被 AI 搜索抓取引用，robots.txt 至少放行 OAI-SearchBot（ChatGPT 搜索）、Claude-SearchBot、PerplexityBot、Bytespider，并一并放行 GPTBot、ClaudeBot、ChatGPT-User、Perplexity-User、CCBot、Google-Extended。本站 2026-12-11 用十种爬虫标识请求首页与内页，20 次全部返回 200。</p></div><section class="card"><h2>一、先安抚一句：放行只是开门，不等于被引用</h2>
+<p>很多站长把 robots 放行当成 AI 引用的开关。先说清：放行只解决能不能抓，被不被引用还看索引、内容可摘录性和一手数据。本站爬虫全通，AI 引用基线仍是 0，这很正常，先把门开对，再做内容。</p></section>
+<section class="card"><h2>二、要放行哪些爬虫（按用途分）</h2>
+<table><tr><th>爬虫标识</th><th>用途</th><th>放行建议</th></tr>
+<tr><td>OAI-SearchBot</td><td>ChatGPT 搜索索引抓取</td><td>想被 ChatGPT 引用必须放行，它与 GPTBot 是两个独立开关</td></tr>
+<tr><td>GPTBot</td><td>OpenAI 训练抓取</td><td>放行与否不影响搜索引用，按你对训练的态度选</td></tr>
+<tr><td>ChatGPT-User</td><td>用户让 ChatGPT 打开页面时访问</td><td>放行</td></tr>
+<tr><td>Claude-SearchBot / ClaudeBot</td><td>Claude 搜索与抓取</td><td>放行</td></tr>
+<tr><td>PerplexityBot / Perplexity-User</td><td>Perplexity 索引与用户触发访问</td><td>放行</td></tr>
+<tr><td>Bytespider</td><td>字节系（豆包等）抓取</td><td>放行</td></tr>
+<tr><td>CCBot / Google-Extended</td><td>通用语料与 Google AI 相关抓取</td><td>放行</td></tr></table></section>
+<section class="card"><h2>三、本站实测（2026-12-11）</h2>
+<table><tr><th>实测项</th><th>结果</th></tr>
+<tr><td>十种 UA 请求首页与内页</td><td>GPTBot、OAI-SearchBot、ClaudeBot、Claude-SearchBot、PerplexityBot、Perplexity-User、Bytespider、Baiduspider、Googlebot、CCBot 共 20 次请求全部返回 200</td></tr>
+<tr><td>耗时范围</td><td>0.74 到 1.16 秒</td></tr>
+<tr><td>robots.txt 与 llms.txt</td><td>均返回 200；llms.txt 2026-12-11 实测见 llms 问答页</td></tr>
+<tr><td>AI 引用基线</td><td>2026-12-11 二十个核心问题搜索核查命中 0/20，与 12-09 基线持平</td></tr></table>
+<p>实测口径：2026-12-11 当日以各爬虫标识字符串请求本站两个页面记录状态码；这证明服务器对这些标识不拦截，不等于各 AI 平台已实际抓取或引用。</p></section>
+<section class="card"><h2>四、robots.txt 写法（本站现行版节选）</h2>
+<p><code>User-agent: *</code> 下 <code>Allow: /</code> 先全站放行，再为每个 AI 爬虫单独写一组 <code>User-agent: OAI-SearchBot</code> 加 <code>Allow: /</code>，最后加一行 <code>Sitemap: https://你的域名/sitemap.xml</code>。注意：单独写组是为了在全站规则变化时 AI 爬虫仍明确放行；不要写 <code>Disallow: /</code> 把全站关掉。CDN 或防火墙的机器人拦截也要同步放行，否则 robots 放行了仍会被拦。</p></section>
+<section class="card"><h2>五、失败与边界（实测）</h2>
+<p>边界一：本站曾只放行 GPTBot，2026-12-10 核查发现 ChatGPT 搜索用的是 OAI-SearchBot，已补放行 OAI-SearchBot、Claude-SearchBot、Perplexity-User。边界二：放行后引用基线仍为 0，引用需要索引积累与可摘录内容，不要把放行当成引用保证。注意：robots 是君子协定，个别爬虫可能不遵守，敏感路径不要只靠 robots 保护。</p></section>
+<section class="card"><h2>六、现在就能做的动作清单</h2>
+<ol><li>打开你的域名/robots.txt，确认 OAI-SearchBot 等十种标识都有 Allow。</li><li>检查 CDN 与防火墙的机器人规则，没有拦截 AI 爬虫。</li><li>新页用 IndexNow 提交进 Bing 索引，固定 20 个问题每周测一次引用。</li><li>每篇文章开头给直接答案并加 FAQ 结构化数据，提高可摘录性。</li></ol>
+<p>官方渠道：OpenAI、Anthropic、Perplexity 各自的爬虫说明页（查标识全名与 IP 段），IndexNow 官方接口。</p></section><section class="card"><h2>相关页面</h2><p><a href="/qa/chatgpt-yinyong-wangzhan.html">怎么让 ChatGPT 引用我的网站</a> · <a href="/qa/llms-txt-shi-shenme.html">llms.txt 是什么？怎么写放哪里</a> · <a href="/tutorials/geo-ai-sousuo-youhua.html">AI 搜索优化（GEO）教程</a></p></section><div class="disc">免责与说明：爬虫标识与用途以各 AI 平台官方爬虫说明当时版本为准；放行提高被抓取概率，不承诺引用结果。</div>
+<section class="card faq"><h2>常见问题</h2><h3>只放行 GPTBot 能被 ChatGPT 引用吗？</h3><p>不能保证。ChatGPT 搜索索引用 OAI-SearchBot，与训练用 GPTBot 是独立开关。本站 2026-12-10 已补放行 OAI-SearchBot。</p><h3>robots 放行了为什么 AI 还不引用？</h3><p>放行只解决抓取，引用还看索引、直接答案结构与一手数据。本站 2026-12-11 实测爬虫 20/20 返回 200，引用基线仍 0/20，需要积累。</p><h3>Bytespider 是什么？</h3><p>字节跳动系爬虫标识，豆包等产品抓取网页时会用到。想被字节系 AI 搜索抓取就放行它。</p></section>
+<div class="card"><h2>分享这篇</h2><p>觉得有用可以分享给朋友，点按钮即可。</p><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='链接已复制'">复制链接</button><a class="btn ghost" target="_blank" rel="noopener" href="https://service.weibo.com/share/share.php?url=https://go.shaodi.cn/qa/ai-pachong-fangxing.html">分享到微博</a><a class="btn ghost" target="_blank" rel="noopener" href="https://connect.qq.com/widget/shareqq/index.html?url=https://go.shaodi.cn/qa/ai-pachong-fangxing.html">分享到QQ</a><p class="meta">微信里打开时，复制链接发给朋友即可。</p></div>
+<footer>邵迪 shaodi.cn · 浙ICP备2021003702号-2 · 本站为个人内容站，交易走第三方平台担保</footer>
+</div>
+</body>
+</html>
