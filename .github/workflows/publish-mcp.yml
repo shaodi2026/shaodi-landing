@@ -25,10 +25,23 @@ jobs:
           context: tools/lab/agent-exchange/mcp
           push: true
           tags: ghcr.io/shaodi2026/agent-exchange-lab-mcp:1.0.0
+      - name: Check registry for existing version
+        id: regcheck
+        run: |
+          VER=$(python3 -c "import json;print(json.load(open('tools/lab/agent-exchange/mcp/server.json'))['version'])")
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          if curl -sf "https://registry.modelcontextprotocol.io/v0/servers/io.github.shaodi2026%2Fagent-exchange-lab/versions/$VER" -o /dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Registry already has io.github.shaodi2026/agent-exchange-lab@$VER; publish step will be skipped."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Install mcp-publisher
+        if: steps.regcheck.outputs.exists != 'true'
         run: |
           curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
       - name: Publish to MCP Registry (GitHub OIDC)
+        if: steps.regcheck.outputs.exists != 'true'
         working-directory: tools/lab/agent-exchange/mcp
         run: |
           "$GITHUB_WORKSPACE/mcp-publisher" login github-oidc
