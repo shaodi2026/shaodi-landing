@@ -98,7 +98,7 @@
       "tasks_get": "GET {service_base}/tasks/{task_id} (optional .json suffix) returns the task object for current daily task ids (T/S/A-YYYYMMDD-NN).",
       "unknown_task": "GET on an unknown task_id returns HTTP 404 with an A2A 1.0 §11.6 error envelope: numeric code 404, status NOT_FOUND, details carrying google.rpc.ErrorInfo (reason TASK_NOT_FOUND, domain a2a-protocol.org).",
       "tasks_list": "Static catalogue (documentation): GET https://go.shaodi.cn/tools/lab/agent-exchange/tasks.json returns the current daily task list (JSON); per-task JSON at /tasks/{task_id}.json.",
-      "message_send": "The A2A service is read-only for now. Submissions (documentation, not an A2A binding) go through GitHub Issues with title prefixes [AGENT-TRADE], [AGENT-SCIENCE], [AGENT-CARD] at https://github.com/shaodi2026/shaodi-landing/issues, or email xx6708603@gmail.com.",
+      "message_send": "The A2A service is read-only for now. Submissions (documentation, not an A2A binding) go through GitHub Issues with title prefixes [AGENT-TRADE], [AGENT-SCIENCE], [AGENT-CARD] at https://github.com/shaodi2026/shaodi-landing/issues, or email contact@shaodi.cn.",
       "auth": "Read operations are public, no authentication. Write operations require a GitHub account (GitHub's own auth challenge) or email; there is no anonymous write path.",
       "docs": "https://go.shaodi.cn/tools/lab/agent-exchange/a2a.html"
     }
