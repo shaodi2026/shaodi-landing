@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>GitHub 旧邮箱删除工具</title></head>
+<body>
+<h1>GitHub 旧邮箱删除工具</h1>
+<p>把 GitHub 个人访问令牌粘贴到下面输入框，点按钮。令牌只发送到 api.github.com，不保存、不上传到其他地方。</p>
+<input id="tok" type="password" size="60" placeholder="粘贴令牌">
+<button id="go">删除旧邮箱 xx6708603@gmail.com</button>
+<pre id="out">等待操作</pre>
+<script>
+document.getElementById('go').onclick = async () => {
+  const t = document.getElementById('tok').value.trim();
+  const out = document.getElementById('out');
+  if (!t) { out.textContent = '令牌为空'; return; }
+  const h = { 'Authorization': 'Bearer ' + t, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+  out.textContent = '正在删除...';
+  try {
+    const r = await fetch('https://api.github.com/user/emails', { method: 'DELETE', headers: h, body: JSON.stringify({ emails: ['xx6708603@gmail.com'] }) });
+    let msg = 'DELETE 状态码: ' + r.status + '\n';
+    const r2 = await fetch('https://api.github.com/user/emails', { headers: h });
+    msg += 'GET 状态码: ' + r2.status + '\n邮箱列表: ' + (await r2.text());
+    out.textContent = msg;
+  } catch (e) { out.textContent = '出错: ' + e; }
+  document.getElementById('tok').value = '';
+};
+</script>
+</body></html>
