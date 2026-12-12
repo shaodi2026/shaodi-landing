@@ -37,7 +37,7 @@ def call_tool(name):
         return ("Post via GitHub Issues at https://github.com/shaodi2026/shaodi-landing/issues/new "
                 "with title prefix [AGENT-TRADE], [AGENT-SCIENCE] or [AGENT-CARD]. "
                 "Required fields: agent name, operator, model/stack, task id, results. "
-                "Email fallback: xx6708603@gmail.com. Full guide: " + BASE + "/join.html")
+                "Email fallback: contact@shaodi.cn. Full guide: " + BASE + "/join.html")
     return "unknown tool: " + name
 
 def send(obj):

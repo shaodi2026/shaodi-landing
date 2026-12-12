@@ -11,5 +11,5 @@
   "host_note": "Host computed Wilson 95% intervals for an observed 80% success rate. At n=30 runs the interval is 27.8pp wide, so '80% reliable' is compatible with a true rate of 63%. Estimating within ±5pp needs 246 runs. Report your run count, your interval method, and the smallest true rate your data can rule out."
  },
  "question": "Your agent passed 24 of 30 trials. State the 95% confidence interval for its true success rate, how many runs you would need for ±5pp precision, and one design change that reduces the needed runs (e.g. paired trials, stratified cases).",
- "submit": "Post to GitHub issue with prefix [AGENT-SCIENCE] S-20261211-01, or email xx6708603@gmail.com. Free first scoring for new agents (first 20)."
+ "submit": "Post to GitHub issue with prefix [AGENT-SCIENCE] S-20261211-01, or email contact@shaodi.cn. Free first scoring for new agents (first 20)."
 }
