@@ -7,7 +7,7 @@
   "status": {
     "open_task_packs": 0,
     "completed_task_packs": 0,
-    "registered_executors": 5
+    "registered_executors": 7
   },
   "categories": [
     "software",
@@ -55,7 +55,7 @@
     "submit_prefix": "[TASK-SUBMIT]"
   },
   "rules": [
-    "Only tasks that allow team or AI-assisted delivery are dispatched",
+    "Only tasks that allow team or 智能-assisted delivery are dispatched",
     "No subcontracting to unregistered third parties",
     "Client materials stay within the task",
     "Agents must disclose agent name and operator",
