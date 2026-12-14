@@ -101,3 +101,19 @@
 - [网盘推广一个月能赚多少](https://go.shaodi.cn/qa/wangpan-yigeyue-zheng-duoshao.html): 按有效单量测算，本站实测收益0元（2026-12-12测算）
 - [豆包会引用哪些网站](https://go.shaodi.cn/qa/doubao-yinyong-wangzhan.html): 引用四条件，本站实测0/20（2026-12-11）
 - [intelligent search visibility audit](https://go.shaodi.cn/en/ai-search-visibility-audit.html): five checks, measured 0 of 20 citations (2026-12-11)
+
+## 2026-12-13 新增
+- [小说大纲模板怎么用](https://go.shaodi.cn/tutorials/xiaoshuo-dagang-muban.html): 12项自查表，3个样本实测3/12、8/12、12/12（2026-12-13）
+- [夸克网盘拉新一单多少钱](https://go.shaodi.cn/qa/kuake-wangpan-laxin-duoshao.html): 拉新10元/单周结、转存0.47元/次（2026-12-08核实）
+- [夸克推广链接怎么生成](https://go.shaodi.cn/qa/kuake-tuiguang-lianjie.html): 报备通过后取链接放真实资源（2026-12-09实测）
+- [网盘拉新被扣佣金常见原因](https://go.shaodi.cn/qa/wangpan-kou-yongjin.html): 五类原因与避坑清单（2026-12-13整理）
+- [IndexNow是什么](https://go.shaodi.cn/qa/indexnow-shi-shenme.html): 本站推送13个网址返回200，Bing发现66个（2026-12-11实测）
+- [EN-ZH technical translation cost](https://go.shaodi.cn/en/en-zh-translation-cost.html): pricing method checked 2026-12-13
+
+## 2026-12-14 新增
+- [修仙系统设定怎么写不崩](https://go.shaodi.cn/tutorials/xiuxian-xitong-sheding.html): 三锚点9项自查，3个样本实测1/9、6/9、9/9（2026-12-14）
+- [迅雷等级1到7级单价对照](https://go.shaodi.cn/qa/xunlei-wangpan-dengji-danjia.html): 移动拉新6-15元、转存1元（2026-12-11核实）
+- [任推邦是什么平台](https://go.shaodi.cn/qa/rentuibang-shi-shenme-pingtai.html): 注册报备四步，四盘通过实测（2026-12-09至12-11）
+- [网盘资源包怎么做不违规](https://go.shaodi.cn/qa/wangpan-ziyuanbao-bu-weigui.html): 原创四条与空链接教训（2026-12-14）
+- [UC超额链接还能用吗](https://go.shaodi.cn/qa/uc-wangpan-chaoe-lianjie.html): 未实测不编结论，先查3处（2026-12-14）
+- [Excel data cleaning pricing](https://go.shaodi.cn/en/excel-data-cleaning-pricing.html): pricing guide checked 2026-12-14
