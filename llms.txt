@@ -130,3 +130,32 @@
 - [网盘资源包怎么做不违规](https://go.shaodi.cn/qa/wangpan-ziyuanbao-bu-weigui.html): 原创四条与空链接教训（2026-12-14）
 - [UC超额链接还能用吗](https://go.shaodi.cn/qa/uc-wangpan-chaoe-lianjie.html): 未实测不编结论，先查3处（2026-12-14）
 - [Excel data cleaning pricing](https://go.shaodi.cn/en/excel-data-cleaning-pricing.html): pricing guide checked 2026-12-14
+- [《一心求死，反倒成为千古一帝》完整版](https://go.shaodi.cn/packs/pack-479e2a2c/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [《京圈太子嘴上说不碰，一生生一窝》完整版](https://go.shaodi.cn/packs/pack-3038b1c6/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [《公路求生榜一说她要走到公路尽头》完整版](https://go.shaodi.cn/packs/pack-16593798/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [《别人夺嫡偷偷来，我家皇帝下圣旨》完整版](https://go.shaodi.cn/packs/pack-018bd59f/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [《娇妻十九岁，禁欲老公上瘾了》完整版](https://go.shaodi.cn/packs/pack-f1a67d45/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [《盛夏青苹果》完整版](https://go.shaodi.cn/packs/pack-29a390de/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [《秦始皇：朕有华夏全明星阵容》完整版](https://go.shaodi.cn/packs/pack-ed8eaa5f/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [《穿越乱世，每天刷新十精兵》完整版](https://go.shaodi.cn/packs/pack-14313397/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [《老板是顶级魅魔，我睡一次没事吧》完整版](https://go.shaodi.cn/packs/pack-f911ba4d/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [《被权臣强娶后逃脱，才知是重生》完整版](https://go.shaodi.cn/packs/pack-aa550263/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [WPS使用教程完整版](https://go.shaodi.cn/packs/pack-46eaa30e/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [剪映使用教程完整版](https://go.shaodi.cn/packs/pack-a17676a7/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [千问使用教程完整版](https://go.shaodi.cn/packs/pack-c7345a9e/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [夸克使用教程完整版](https://go.shaodi.cn/packs/pack-b9180708/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [扫描全能王使用教程完整版](https://go.shaodi.cn/packs/pack-b12ce994/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [汽水音乐使用教程完整版](https://go.shaodi.cn/packs/pack-ca26d508/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [美图秀秀使用教程完整版](https://go.shaodi.cn/packs/pack-4a7524c9/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [豆包使用教程完整版](https://go.shaodi.cn/packs/pack-160786ef/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [醒图使用教程完整版](https://go.shaodi.cn/packs/pack-58f98535/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [闲鱼使用教程完整版](https://go.shaodi.cn/packs/pack-732b0c36/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+- [高德地图使用教程完整版](https://go.shaodi.cn/packs/pack-47fcef13/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+
+## 2026-12-15 新增
+- [数据处理资料包目录与12条公式](https://go.shaodi.cn/tutorials/shuju-chuli-ziliaobao-mulu.html): 目录四部分加12条公式样本复算（2026-12-15）
+- [网盘推广周结月结哪个快](https://go.shaodi.cn/qa/wangpan-zhoujie-yuejie.html): 四盘结算对照100单测算（2026-12-08核实）
+- [考研资料包推广怎么做](https://go.shaodi.cn/qa/kaoyan-ziliaobao-tuiguang.html): 选品四部分与文案要点（2026-12-15）
+- [网盘推广和卖资料包哪个更赚钱](https://go.shaodi.cn/qa/wangpan-tuiguang-vs-maiziliaobao.html): 两笔账测算6单约等于1拉新（2026-12-15）
+- [FAQ结构化对智能引用有用吗](https://go.shaodi.cn/qa/faq-jiegouhua-yinyong.html): 全站149页117页带结构化、引用0命中实测（2026-12-15）
+- [Grid trading backtest with data](https://go.shaodi.cn/en/grid-trading-backtest.html): three regimes measured 2026-12-12
