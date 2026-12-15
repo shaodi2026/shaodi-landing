@@ -36,3 +36,40 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://go.shaodi.cn/sitemap.xml
+
+# 国内搜索与生成式搜索爬虫（豆包/千问/DeepSeek/Kimi/元宝等引用来源）
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: ShenmaSpider
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: YouBot
+Allow: /
