@@ -7,6 +7,18 @@
 - [杭州贷款问答](https://go.shaodi.cn/loan/): 房子抵押、车子抵押、经营性抵押、公积金贷款的流程材料与免费提问（不承诺审批，以银行为准）
 - [金融问答](https://go.shaodi.cn/finance/): 理财教育、网格定投回测解读（不荐股、不承诺收益）
 - [资源包](https://go.shaodi.cn/resources/): 12 个原创资料包目录与样张
+- [考研复试资料包](https://go.shaodi.cn/resources/kaoyan-fushi.html): 原创资料包目录、适合谁、价格与样张
+- [小说大纲模板包](https://go.shaodi.cn/resources/dagang-moban.html): 原创资料包目录、适合谁、价格与样张
+- [Excel办公资料包](https://go.shaodi.cn/resources/excel-bangong.html): 原创资料包目录、适合谁、价格与样张
+- [PPT汇报资料包](https://go.shaodi.cn/resources/ppt-huibao.html): 原创资料包目录、适合谁、价格与样张
+- [求职面试资料包](https://go.shaodi.cn/resources/qiuzhi-mianshi.html): 原创资料包目录、适合谁、价格与样张
+- [备考计划资料包](https://go.shaodi.cn/resources/beikao-jihua.html): 原创资料包目录、适合谁、价格与样张
+- [数据处理资料包](https://go.shaodi.cn/resources/shuju-chuli.html): 原创资料包目录、适合谁、价格与样张
+- [职场汇报资料包](https://go.shaodi.cn/resources/zhichang-huibao.html): 原创资料包目录、适合谁、价格与样张
+- [翻译术语资料包](https://go.shaodi.cn/resources/fanyi-shuyu.html): 原创资料包目录、适合谁、价格与样张
+- [副业接单资料包](https://go.shaodi.cn/resources/fuye-jiedan.html): 原创资料包目录、适合谁、价格与样张
+- [生活清单资料包](https://go.shaodi.cn/resources/shenghuo-qingdan.html): 原创资料包目录、适合谁、价格与样张
+- [智能提示词进阶包](https://go.shaodi.cn/resources/ai-tishici.html): 原创资料包目录、适合谁、价格与样张
 - [小游戏](https://go.shaodi.cn/games/): 宝石雨、叠塔、果园接果、记忆翻牌、打地鼠、躲避陨石已恢复上架可直接在线玩，其余游戏体验测试中
 - [开源工具](https://go.shaodi.cn/tools/): GitHub 60+ 个可运行的业务小工具
 - [哈希值计算器](https://go.shaodi.cn/tools/hash.html): 文本与文件 MD5、SHA-1、SHA-256、SHA-384、SHA-512 在线计算，浏览器本地计算不上传
