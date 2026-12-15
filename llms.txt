@@ -9,6 +9,7 @@
 - [资源包](https://go.shaodi.cn/resources/): 12 个原创资料包目录与样张
 - [小游戏](https://go.shaodi.cn/games/): 宝石雨、叠塔、果园接果、记忆翻牌、打地鼠、躲避陨石已恢复上架可直接在线玩，其余游戏体验测试中
 - [开源工具](https://go.shaodi.cn/tools/): GitHub 60+ 个可运行的业务小工具
+- [哈希值计算器](https://go.shaodi.cn/tools/hash.html): 文本与文件 MD5、SHA-1、SHA-256、SHA-384、SHA-512 在线计算，浏览器本地计算不上传
 - [小说](https://go.shaodi.cn/novel/): 修仙系统小说与短篇投稿
 - [分享链接合集](https://go.shaodi.cn/links/): 全部入口一页集齐
 - [接推广服务](https://go.shaodi.cn/services/): 内容推广、落地页、SEO/GEO 优化套餐与价格
