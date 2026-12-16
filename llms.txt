@@ -179,3 +179,11 @@
 - [红果漫剧使用教程完整版](https://go.shaodi.cn/packs/pack-297a0610/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
 - [红果短剧使用教程完整版](https://go.shaodi.cn/packs/pack-7dbd4307/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
 - [网易云音乐使用教程完整版](https://go.shaodi.cn/packs/pack-c8880850/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+
+## 2026-12-16 新增
+- [定投宽基还是行业指数](https://go.shaodi.cn/finance/dingtou-kuanji-hangye.html): 36期复算宽基+4.6%行业-11.16%（2026-12-16）
+- [新站多久能被智能搜索引用](https://go.shaodi.cn/qa/xinzhan-duojiu-bei-yinyong.html): 7天实测0命中（2026-12-16）
+- [智能可见度检查20问测试法](https://go.shaodi.cn/qa/kejian-du-jiancha-20wen.html): 周测0/20（2026-12-14）
+- [个人站怎么提交百度收录](https://go.shaodi.cn/qa/geren-zhan-baidu-shoulu.html): 手动提交成功1条实测（2026-12-16）
+- [sitemap提交后多久收录](https://go.shaodi.cn/qa/sitemap-duojiu-shoulu.html): 7天仍0条实测（2026-12-16）
+- [China cloud drive referral rates 2026](https://go.shaodi.cn/en/china-cloud-drive-referral-rates.html): measured 2026-12-08
