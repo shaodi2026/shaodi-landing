@@ -187,3 +187,5 @@
 - [个人站怎么提交百度收录](https://go.shaodi.cn/qa/geren-zhan-baidu-shoulu.html): 手动提交成功1条实测（2026-12-16）
 - [sitemap提交后多久收录](https://go.shaodi.cn/qa/sitemap-duojiu-shoulu.html): 7天仍0条实测（2026-12-16）
 - [China cloud drive referral rates 2026](https://go.shaodi.cn/en/china-cloud-drive-referral-rates.html): measured 2026-12-08
+
+- [China Sourcing Partner](https://go.shaodi.cn/trade/): China sourcing agent, factory quote within 48 hours, contact@shaodi.cn
