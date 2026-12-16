@@ -75,6 +75,33 @@ audio{width:100%}
 <p><a class="cta" href="mailto:contact@shaodi.cn?subject=Sourcing%20enquiry%20—%20product%20and%20quantity">contact@shaodi.cn</a></p>
 </div>
 
+
+<div class="audio" style="margin-top:24px">
+<h2 style="margin-top:0" data-i18n="fTitle">Leave an enquiry</h2>
+<form id="enquiry">
+<p><input name="name" data-i18n-ph="fName" placeholder="Name / Company" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px"></p>
+<p><input name="country" data-i18n-ph="fCountry" placeholder="Country" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px"></p>
+<p><input name="email" type="email" required data-i18n-ph="fEmail" placeholder="Email" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px"></p>
+<p><input name="product" required data-i18n-ph="fProduct" placeholder="Product" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px"></p>
+<p><input name="quantity" data-i18n-ph="fQty" placeholder="Quantity" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px"></p>
+<p><textarea name="message" rows="4" data-i18n-ph="fMsg" placeholder="Message" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px"></textarea></p>
+<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">
+<p><button class="cta" type="submit" data-i18n="fSend" style="border:0;cursor:pointer">Send enquiry</button></p>
+<p id="enquiry-ok" style="display:none;color:green;font-weight:700" data-i18n="fOk">Sent. We reply by email.</p>
+</form></div>
+<script>
+var FLABELS={"en": {"fTitle": "Leave an enquiry", "fName": "Name / Company", "fCountry": "Country", "fEmail": "Email", "fProduct": "Product", "fQty": "Quantity", "fMsg": "Message", "fSend": "Send enquiry", "fOk": "Sent. We reply by email."}, "zh": {"fTitle": "客户留言", "fName": "姓名/公司", "fCountry": "国家", "fEmail": "邮箱", "fProduct": "产品", "fQty": "数量", "fMsg": "留言", "fSend": "提交询盘", "fOk": "已提交，我们会邮件回复。"}, "ar": {"fTitle": "اترك استفساراً", "fName": "الاسم / الشركة", "fCountry": "الدولة", "fEmail": "البريد", "fProduct": "المنتج", "fQty": "الكمية", "fMsg": "الرسالة", "fSend": "إرسال", "fOk": "تم الإرسال. سنرد بالبريد."}, "es": {"fTitle": "Deje su consulta", "fName": "Nombre / Empresa", "fCountry": "País", "fEmail": "Correo", "fProduct": "Producto", "fQty": "Cantidad", "fMsg": "Mensaje", "fSend": "Enviar", "fOk": "Enviado. Respondemos por correo."}, "fr": {"fTitle": "Laissez une demande", "fName": "Nom / Entreprise", "fCountry": "Pays", "fEmail": "E-mail", "fProduct": "Produit", "fQty": "Quantité", "fMsg": "Message", "fSend": "Envoyer", "fOk": "Envoyé. Réponse par e-mail."}, "de": {"fTitle": "Anfrage hinterlassen", "fName": "Name / Firma", "fCountry": "Land", "fEmail": "E-Mail", "fProduct": "Produkt", "fQty": "Menge", "fMsg": "Nachricht", "fSend": "Senden", "fOk": "Gesendet. Antwort per E-Mail."}, "pt": {"fTitle": "Deixe uma consulta", "fName": "Nome / Empresa", "fCountry": "País", "fEmail": "E-mail", "fProduct": "Produto", "fQty": "Quantidade", "fMsg": "Mensagem", "fSend": "Enviar", "fOk": "Enviado. Respondemos por e-mail."}, "ru": {"fTitle": "Оставить запрос", "fName": "Имя / Компания", "fCountry": "Страна", "fEmail": "Почта", "fProduct": "Товар", "fQty": "Количество", "fMsg": "Сообщение", "fSend": "Отправить", "fOk": "Отправлено. Ответим по почте."}, "ja": {"fTitle": "お問い合わせ", "fName": "名前・会社", "fCountry": "国", "fEmail": "メール", "fProduct": "商品", "fQty": "数量", "fMsg": "メッセージ", "fSend": "送信", "fOk": "送信済み。メールで返信します。"}, "ko": {"fTitle": "문의 남기기", "fName": "이름/회사", "fCountry": "국가", "fEmail": "이메일", "fProduct": "제품", "fQty": "수량", "fMsg": "메시지", "fSend": "보내기", "fOk": "보냈습니다. 이메일로 답합니다."}, "it": {"fTitle": "Lascia una richiesta", "fName": "Nome / Azienda", "fCountry": "Paese", "fEmail": "E-mail", "fProduct": "Prodotto", "fQty": "Quantità", "fMsg": "Messaggio", "fSend": "Invia", "fOk": "Inviato. Rispondiamo via e-mail."}, "nl": {"fTitle": "Laat een aanvraag achter", "fName": "Naam / Bedrijf", "fCountry": "Land", "fEmail": "E-mail", "fProduct": "Product", "fQty": "Aantal", "fMsg": "Bericht", "fSend": "Versturen", "fOk": "Verstuurd. Antwoord per e-mail."}, "tr": {"fTitle": "Talep bırakın", "fName": "Ad / Şirket", "fCountry": "Ülke", "fEmail": "E-posta", "fProduct": "Ürün", "fQty": "Miktar", "fMsg": "Mesaj", "fSend": "Gönder", "fOk": "Gönderildi. E-postayla cevap veririz."}, "id": {"fTitle": "Tinggalkan pertanyaan", "fName": "Nama / Perusahaan", "fCountry": "Negara", "fEmail": "Email", "fProduct": "Produk", "fQty": "Jumlah", "fMsg": "Pesan", "fSend": "Kirim", "fOk": "Terkirim. Kami balas via email."}, "vi": {"fTitle": "Để lại yêu cầu", "fName": "Tên / Công ty", "fCountry": "Quốc gia", "fEmail": "Email", "fProduct": "Sản phẩm", "fQty": "Số lượng", "fMsg": "Lời nhắn", "fSend": "Gửi", "fOk": "Đã gửi. Chúng tôi trả lời qua email."}, "th": {"fTitle": "ฝากคำถาม", "fName": "ชื่อ/บริษัท", "fCountry": "ประเทศ", "fEmail": "อีเมล", "fProduct": "สินค้า", "fQty": "จำนวน", "fMsg": "ข้อความ", "fSend": "ส่ง", "fOk": "ส่งแล้ว เราตอบทางอีเมล"}, "hi": {"fTitle": "पूछताछ छोड़ें", "fName": "नाम / कंपनी", "fCountry": "देश", "fEmail": "ईमेल", "fProduct": "उत्पाद", "fQty": "मात्रा", "fMsg": "संदेश", "fSend": "भेजें", "fOk": "भेजा गया। ईमेल से जवाब देंगे।"}};
+Object.keys(FLABELS).forEach(function(l){if(I18N[l])Object.assign(I18N[l],FLABELS[l])});
+var _setLang=setLang;
+setLang=function(l){_setLang(l);document.querySelectorAll('[data-i18n-ph]').forEach(function(e){var v=I18N[sel.value][e.getAttribute('data-i18n-ph')];if(v)e.placeholder=v;});};
+setLang(sel.value);
+document.getElementById('enquiry').onsubmit=function(ev){ev.preventDefault();
+var fd=new FormData(ev.target),data={};fd.forEach(function(v,k){data[k]=v});data.lang=sel.value;
+fetch('https://go.shaodi.cn/bind-config.json').then(function(r){return r.json()}).then(function(c){
+return fetch(c.base+'/api/trade/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});})
+.then(function(r){if(!r.ok)throw 0;document.getElementById('enquiry-ok').style.display='block';ev.target.reset();})
+.catch(function(){location.href='mailto:contact@shaodi.cn?subject=Trade enquiry&body='+encodeURIComponent(JSON.stringify(data));});};
+</script>
 <p style="margin-top:64px;font-size:9px;color:#bbb"><a href="https://go.shaodi.cn/" style="color:#bbb;text-decoration:none">·</a></p>
 </div>
 
