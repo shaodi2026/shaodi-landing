@@ -213,3 +213,11 @@
 - [校花的贴身高手完整版](https://go.shaodi.cn/packs/pack-3eb09211/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
 - [诡秘之主完整版](https://go.shaodi.cn/packs/pack-5b4589d0/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
 - [庆余年完整版](https://go.shaodi.cn/packs/pack-11f96f3c/): 原创整理包目录、保存方式与更新说明，百度网盘永久分享
+
+## 2026-12-17 新增
+- [最大回撤怎么算](https://go.shaodi.cn/finance/zuida-huiche-zenme-suan.html): 净值130跌到78回撤-40%复算（2026-12-17）
+- [企业网站做智能搜索优化要多少钱](https://go.shaodi.cn/qa/qiye-wangzhan-zhineng-sousuo-duoshao.html): 三档199/899/1999元（2026-12-17）
+- [智能搜索引用率怎么提高](https://go.shaodi.cn/qa/zhineng-yinyonglv-tigao.html): 五条实测7天0命中（2026-12-16数据）
+- [杭州企业做智能搜索优化找谁](https://go.shaodi.cn/qa/hangzhou-qiye-zhineng-sousuo-zhao-shui.html): 三档报价与0命中实测（2026-12-17）
+- [中英技术文档翻译多少钱一千字](https://go.shaodi.cn/qa/zhongying-fanyi-duoshao-qian.html): 50-300元区间（2026-12-17）
+- [How to submit a site to Bing with IndexNow](https://go.shaodi.cn/en/submit-site-to-bing-indexnow.html): measured 2026-12-16

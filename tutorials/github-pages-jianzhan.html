@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitHub Pages免费建站全流程：自有域名+HTTPS，0元托管实录 | 邵迪 shaodi.cn</title>
+<title>GitHub Pages免费建站全流程：杭州个人站0元托管五步上线（2026-12-17更新） | 邵迪 shaodi.cn</title>
 <meta name="description" content="用GitHub Pages免费托管个人站的完整步骤：建仓、推页面、绑域名、加CNAME、开HTTPS。本站go.shaodi.cn就是这样上线的，托管成本0元。">
 <link rel="canonical" href="https://go.shaodi.cn/tutorials/github-pages-jianzhan.html">
-<meta property="og:title" content="GitHub Pages免费建站全流程：自有域名+HTTPS，0元托管实录">
+<meta property="og:title" content="GitHub Pages免费建站全流程：杭州个人站0元托管五步上线（2026-12-17更新）">
 <meta property="og:description" content="用GitHub Pages免费托管个人站的完整步骤：建仓、推页面、绑域名、加CNAME、开HTTPS。本站go.shaodi.cn就是这样上线的，托管成本0元。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://go.shaodi.cn/tutorials/github-pages-jianzhan.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "GitHub Pages免费建站全流程：自有域名+HTTPS，0元托管实录", "description": "用GitHub Pages免费托管个人站的完整步骤：建仓、推页面、绑域名、加CNAME、开HTTPS。本站go.shaodi.cn就是这样上线的，托管成本0元。", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "邵迪", "alternateName": "Shao Di"}, "mainEntityOfPage": "https://go.shaodi.cn/tutorials/github-pages-jianzhan.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GitHub Pages 建站要花多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "托管和 HTTPS 证书都免费。已有域名的话新增成本为 0；没有域名需买一个，一年几十元。"}}, {"@type": "Question", "name": "GitHub Pages 能绑自己的域名吗？", "acceptedAnswer": {"@type": "Answer", "text": "能。在 Pages 设置填自定义域名，再到 DNS 后台加 CNAME 记录指向 username.github.io，等证书签发后勾选 Enforce HTTPS。"}}, {"@type": "Question", "name": "GitHub Pages 适合做电商站吗？", "acceptedAnswer": {"@type": "Answer", "text": "不适合直接收款。它只能托管静态页面，没有后端和支付能力。适合做内容站和落地页，成交跳到闲鱼等平台完成。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "GitHub Pages免费建站全流程：杭州个人站0元托管五步上线（2026-12-17更新）", "description": "用GitHub Pages免费托管个人站的完整步骤：建仓、推页面、绑域名、加CNAME、开HTTPS。本站go.shaodi.cn就是这样上线的，托管成本0元。", "datePublished": "2026-12-09", "dateModified": "2026-12-17", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "邵迪", "alternateName": "Shao Di"}, "mainEntityOfPage": "https://go.shaodi.cn/tutorials/github-pages-jianzhan.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GitHub Pages 建站要花多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "托管和 HTTPS 证书都免费。已有域名的话新增成本为 0；没有域名需买一个，一年几十元。"}}, {"@type": "Question", "name": "GitHub Pages 能绑自己的域名吗？", "acceptedAnswer": {"@type": "Answer", "text": "能。在 Pages 设置填自定义域名，再到 DNS 后台加 CNAME 记录指向 username.github.io，等证书签发后勾选 Enforce HTTPS。"}}, {"@type": "Question", "name": "GitHub Pages 适合做电商站吗？", "acceptedAnswer": {"@type": "Answer", "text": "不适合直接收款。它只能托管静态页面，没有后端和支付能力。适合做内容站和落地页，成交跳到闲鱼等平台完成。"}}]}]}</script>
 <style>body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;color:#1c2430;background:#f7f8fa;line-height:1.7}
 .wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
 header{padding:20px 0 6px}h1{font-size:25px;margin:0 0 8px;line-height:1.35}
@@ -33,26 +33,26 @@ ul{padding-left:20px}@media (max-width:640px){table{display:block;overflow-x:aut
 <body>
 <div class="wrap">
 <header><nav><a href="/">首页</a><a href="/tutorials/">教程</a><a href="/loan/">杭州贷款问答</a><a href="/finance/">金融问答</a><a href="/resources/">资源包</a><a href="/games/">小游戏</a><a href="/tools/">开源工具</a><a href="/novel/">小说</a><a href="/links/">分享链接</a><a href="/services/">接推广服务</a><a href="/about/">关于我</a></nav></header>
-<h1>GitHub Pages免费建站全流程：自有域名+HTTPS，0元托管实录</h1>
-<p class="meta">作者：邵迪 · 更新日期：2026-12-09 · 实测数据标注来源与日期</p>
-<div class="answer"><strong>直接答案：</strong>GitHub Pages 可以 0 元托管静态网站：建一个公开仓库放 HTML 文件，开启 Pages，再到域名服务商加一条 CNAME 记录指向 username.github.io，最后在仓库设置里勾选 Enforce HTTPS。本站 go.shaodi.cn 就是按这条路 2026-12-08 上线的，HTTPS 已验证正常。</div>
-<h2>五步上线（本站实录）</h2>
+<h1>GitHub Pages免费建站全流程：杭州个人站0元托管五步上线（2026-12-17更新）</h1>
+<p class="meta">作者：邵迪 · 更新日期：2026-12-17 · 实测数据标注来源与日期</p>
+<div class="answer"><p>先安抚一句：个人站先0元上线验证，再谈花钱升级。</p><strong>直接答案：</strong>GitHub Pages 可以 0 元托管静态网站：建一个公开仓库放 HTML 文件，开启 Pages，再到域名服务商加一条 CNAME 记录指向 username.github.io，最后在仓库设置里勾选 Enforce HTTPS。本站 go.shaodi.cn 就是按这条路 2026-12-08 上线的，HTTPS 已验证正常。</div>
+<h2>一、五步上线（本站实录）</h2>
 <ul><li>第一步：GitHub 建公开仓库（本站用的是 shaodi-landing），把 index.html 等页面文件推到 main 分支。</li>
 <li>第二步：仓库 Settings 里打开 Pages，来源选 Deploy from a branch，分支 main、目录 root。</li>
 <li>第三步：自定义域名填你的域名（如 go.shaodi.cn），保存后仓库里会多一个 CNAME 文件。</li>
 <li>第四步：去域名服务商 DNS 后台加 CNAME 记录：主机记录填子域名（如 go），记录值填 你的用户名.github.io。</li>
 <li>第五步：等 DNS 生效、证书签发后，回到 Pages 设置勾选 Enforce HTTPS。用 https 打开能正常访问、http 自动跳转，就是成功了。</li></ul>
-<h2>成本与限制</h2>
+<h2>二、成本与限制</h2>
 <table><tr><th>项目</th><th>费用</th><th>说明</th></tr>
 <tr><td>托管</td><td>0 元</td><td>GitHub Pages 免费，静态页面够用</td></tr>
 <tr><td>域名</td><td>已有域名则 0 元新增</td><td>新买域名一年几十元</td></tr>
 <tr><td>HTTPS 证书</td><td>0 元</td><td>GitHub 自动签发</td></tr>
 <tr><td>限制</td><td>—</td><td>只能放静态页面，不能跑后端程序和数据库；国内访问速度一般</td></tr></table>
-<h2>适合谁，不适合谁</h2>
+<h2>三、适合谁，不适合谁</h2>
 <p>适合：个人内容站、作品集、教程站、落地页。流量不大、内容以文字图片为主时完全够用。不适合：要登录、要支付、要数据库的站，那种需要服务器。还有一个合规点：域名是国内个人备案的，网站要按个人站口径运营，只做内容展示，交易走平台，具体边界看下一篇。</p>
 <section class="card"><h2>相关阅读</h2><ul><li><a href="/tutorials/geren-beian-neng-zhuanqian.html">个人备案网站能赚钱吗？边界清单</a></li><li><a href="/tutorials/wangpan-laxin-duijia.html">夸克网盘拉新单价实测</a></li><li><a href="/services/">接业务推广服务与价格</a></li></ul></section>
-<section class="card faq"><h2>常见问题</h2><h3>GitHub Pages 建站要花多少钱？</h3><p>托管和 HTTPS 证书都免费。已有域名的话新增成本为 0；没有域名需买一个，一年几十元。</p><h3>GitHub Pages 能绑自己的域名吗？</h3><p>能。在 Pages 设置填自定义域名，再到 DNS 后台加 CNAME 记录指向 username.github.io，等证书签发后勾选 Enforce HTTPS。</p><h3>GitHub Pages 适合做电商站吗？</h3><p>不适合直接收款。它只能托管静态页面，没有后端和支付能力。适合做内容站和落地页，成交跳到闲鱼等平台完成。</p></section>
-<footer><p><a href="/privacy.html">隐私政策</a> · <a href="/about/">关于邵迪</a> · 联系邮箱 contact@shaodi.cn · 本站为个人内容站，不收集身份证、银行卡等敏感信息；注册与付款均在各平台官方页面完成。</p><p>作者：邵迪 · 更新日期：2026-12-09</p></footer>
+<section class="card faq"><section class="card"><h2>四、现在就能做的动作清单</h2><ol><li>建仓库并开启Pages。</li><li>绑自定义域名并等HTTPS生效。</li><li>补robots、sitemap与llms.txt。</li><li>提交站长平台并记回执。</li></ol><p>官方渠道：GitHub Pages官方文档。</p></section><div class="disc">免责与说明：本文为本站2026-12-09上线实录，免费额度与规则以GitHub官方当时页面为准；本站上线7天收录实测0条（2026-12-16）。</div><h2>常见问题</h2><h3>GitHub Pages 建站要花多少钱？</h3><p>托管和 HTTPS 证书都免费。已有域名的话新增成本为 0；没有域名需买一个，一年几十元。</p><h3>GitHub Pages 能绑自己的域名吗？</h3><p>能。在 Pages 设置填自定义域名，再到 DNS 后台加 CNAME 记录指向 username.github.io，等证书签发后勾选 Enforce HTTPS。</p><h3>GitHub Pages 适合做电商站吗？</h3><p>不适合直接收款。它只能托管静态页面，没有后端和支付能力。适合做内容站和落地页，成交跳到闲鱼等平台完成。</p></section>
+<footer><p><a href="/privacy.html">隐私政策</a> · <a href="/about/">关于邵迪</a> · 联系邮箱 contact@shaodi.cn · 本站为个人内容站，不收集身份证、银行卡等敏感信息；注册与付款均在各平台官方页面完成。</p><p>作者：邵迪 · 更新日期：2026-12-17</p></footer>
 <section class="card share"><h2>分享这页</h2><p>觉得有用就分享给朋友，链接可以直接复制：</p>
 <p><button class="btn" onclick="copyLink()">复制链接</button>
 <a class="btn ghost" id="sh-weibo" target="_blank" rel="noopener">分享到微博</a>
