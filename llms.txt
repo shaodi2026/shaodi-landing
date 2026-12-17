@@ -221,3 +221,5 @@
 - [杭州企业做智能搜索优化找谁](https://go.shaodi.cn/qa/hangzhou-qiye-zhineng-sousuo-zhao-shui.html): 三档报价与0命中实测（2026-12-17）
 - [中英技术文档翻译多少钱一千字](https://go.shaodi.cn/qa/zhongying-fanyi-duoshao-qian.html): 50-300元区间（2026-12-17）
 - [How to submit a site to Bing with IndexNow](https://go.shaodi.cn/en/submit-site-to-bing-indexnow.html): measured 2026-12-16
+
+- [快手极速版搜索青石书单阁](https://go.shaodi.cn/promo/kuaishou-jisu/)
