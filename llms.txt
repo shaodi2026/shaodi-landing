@@ -223,3 +223,11 @@
 - [How to submit a site to Bing with IndexNow](https://go.shaodi.cn/en/submit-site-to-bing-indexnow.html): measured 2026-12-16
 
 - [快手极速版搜索青石书单阁](https://go.shaodi.cn/promo/kuaishou-jisu/)
+
+## 2026-12-18 新增
+- [定投和网格哪个适合新手](https://go.shaodi.cn/finance/dingtou-vs-wangge-xinshou.html): 36期复算定投36000元到期末48899元（2026-12-18）
+- [翻译接单平台哪个好](https://go.shaodi.cn/qa/fanyi-jiedan-pingtai-nage-hao.html): 三类渠道对比与500字试译（2026-12-18）
+- [技术文档本地化翻译和普通翻译区别](https://go.shaodi.cn/qa/bendihua-fanyi-vs-putong.html): 术语版式习惯3处（2026-12-18）
+- [英文说明书翻译成中文要多久](https://go.shaodi.cn/qa/yingwenshuomingshu-fanyi-duojiu.html): 1万字约2-3.3天（2026-12-18）
+- [翻译试译500字怎么判断译者水平](https://go.shaodi.cn/qa/shiyi-500zi-pan-duan.html): 5项打分表（2026-12-18）
+- [Why GitHub Pages is not indexed by Baidu](https://go.shaodi.cn/en/why-github-pages-not-indexed-by-baidu.html): measured 2026-12-17
