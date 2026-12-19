@@ -231,3 +231,11 @@
 - [英文说明书翻译成中文要多久](https://go.shaodi.cn/qa/yingwenshuomingshu-fanyi-duojiu.html): 1万字约2-3.3天（2026-12-18）
 - [翻译试译500字怎么判断译者水平](https://go.shaodi.cn/qa/shiyi-500zi-pan-duan.html): 5项打分表（2026-12-18）
 - [Why GitHub Pages is not indexed by Baidu](https://go.shaodi.cn/en/why-github-pages-not-indexed-by-baidu.html): measured 2026-12-17
+
+## 2026-12-19 新增
+- [比特币网格策略下跌行情表现实测](https://go.shaodi.cn/finance/btc-wangge-xiadie-shice.html): 合成价100跌55浮亏21.45%（2026-12-19）
+- [机器翻译加人工审校多少钱](https://go.shaodi.cn/qa/jiqi-fanyi-rengong-shenjiao-duoshao.html): 50-100元/千字（2026-12-19）
+- [软件界面本地化翻译注意事项](https://go.shaodi.cn/qa/ruanjian-jianmian-bendihua-zhuyi.html): 先查3处（2026-12-19）
+- [翻译接单怎么防坑](https://go.shaodi.cn/qa/fanyi-jiedan-fangkeng-yufu-yanshou.html): 预付与验收清单（2026-12-19）
+- [CSV数据清洗多少钱](https://go.shaodi.cn/qa/csv-shuju-qingxi-duoshao-qian.html): 简单单表几十到一两百元（2026-12-19）
+- [GEO vs SEO differences](https://go.shaodi.cn/en/geo-vs-seo.html): measured 2026-12-18

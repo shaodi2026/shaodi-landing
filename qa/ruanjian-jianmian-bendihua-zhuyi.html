@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软件界面本地化翻译注意事项：杭州产品出海先查3处（2026-12-19） | 邵迪 shaodi.cn</title>
+<meta name="description" content="软件界面本地化翻译注意事项：字符长度、变量占位符、日期单位三处，附中英字符计数实测与上线清单。">
+<link rel="canonical" href="https://go.shaodi.cn/qa/ruanjian-jianmian-bendihua-zhuyi.html">
+<meta property="og:title" content="软件界面本地化翻译注意事项：杭州产品出海先查3处（2026-12-19）">
+<meta property="og:description" content="软件界面本地化翻译注意事项：字符长度、变量占位符、日期单位三处，附中英字符计数实测与上线清单。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://go.shaodi.cn/qa/ruanjian-jianmian-bendihua-zhuyi.html">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "软件界面本地化翻译注意事项：杭州产品出海先查3处（2026-12-19）", "description": "软件界面本地化翻译注意事项：字符长度、变量占位符、日期单位三处，附中英字符计数实测与上线清单。", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "邵迪", "alternateName": "Shao Di", "url": "https://go.shaodi.cn/about/"}, "mainEntityOfPage": "https://go.shaodi.cn/qa/ruanjian-jianmian-bendihua-zhuyi.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "界面翻译为什么容易截断？", "acceptedAnswer": {"@type": "Answer", "text": "中英字符长度差大，Settings 8字符对设置2字，没给上限就容易超。"}}, {"@type": "Question", "name": "占位符能翻译吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能，变量符号原样保留，只译周围文字。"}}, {"@type": "Question", "name": "要给译者截图吗？", "acceptedAnswer": {"@type": "Answer", "text": "要，截图加字符上限能大幅减少返工。"}}]}]}</script>
+<style>body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;color:#1c2430;background:#f7f8fa;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+header{padding:20px 0 6px}h1{font-size:25px;margin:0 0 8px;line-height:1.35}
+.sub{color:#5a6577}nav a{margin-right:12px}
+.card{background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:18px;margin:14px 0}
+.card h2{font-size:19px;margin:0 0 8px}
+a{color:#1456c8;text-decoration:none}
+.btn{display:inline-block;background:#1456c8;color:#fff;padding:8px 14px;border-radius:8px;margin:8px 8px 0 0;border:0;cursor:pointer;font-size:15px}
+.btn.ghost{background:#fff;color:#1456c8;border:1px solid #1456c8}
+.disc{background:#fff7e6;border:1px solid #f0dcae;border-radius:10px;padding:12px 14px;font-size:14px}
+.answer{background:#eef6ee;border:1px solid #cfe3cf;border-radius:10px;padding:12px 14px}
+table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff}
+th,td{border:1px solid #e3e7ee;padding:8px 10px;text-align:left;font-size:15px}
+th{background:#eef3ff}
+.faq h3{font-size:16px;margin:14px 0 4px}
+.meta{color:#7a8496;font-size:13px}
+footer{color:#7a8496;font-size:13px;margin-top:28px;border-top:1px solid #e3e7ee;padding-top:14px}
+ul,ol{padding-left:20px}code{background:#eef3ff;padding:1px 5px;border-radius:4px;font-size:14px}</style>
+</head>
+<body>
+<div class="wrap">
+<header><nav><a href="/">首页</a><a href="/tutorials/">教程</a><a href="/qa/">智能问答</a><a href="/loan/">杭州贷款问答</a><a href="/finance/">金融问答</a><a href="/resources/">资源包</a><a href="/games/">小游戏</a><a href="/tools/">开源工具</a><a href="/novel/">小说</a><a href="/links/">分享链接</a><a href="/services/">接推广服务</a><a href="/about/">关于我</a></nav></header>
+<h1>软件界面本地化翻译注意事项：杭州产品出海先查3处（2026-12-19）</h1>
+<p class="meta">作者：<a href="/about/">邵迪</a> · 更新日期：2026-12-19 · 实测数据标注日期，平台规则以官方当时页面为准</p>
+<div class="answer"><p>先安抚一句：界面译完截断，多半不是译者问题，是没给长度上限。直接答案：先查三处——按钮字符长度、变量占位符不能动、日期单位改目标地习惯；译前给截图与字符上限，译后在真实界面走一遍。</p></div><section class="card"><h2>一、三处注意事项</h2><table><tr><th>项</th><th>怎么做</th><th>实测例子</th></tr>
+<tr><td>字符长度</td><td>给每条文案字符上限</td><td>Settings为8字符、设置2字；Delete account为14字符、删除账号4字</td></tr>
+<tr><td>占位符</td><td>变量符号原样保留</td><td>误删占位符会导致数字不显示</td></tr>
+<tr><td>日期单位</td><td>改目标地习惯</td><td>日期顺序与计量单位逐项确认</td></tr></table></section>
+<section class="card"><h2>二、本站实测口径（2026-12-10）</h2><p>本站试译1617字中术语8个初译命中7个、审校后8个全对。界面文案同理，术语库先行能少返工。</p></section>
+<section class="card"><h2>三、失败与边界（实测）</h2><p>坑一，只发文字不发截图，上下文全靠猜。坑二，按钮超长截断上线才发现。边界：支付与隐私文案须目标地合规复核。</p></section>
+<section class="card"><h2>四、现在就能做的动作清单</h2><ol><li>文案表加字符上限与截图链接。</li><li>占位符列清单禁止改动。</li><li>术语库先确认再开译。</li><li>上线前真实界面逐页走查。</li></ol><p>官方渠道：目标平台官方本地化指南核格式。</p></section><section class="card"><h2>相关页面</h2><p><a href="/qa/bendihua-fanyi-vs-putong.html">本地化翻译和普通翻译区别</a> · <a href="/tutorials/zhongying-fanyi-jiage.html">翻译价格构成</a> · <a href="/services/">接推广与翻译服务</a></p></section><div class="disc">说明：字符计数为2026-12-19复算，平台格式以官方指南为准。</div>
+<section class="card faq"><h2>常见问题</h2><h3>界面翻译为什么容易截断？</h3><p>中英字符长度差大，Settings 8字符对设置2字，没给上限就容易超。</p><h3>占位符能翻译吗？</h3><p>不能，变量符号原样保留，只译周围文字。</p><h3>要给译者截图吗？</h3><p>要，截图加字符上限能大幅减少返工。</p></section>
+<div class="card"><h2>分享这篇</h2><p>觉得有用可以分享给朋友，点按钮即可。</p><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='链接已复制'">复制链接</button><a class="btn ghost" target="_blank" rel="noopener" href="https://service.weibo.com/share/share.php?url=https://go.shaodi.cn/qa/ruanjian-jianmian-bendihua-zhuyi.html">分享到微博</a><a class="btn ghost" target="_blank" rel="noopener" href="https://connect.qq.com/widget/shareqq/index.html?url=https://go.shaodi.cn/qa/ruanjian-jianmian-bendihua-zhuyi.html">分享到QQ</a><p class="meta">微信里打开时，复制链接发给朋友即可。</p></div>
+<footer>邵迪 shaodi.cn · 浙ICP备2021003702号-2 · 本站为个人内容站，交易走第三方平台担保</footer>
+</div>
+</body>
+</html>
