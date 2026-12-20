@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星尘助手</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0f1220;color:#eef0ff;padding:18px}button{background:#6c5cff;color:#fff;border:0;border-radius:10px;padding:9px 13px;margin:3px}button.on{background:#ffd166;color:#222}input,textarea{width:100%;box-sizing:border-box;background:#191d33;color:#fff;border:1px solid #2c3157;border-radius:8px;padding:9px;margin:5px 0}.card{background:#191d33;border:1px solid #2c3157;border-radius:14px;padding:14px;margin:12px 0}.note{color:#ffd166}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1b2050"></head><body>
+<h1>星尘助手</h1><p class="note">安装测试版：大脑后台尚未部署，聊天问答暂未接通。以下本地功能可离线使用，数据只存在本机。</p>
+<div id="modes"></div><p>当前模式：<b id="cur">通用</b></p>
+<div class="card"><h3>备忘</h3><input id="note" placeholder="记住一件事"><button onclick="add('notes','note')">保存备忘</button><ul id="notes"></ul></div>
+<div class="card"><h3>待办</h3><input id="todo" placeholder="加一件待办"><button onclick="add('todos','todo')">添加待办</button><ul id="todos"></ul></div>
+<div class="card"><h3>计算</h3><input id="expr" placeholder="例如 (128+72)*3"><button onclick="calc()">计算</button><p id="res"></p></div>
+<div class="card"><h3>健康记录</h3><input id="health" placeholder="例如 体温36.6 / 血压120/80 / 体重65公斤"><button onclick="add('healths','health')">记录</button><ul id="healths"></ul><p>只做记录整理，不确诊不开药。胸痛、呼吸困难等急症立即拨120。</p></div>
+<script>
+const modes=['通用','客服','写作','资料','接单','健康','决策','家居'];
+const box=document.getElementById('modes');
+modes.forEach(m=>{const b=document.createElement('button');b.textContent=m;if(m==='通用')b.className='on';
+b.onclick=()=>{document.querySelectorAll('#modes button').forEach(x=>x.className='');b.className='on';document.getElementById('cur').textContent=m;localStorage.setItem('mode',m);};box.appendChild(b);});
+function load(k){return JSON.parse(localStorage.getItem(k)||'[]')}
+function render(k){document.getElementById(k).innerHTML=load(k).map(x=>'<li>'+x.replace(/</g,'&lt;')+'</li>').join('')}
+function add(k,id){const v=document.getElementById(id).value.trim();if(!v)return;const a=load(k);a.push(v);localStorage.setItem(k,JSON.stringify(a));document.getElementById(id).value='';render(k);}
+function calc(){const e=document.getElementById('expr').value.trim();const r=document.getElementById('res');
+if(!/^[0-9+\-*/(). ]+$/.test(e)){r.textContent='只支持数字和加减乘除括号。';return;}
+try{r.textContent=e+' = '+Function('return ('+e+')')();}catch(x){r.textContent='算式不对，检查一下。';}}
+['notes','todos','healths'].forEach(render);
+</script></body></html>
