@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星尘授权市集 · 人脸与声音授权预热</title>
+<meta name="description" content="本人授权的人脸与声音使用许可市集：用途限定、单独同意、全程留证、生成带标识。预热登记中。">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b2050">
+<style>
+body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#0f1220;color:#eef0ff}
+header{padding:36px 20px;text-align:center;background:linear-gradient(135deg,#1b2050,#3b1d5e)}
+h1{margin:0 0 10px;font-size:32px}.sub{opacity:.88;line-height:1.7}
+main{max-width:980px;margin:0 auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#191d33;border:1px solid #2c3157;border-radius:14px;padding:16px}
+.tag{display:inline-block;background:#2c3157;border-radius:999px;padding:2px 10px;margin:2px;font-size:12px}
+button{background:#6c5cff;color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-size:15px;margin:4px}
+button.ghost{background:transparent;border:1px solid #6c5cff}
+select,input,textarea{background:#0f1220;color:#fff;border:1px solid #2c3157;border-radius:8px;padding:9px;margin:4px 0;width:100%;box-sizing:border-box}
+label{display:block;margin:8px 0}
+.note{background:#2a2113;border:1px solid #6b5518;border-radius:12px;padding:12px;line-height:1.7}
+details{background:#191d33;border:1px solid #2c3157;border-radius:12px;padding:12px;margin:8px 0}
+footer{opacity:.72;text-align:center;padding:24px;font-size:13px;line-height:1.8}
+.count{font-size:22px;font-weight:700}
+</style></head><body>
+<header>
+<h1>星尘授权市集</h1>
+<div class="sub">你的脸和声音，你自己定价授权<br>本人授权 · 用途限定 · 单独同意 · 全程留证 · 生成带标识</div>
+<p><button onclick="document.getElementById('join').scrollIntoView()">预热登记</button>
+<button class="ghost" id="installBtn" hidden>安装到手机桌面</button></p>
+<div class="count" id="countdown">预热进行中</div>
+</header>
+<main>
+<p class="note">预热阶段说明：本站尚未开放真人采集、授权交易与收款，只做客户意向登记。页面人物均为虚构示例。请勿在登记中发送身份证、照片、录音等敏感资料。正式开放前将完成备案变更、律师审核授权书与隐私政策、敏感信息保护评估。登记通过邮件发送到 contact@shaodi.cn，仅用于开放通知与需求沟通，可随时要求删除。</p>
+
+<h2>两种参与方式</h2>
+<div class="grid">
+<div class="card"><h3>我是权利人</h3><p>上架自己的脸或声音，逐项选用途、期限、地域、是否独家和禁用场景，自己定价，被授权使用后分成结算。可下架撤回未售授权。</p></div>
+<div class="card"><h3>我是使用方</h3><p>短剧、广告、配音、数字人、教学，按用途和期限买使用许可。只能在平台内生成，内容自动带合成标识，授权凭证可查。</p></div>
+</div>
+
+<h2>可授权示例</h2><div class="grid" id="cards"></div>
+
+<h2>授权价格试算</h2>
+<div class="card">
+<label>用途<select id="use"><option value="1">短剧</option><option value="2">广告</option><option value="1.5">数字人</option><option value="0.8">教学配音</option></select></label>
+<label>期限<select id="term"><option value="1">1个月</option><option value="3">3个月</option><option value="10">12个月</option></select></label>
+<label><input type="checkbox" id="exclusive" style="width:auto"> 独家授权</label>
+<p>试算价：<b id="price">199</b> 元。示例价，正式定价由权利人设定，平台抽成比例开放前公示。</p>
+</div>
+
+<h2 id="join">预热登记</h2>
+<div class="card">
+<label>我是<select id="role"><option>权利人，想上架脸或声音</option><option>使用方，想买授权</option><option>合作方</option></select></label>
+<label>称呼<input id="name" placeholder="怎么称呼你"></label>
+<label>联系方式<input id="contact" placeholder="邮箱或手机号"></label>
+<label>想授权或想用的内容<textarea id="want" rows="3" placeholder="例如：女声普通话配音，只授权短剧和教学"></textarea></label>
+<button onclick="join()">提交登记</button>
+<p id="joinMsg"></p>
+</div>
+
+<h2>上架流程</h2>
+<div class="grid">
+<div class="card"><b>1 实名活体</b><p>证明脸和声音是本人，防冒用上架。未成年人不上架。</p></div>
+<div class="card"><b>2 标准采集</b><p>多角度照片、表情视频、朗读固定文本，加密存储。</p></div>
+<div class="card"><b>3 单独授权</b><p>用途、期限、地域、独家、禁用场景逐项选，单独同意留证。</p></div>
+<div class="card"><b>4 分成结算</b><p>授权成交后按约定分成，生成日志可追溯到授权单号。</p></div>
+</div>
+
+<h2>常见问题</h2>
+<details><summary>卖的是我的脸和声音数据吗？</summary><p>不是。卖的是使用许可。原始生物特征数据不交付买家，买家只能在平台内生成。</p></details>
+<details><summary>买家能拿去做诈骗或冒充我发言吗？</summary><p>合同禁止，技术拦截，生成内容带标识和水印，日志可追溯。违规封号并通知权利人。</p></details>
+<details><summary>我能反悔下架吗？</summary><p>未售出的授权可随时下架撤回。已售出的按授权书约定期限处理，规则签署前逐项写清。</p></details>
+<details><summary>什么时候正式开放？</summary><p>备案变更、律师审核、安全评估和后台支付四样齐了才开放采集与交易。预热登记的人优先通知。</p></details>
+
+<h2>合规承诺</h2>
+<div class="card"><p>肖像与声音许可参照肖像权规则；人脸与声纹按敏感个人信息保护，单独同意、最小必要、加密存储；合成人声与人脸视频显著标识，不删改隐匿。禁止诈骗冒充、政治宣传、色情、诽谤与转卖原始数据。</p></div>
+</main>
+<footer>星尘授权市集预热页 · 正式运营主体、备案与抽成规则开放前公示<br>联系：contact@shaodi.cn</footer>
+<script>
+const people=[
+{name:"示例人物甲",type:"人脸加声音",tags:["女声","普通话","短剧"],price:199},
+{name:"示例人物乙",type:"声音",tags:["男声","沉稳","配音"],price:99},
+{name:"示例人物丙",type:"人脸",tags:["青年","都市","广告"],price:299}];
+document.getElementById('cards').innerHTML=people.map(p=>
+`<div class="card"><h3>${p.name}</h3><p>${p.type}</p><p>${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</p><p>起价 ${p.price} 元/月</p></div>`).join('');
+function calc(){let v=199*document.getElementById('use').value*document.getElementById('term').value;
+if(document.getElementById('exclusive').checked)v*=3;
+document.getElementById('price').textContent=Math.round(v);}
+document.querySelectorAll('#use,#term,#exclusive').forEach(e=>e.onchange=calc);calc();
+function join(){
+ const name=document.getElementById('name').value.trim();
+ const contact=document.getElementById('contact').value.trim();
+ const msg=document.getElementById('joinMsg');
+ if(!name||!contact){msg.textContent='称呼和联系方式都要填。';return;}
+ const item={role:document.getElementById('role').value,name,contact,
+ want:document.getElementById('want').value.trim(),time:new Date().toISOString()};
+ const list=JSON.parse(localStorage.getItem('xingchen_waitlist')||'[]');
+ list.push(item);localStorage.setItem('xingchen_waitlist',JSON.stringify(list));
+ const body=encodeURIComponent('星尘授权市集预热登记\n身份：'+item.role+'\n称呼：'+item.name+'\n联系方式：'+item.contact+'\n需求：'+item.want+'\n说明：仅作预热意向登记，未授权采集人脸或声音。');
+ msg.innerHTML='登记内容已生成，请点此发送邮件完成登记：<a href="mailto:contact@shaodi.cn?subject='+encodeURIComponent('星尘授权市集预热登记')+'&body='+body+'" style="color:#ffd166">发送登记邮件</a>。后台接通后将改为站内提交。';
+}
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
+ document.getElementById('installBtn').hidden=false;});
+document.getElementById('installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;}};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+</script></body></html>
