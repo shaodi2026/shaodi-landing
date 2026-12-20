@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乱码CSV怎么修复？杭州商家先查编码，6字样本18字节（2026-12-20） | 邵迪 shaodi.cn</title>
+<meta name="description" content="乱码CSV修复：先判断UTF-8与GBK编码，再用导入向导选编码打开，6字样本UTF-8为18字节复算。">
+<link rel="canonical" href="https://go.shaodi.cn/qa/luanma-csv-xiufu.html">
+<meta property="og:title" content="乱码CSV怎么修复？杭州商家先查编码，6字样本18字节（2026-12-20）">
+<meta property="og:description" content="乱码CSV修复：先判断UTF-8与GBK编码，再用导入向导选编码打开，6字样本UTF-8为18字节复算。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://go.shaodi.cn/qa/luanma-csv-xiufu.html">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "乱码CSV怎么修复？杭州商家先查编码，6字样本18字节（2026-12-20）", "description": "乱码CSV修复：先判断UTF-8与GBK编码，再用导入向导选编码打开，6字样本UTF-8为18字节复算。", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "邵迪", "alternateName": "Shao Di", "url": "https://go.shaodi.cn/about/"}, "mainEntityOfPage": "https://go.shaodi.cn/qa/luanma-csv-xiufu.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "乱码先查什么？", "acceptedAnswer": {"@type": "Answer", "text": "先查编码，UTF-8与GBK选错是主因。"}}, {"@type": "Question", "name": "为什么不能双击打开？", "acceptedAnswer": {"@type": "Answer", "text": "双击用默认编码，选错就乱码，应用导入向导选编码。"}}, {"@type": "Question", "name": "修好后怎么发？", "acceptedAnswer": {"@type": "Answer", "text": "另存为带编码标记的格式，并注明编码。"}}]}]}</script>
+<style>body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;color:#1c2430;background:#f7f8fa;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+header{padding:20px 0 6px}h1{font-size:25px;margin:0 0 8px;line-height:1.35}
+.sub{color:#5a6577}nav a{margin-right:12px}
+.card{background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:18px;margin:14px 0}
+.card h2{font-size:19px;margin:0 0 8px}
+a{color:#1456c8;text-decoration:none}
+.btn{display:inline-block;background:#1456c8;color:#fff;padding:8px 14px;border-radius:8px;margin:8px 8px 0 0;border:0;cursor:pointer;font-size:15px}
+.btn.ghost{background:#fff;color:#1456c8;border:1px solid #1456c8}
+.disc{background:#fff7e6;border:1px solid #f0dcae;border-radius:10px;padding:12px 14px;font-size:14px}
+.answer{background:#eef6ee;border:1px solid #cfe3cf;border-radius:10px;padding:12px 14px}
+table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff}
+th,td{border:1px solid #e3e7ee;padding:8px 10px;text-align:left;font-size:15px}
+th{background:#eef3ff}
+.faq h3{font-size:16px;margin:14px 0 4px}
+.meta{color:#7a8496;font-size:13px}
+footer{color:#7a8496;font-size:13px;margin-top:28px;border-top:1px solid #e3e7ee;padding-top:14px}
+ul,ol{padding-left:20px}code{background:#eef3ff;padding:1px 5px;border-radius:4px;font-size:14px}</style>
+</head>
+<body>
+<div class="wrap">
+<header><nav><a href="/">首页</a><a href="/tutorials/">教程</a><a href="/qa/">智能问答</a><a href="/loan/">杭州贷款问答</a><a href="/finance/">金融问答</a><a href="/resources/">资源包</a><a href="/games/">小游戏</a><a href="/tools/">开源工具</a><a href="/novel/">小说</a><a href="/links/">分享链接</a><a href="/services/">接推广服务</a><a href="/about/">关于我</a></nav></header>
+<h1>乱码CSV怎么修复？杭州商家先查编码，6字样本18字节（2026-12-20）</h1>
+<p class="meta">作者：<a href="/about/">邵迪</a> · 更新日期：2026-12-20 · 实测数据标注日期，平台规则以官方当时页面为准</p>
+<div class="answer"><p>先安抚一句：乱码多半不是文件坏了，是打开方式选错编码。直接答案：先判断原文件是UTF-8还是GBK，再用数据导入向导选对编码打开，不要双击直接开；选对了，中文立刻回来。</p></div><section class="card"><h2>一、修复三步</h2><table><tr><th>步</th><th>动作</th></tr>
+<tr><td>1判断</td><td>看来源系统，国内老系统多为GBK，新系统多为UTF-8</td></tr>
+<tr><td>2导入</td><td>用数据导入向导打开，编码选UTF-8或GBK逐个试</td></tr>
+<tr><td>3另存</td><td>修好后另存为带编码标记的格式再发</td></tr></table></section>
+<section class="card"><h2>二、本站实测数据（2026-12-20复算）</h2><p>样本杭州商家报表6个字，UTF-8编码为18字节，每字3字节。按UTF-8解码还原6字，按错编码打开就会乱码或报错。</p></section>
+<section class="card"><h2>三、失败与边界（实测）</h2><p>坑一，双击打开默认编码不对，越另存越乱。坑二，文件已被错误另存覆盖，原始字节丢失。边界：先复制一份原件再试，试错不伤原件。</p></section>
+<section class="card"><h2>四、现在就能做的动作清单</h2><ol><li>先复制原件备份。</li><li>用导入向导逐个试编码。</li><li>修好另存并注明编码。</li><li>发文件时说明编码口径。</li></ol><p>官方渠道：办公软件官方帮助中心查导入说明。</p></section><section class="card"><h2>相关页面</h2><p><a href="/qa/csv-shuju-qingxi-duoshao-qian.html">CSV数据清洗多少钱</a> · <a href="/tutorials/excel-biao-hebing-quchong.html">表格合并去重怎么做</a> · <a href="/services/">接推广与数据服务</a></p></section><div class="disc">说明：字节数为2026-12-20复算，软件菜单以官方帮助为准。</div>
+<section class="card faq"><h2>常见问题</h2><h3>乱码先查什么？</h3><p>先查编码，UTF-8与GBK选错是主因。</p><h3>为什么不能双击打开？</h3><p>双击用默认编码，选错就乱码，应用导入向导选编码。</p><h3>修好后怎么发？</h3><p>另存为带编码标记的格式，并注明编码。</p></section>
+<div class="card"><h2>分享这篇</h2><p>觉得有用可以分享给朋友，点按钮即可。</p><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='链接已复制'">复制链接</button><a class="btn ghost" target="_blank" rel="noopener" href="https://service.weibo.com/share/share.php?url=https://go.shaodi.cn/qa/luanma-csv-xiufu.html">分享到微博</a><a class="btn ghost" target="_blank" rel="noopener" href="https://connect.qq.com/widget/shareqq/index.html?url=https://go.shaodi.cn/qa/luanma-csv-xiufu.html">分享到QQ</a><p class="meta">微信里打开时，复制链接发给朋友即可。</p></div>
+<footer>邵迪 shaodi.cn · 浙ICP备2021003702号-2 · 本站为个人内容站，交易走第三方平台担保</footer>
+</div>
+</body>
+</html>

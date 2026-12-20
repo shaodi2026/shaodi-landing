@@ -41,7 +41,7 @@
  <url><loc>https://go.shaodi.cn/tutorials/kaoyan-fushi-ziliaobao.html</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
  <url><loc>https://go.shaodi.cn/tutorials/rentuibang-shi-shenme.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
  <url><loc>https://go.shaodi.cn/tutorials/shouji-zhaopian-beifen.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
- <url><loc>https://go.shaodi.cn/tutorials/wangpan-laxin-duijia.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/tutorials/wangpan-laxin-duijia.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
  <url><loc>https://go.shaodi.cn/tutorials/weixin-wenjian-guoqi.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
  <url><loc>https://go.shaodi.cn/tutorials/xianyu-ziliaobao-dingjia.html</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
  <url><loc>https://go.shaodi.cn/tutorials/xiaoshuo-tougao-youxiang.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -58,7 +58,7 @@
  <url><loc>https://go.shaodi.cn/tools/lab/task-board/join.html</loc><lastmod>2026-12-09</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>
  <url><loc>https://go.shaodi.cn/tools/lab/task-board/channels.html</loc><lastmod>2026-12-09</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>
 <url><loc>https://go.shaodi.cn/tools/lab/agent-exchange/a2a.html</loc><priority>0.5</priority></url>
- <url><loc>https://go.shaodi.cn/tutorials/geren-zhan-seo-rumen.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/tutorials/geren-zhan-seo-rumen.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
  <url><loc>https://go.shaodi.cn/tutorials/wangpan-baobei-beiju.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
  <url><loc>https://go.shaodi.cn/qa/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
  <url><loc>https://go.shaodi.cn/qa/wangpan-baobei-shenhe-duojiu.html</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -216,4 +216,10 @@
  <url><loc>https://go.shaodi.cn/qa/fanyi-jiedan-fangkeng-yufu-yanshou.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
  <url><loc>https://go.shaodi.cn/qa/csv-shuju-qingxi-duoshao-qian.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
  <url><loc>https://go.shaodi.cn/en/geo-vs-seo.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/finance/monipan-dajian-bu-zhou.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/qa/baobiao-muban-ziliao.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/qa/shuju-toushibiao-rumen.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/qa/luanma-csv-xiufu.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/qa/weixin-xiaoyouxi-geren-zhuanqian.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://go.shaodi.cn/en/how-to-fix-garbled-csv-encoding.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

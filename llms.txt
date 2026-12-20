@@ -239,3 +239,11 @@
 - [翻译接单怎么防坑](https://go.shaodi.cn/qa/fanyi-jiedan-fangkeng-yufu-yanshou.html): 预付与验收清单（2026-12-19）
 - [CSV数据清洗多少钱](https://go.shaodi.cn/qa/csv-shuju-qingxi-duoshao-qian.html): 简单单表几十到一两百元（2026-12-19）
 - [GEO vs SEO differences](https://go.shaodi.cn/en/geo-vs-seo.html): measured 2026-12-18
+
+## 2026-12-20 新增
+- [模拟盘搭建步骤](https://go.shaodi.cn/finance/monipan-dajian-bu-zhou.html): 合成价9个点信号8次（2026-12-20）
+- [报表模板制作要提供什么资料](https://go.shaodi.cn/qa/baobiao-muban-ziliao.html): 先备6项（2026-12-20）
+- [Excel数据透视表入门步骤](https://go.shaodi.cn/qa/shuju-toushibiao-rumen.html): 4行样本汇总500元（2026-12-20）
+- [乱码CSV怎么修复](https://go.shaodi.cn/qa/luanma-csv-xiufu.html): 先查编码（2026-12-20）
+- [微信小游戏个人开发者能赚钱吗](https://go.shaodi.cn/qa/weixin-xiaoyouxi-geren-zhuanqian.html): 备案与流量两道门（2026-12-20）
+- [How to fix garbled CSV encoding](https://go.shaodi.cn/en/how-to-fix-garbled-csv-encoding.html): measured 2026-12-20
