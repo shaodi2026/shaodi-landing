@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星尘创作台</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0d1620;color:#eef6ff;padding:18px}button{background:#1f8ac0;color:#fff;border:0;border-radius:10px;padding:9px 13px;margin:3px}input,textarea,select{width:100%;box-sizing:border-box;background:#152635;color:#fff;border:1px solid #274b63;border-radius:8px;padding:9px;margin:5px 0}.card{background:#152635;border:1px solid #274b63;border-radius:14px;padding:14px;margin:12px 0}.note{color:#ffd166}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1b2050"></head><body>
+<h1>星尘创作台</h1><p class="note">安装测试版：视频生成与语音生成模型后台尚未接通，当前不能真正生成。以下入口可先写脚本、备配音文本、存任务清单，数据只存在本机。</p>
+<div class="card"><h3>视频脚本</h3><textarea id="script" rows="5" placeholder="写分镜脚本：场景、人物、动作、台词"></textarea><button onclick="save('script')">保存脚本</button></div>
+<div class="card"><h3>配音文本</h3><textarea id="voice" rows="4" placeholder="要配音的文字"></textarea>
+<select id="voiceType"><option>女声普通话</option><option>男声普通话</option><option>方言</option><option>本人授权声音</option></select>
+<button onclick="save('voice')">保存配音文本</button><p>真人声音须本人授权，正式生成走授权市集。</p></div>
+<div class="card"><h3>生成任务清单</h3><input id="task" placeholder="例如 第1集开场镜头，竖屏5秒"><button onclick="addTask()">加入清单</button><ul id="tasks"></ul></div>
+<p id="msg"></p>
+<script>
+function save(id){localStorage.setItem(id,document.getElementById(id).value);
+document.getElementById('msg').textContent='已保存在本机。模型后台接通后可一键提交生成。';}
+['script','voice'].forEach(id=>{document.getElementById(id).value=localStorage.getItem(id)||'';});
+function load(){return JSON.parse(localStorage.getItem('tasks')||'[]')}
+function render(){document.getElementById('tasks').innerHTML=load().map(x=>'<li>'+x.replace(/</g,'&lt;')+'</li>').join('')}
+function addTask(){const v=document.getElementById('task').value.trim();if(!v)return;const a=load();a.push(v);localStorage.setItem('tasks',JSON.stringify(a));document.getElementById('task').value='';render();}
+render();
+</script></body></html>
