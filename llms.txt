@@ -255,3 +255,11 @@
 - [副业接单平台国内外对比](https://go.shaodi.cn/qa/fuye-jiedan-pingtai-duibi.html): 先看结算与担保（2026-12-21）
 - [数字产品上架流程](https://go.shaodi.cn/qa/shuzi-chanpin-shangjia-liucheng.html): 文件定价收款三件事（2026-12-21）
 - [Why a new website gets no traffic](https://go.shaodi.cn/en/why-new-website-no-traffic.html): measured 2026-12-21
+
+## 2026-12-22 新增
+- [GitHub Pages绑定自定义域名教程](https://go.shaodi.cn/tutorials/github-pages-zidingyi-yuming.html): CNAME一行实测（2026-12-22）
+- [Fiverr新手接单怎么提高点击率](https://go.shaodi.cn/qa/fiverr-xinshou-dianjilv.html): 先保账号（2026-12-22）
+- [百度站长平台验证网站三种方法](https://go.shaodi.cn/qa/baidu-zhanzhang-yanzheng-sanzhong.html): 文件标签双保险（2026-12-22）
+- [网站打开慢怎么排查](https://go.shaodi.cn/qa/wangzhan-dakai-man-pai-cha.html): 首页11246字节约1.62秒（2026-12-22）
+- [静态站部署对象存储和加速怎么做](https://go.shaodi.cn/qa/jingtai-zhan-oss-cdn.html): 先算成本（2026-12-22）
+- [Custom domain on GitHub Pages](https://go.shaodi.cn/en/custom-domain-github-pages.html): measured 2026-12-22
