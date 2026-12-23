@@ -263,3 +263,11 @@
 - [网站打开慢怎么排查](https://go.shaodi.cn/qa/wangzhan-dakai-man-pai-cha.html): 首页11246字节约1.62秒（2026-12-22）
 - [静态站部署对象存储和加速怎么做](https://go.shaodi.cn/qa/jingtai-zhan-oss-cdn.html): 先算成本（2026-12-22）
 - [Custom domain on GitHub Pages](https://go.shaodi.cn/en/custom-domain-github-pages.html): measured 2026-12-22
+
+## 2026-12-23 新增
+- [智能表格清洗靠谱吗](https://go.shaodi.cn/tutorials/zhineng-biaoge-qingxi-shice.html): 1100行脏表实测（2026-12-23）
+- [智能写作工具实测对比](https://go.shaodi.cn/qa/zhineng-xiezuo-gongju-duibi.html): 中文场景三件事（2026-12-23）
+- [提示词怎么写效果好](https://go.shaodi.cn/qa/tishici-jiegou-moban.html): 六槽结构模板（2026-12-23）
+- [会议纪要智能整理流程](https://go.shaodi.cn/qa/huiyi-jiyao-zhengli-liucheng.html): 四段式（2026-12-23）
+- [PDF转Word保真方法对比](https://go.shaodi.cn/qa/pdf-zhuan-word-baozhen.html): 先分文件类型（2026-12-23）
+- [How to clean messy spreadsheet data](https://go.shaodi.cn/en/clean-messy-spreadsheet-data.html): 1100-row test 2026-12-23
