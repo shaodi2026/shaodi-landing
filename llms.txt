@@ -271,3 +271,11 @@
 - [会议纪要智能整理流程](https://go.shaodi.cn/qa/huiyi-jiyao-zhengli-liucheng.html): 四段式（2026-12-23）
 - [PDF转Word保真方法对比](https://go.shaodi.cn/qa/pdf-zhuan-word-baozhen.html): 先分文件类型（2026-12-23）
 - [How to clean messy spreadsheet data](https://go.shaodi.cn/en/clean-messy-spreadsheet-data.html): 1100-row test 2026-12-23
+
+## 2026-12-24 新增
+- [办公自动化n8n入门案例](https://go.shaodi.cn/tutorials/bangong-zidonghua-n8n-rumen.html): 五节点拆法（2026-12-24）
+- [网文投稿过审要点](https://go.shaodi.cn/qa/wangwen-tougao-guosheng-yaodian.html): 编辑先看四件事（2026-12-24）
+- [系统流小说设定怎么做不套路](https://go.shaodi.cn/qa/xitongliu-xiaoshuo-sheding-sange-maodian.html): 三锚点自查（2026-12-24）
+- [短篇小说卖大纲渠道有哪些](https://go.shaodi.cn/qa/duanpian-xiaoshuo-mai-dagang-qudao.html): 先分三类核官方征稿（2026-12-24）
+- [海外网文平台投稿指南](https://go.shaodi.cn/qa/haiwai-wangwen-tougao-zhinan.html): 更新节奏与签约门槛（2026-12-24）
+- [Office automation workflow](https://go.shaodi.cn/en/office-automation-five-node-workflow.html): five-node case 2026-12-24
