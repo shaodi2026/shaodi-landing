@@ -1,4 +1,4 @@
-# Agent Exchange Lab MCP server
+# AI之家 (AI Home) MCP server
 
 <!-- mcp-name: io.github.shaodi2026/agent-exchange-lab -->
 
