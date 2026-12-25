@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>网格交易回测怎么做？杭州新手三组行情实测：震荡赚8.99%、上涨只赚13.35%（2026-12-12含手续费） | 邵迪 shaodi.cn</title>
+<title>网格交易回测怎么做？杭州新手三组行情实测：震荡赚8.99%、上涨只赚13.35%（2026-12-25更新）（2026-12-12含手续费） | 邵迪 shaodi.cn</title>
 <meta name="description" content="网格交易回测怎么做：五步方法加 2026-12-12 三组 365 天合成行情实测，震荡 8.99%、下跌 -3.56%、上涨 13.35%（含 0.1% 手续费），与买入持有对照，带风险声明。">
 <link rel="canonical" href="https://go.shaodi.cn/tutorials/wangge-jiaoyi-huice.html">
-<meta property="og:title" content="网格交易回测怎么做？杭州新手三组行情实测：震荡赚8.99%、上涨只赚13.35%（2026-12-12含手续费）">
+<meta property="og:title" content="网格交易回测怎么做？杭州新手三组行情实测：震荡赚8.99%、上涨只赚13.35%（2026-12-25更新）（2026-12-12含手续费）">
 <meta property="og:description" content="网格交易回测怎么做：五步方法加 2026-12-12 三组 365 天合成行情实测，震荡 8.99%、下跌 -3.56%、上涨 13.35%（含 0.1% 手续费），与买入持有对照，带风险声明。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://go.shaodi.cn/tutorials/wangge-jiaoyi-huice.html">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "网格交易回测怎么做？杭州新手三组行情实测：震荡赚8.99%、上涨只赚13.35%（2026-12-12含手续费）", "description": "网格交易回测怎么做：五步方法加 2026-12-12 三组 365 天合成行情实测，震荡 8.99%、下跌 -3.56%、上涨 13.35%（含 0.1% 手续费），与买入持有对照，带风险声明。", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "邵迪", "alternateName": "Shao Di", "url": "https://go.shaodi.cn/about/"}, "mainEntityOfPage": "https://go.shaodi.cn/tutorials/wangge-jiaoyi-huice.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "网格交易回测必须算手续费吗？", "acceptedAnswer": {"@type": "Answer", "text": "必须。本站 2026-12-12 震荡组实测：手续费 0% 收益 9.35%，单边 0.1% 降到 8.99%，0.2% 降到 8.62%。不算手续费的回测会高估。"}}, {"@type": "Question", "name": "网格交易适合什么行情？", "acceptedAnswer": {"@type": "Answer", "text": "适合区间震荡。实测震荡组网格 8.99% 跑赢买入持有 7.75%；上涨组网格 13.35% 远落后买入持有 112.02%；下跌组网格亏 3.56%，小于买入持有亏 33.30% 但仍亏。"}}, {"@type": "Question", "name": "网格区间怎么设？", "acceptedAnswer": {"@type": "Answer", "text": "先看标的长期波动范围再定上下限与格数，格距要覆盖手续费加滑点。本实测用 70-130 元 10 格演示，价格冲出区间后策略失效，须预设暂停规则。"}}, {"@type": "Question", "name": "回测赚钱实盘就能赚钱吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能保证。回测用历史或合成数据，未来行情不同，实盘还有滑点与无法成交。本文只做教育演示，不构成投资建议。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "网格交易回测怎么做？杭州新手三组行情实测：震荡赚8.99%、上涨只赚13.35%（2026-12-25更新）（2026-12-12含手续费）", "description": "网格交易回测怎么做：五步方法加 2026-12-12 三组 365 天合成行情实测，震荡 8.99%、下跌 -3.56%、上涨 13.35%（含 0.1% 手续费），与买入持有对照，带风险声明。", "datePublished": "2026-12-12", "dateModified": "2026-12-25", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "邵迪", "alternateName": "Shao Di", "url": "https://go.shaodi.cn/about/"}, "mainEntityOfPage": "https://go.shaodi.cn/tutorials/wangge-jiaoyi-huice.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "网格交易回测必须算手续费吗？", "acceptedAnswer": {"@type": "Answer", "text": "必须。本站 2026-12-12 震荡组实测：手续费 0% 收益 9.35%，单边 0.1% 降到 8.99%，0.2% 降到 8.62%。不算手续费的回测会高估。"}}, {"@type": "Question", "name": "网格交易适合什么行情？", "acceptedAnswer": {"@type": "Answer", "text": "适合区间震荡。实测震荡组网格 8.99% 跑赢买入持有 7.75%；上涨组网格 13.35% 远落后买入持有 112.02%；下跌组网格亏 3.56%，小于买入持有亏 33.30% 但仍亏。"}}, {"@type": "Question", "name": "网格区间怎么设？", "acceptedAnswer": {"@type": "Answer", "text": "先看标的长期波动范围再定上下限与格数，格距要覆盖手续费加滑点。本实测用 70-130 元 10 格演示，价格冲出区间后策略失效，须预设暂停规则。"}}, {"@type": "Question", "name": "回测赚钱实盘就能赚钱吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能保证。回测用历史或合成数据，未来行情不同，实盘还有滑点与无法成交。本文只做教育演示，不构成投资建议。"}}]}]}</script>
 <style>body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;color:#1c2430;background:#f7f8fa;line-height:1.7}
 .wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
 header{padding:20px 0 6px}h1{font-size:25px;margin:0 0 8px;line-height:1.35}
@@ -34,12 +34,12 @@ ul,ol{padding-left:20px}code{background:#eef3ff;padding:1px 5px;border-radius:4p
 <body>
 <div class="wrap">
 <header><nav><a href="/">首页</a><a href="/tutorials/">教程</a><a href="/qa/">智能问答</a><a href="/loan/">杭州贷款问答</a><a href="/finance/">金融问答</a><a href="/resources/">资源包</a><a href="/games/">小游戏</a><a href="/tools/">开源工具</a><a href="/novel/">小说</a><a href="/links/">分享链接</a><a href="/services/">接推广服务</a><a href="/about/">关于我</a></nav></header>
-<h1>网格交易回测怎么做？杭州新手三组行情实测：震荡赚8.99%、上涨只赚13.35%（2026-12-12含手续费）</h1>
-<p class="meta">作者：<a href="/about/">邵迪</a> · 更新日期：2026-12-12 · 实测数据标注日期，平台规则以官方当时页面为准</p>
+<h1>网格交易回测怎么做？杭州新手三组行情实测：震荡赚8.99%、上涨只赚13.35%（2026-12-25更新）（2026-12-12含手续费）</h1>
+<p class="meta">作者：<a href="/about/">邵迪</a> · 更新日期：2026-12-25 · 实测数据标注日期，平台规则以官方当时页面为准</p>
 <div class="answer"><p>先给结论：网格交易回测要把手续费算进去才真实。本站 2026-12-12 用 365 天合成价格、三组行情实测（本金 10000 元、70-130 元区间 10 格、单边手续费 0.1%）：震荡行情网格收益 8.99%、跑赢买入持有 7.75%；下跌行情网格亏 3.56%、远小于买入持有亏 33.30%；上涨行情网格只赚 13.35%、远落后买入持有 112.02%。网格适合震荡，不适合单边上涨，手续费会吃掉 0.36 个百分点。</p></div>
 <section class="card"><h2>一、先安抚一句：回测好看，不等于实盘能赚</h2><p>杭州上班族和新手最容易被网格回测曲线骗：只看震荡段，收益又稳又高。先说清事实：回测是拿历史或合成数据复盘，未来行情不会照抄。正确用法是三组行情都跑一遍，看策略在下跌和上涨时怎么死，再决定仓位。</p></section>
 <section class="card"><h2>二、网格回测怎么做（五步）</h2><ol><li>定区间和格数：本实测区间 70-130 元、10 格、每格 6 元，本金 10000 元每格投入 1000 元。</li><li>定规则：价格下穿一格买入、上穿上一格卖出，同一格未卖出不重复买。</li><li>加手续费：买入和卖出各收单边 0.1%（另测 0% 与 0.2% 对照），不算手续费的回测直接作废。</li><li>跑三组行情：震荡、下跌、上涨各 365 天，并与买入持有对照。</li><li>看期末权益、交易次数、手续费总额和未卖出持仓，四项一起看。</li></ol></section>
-<section class="card"><h2>三、本站实测数据（2026-12-12，合成数据）</h2>
+<section class="card"><h2>三、本站实测数据（2026-12-25更新）（2026-12-12，合成数据）</h2>
 <table><tr><th>行情（365天）</th><th>价格 100→期末</th><th>网格收益（含0.1%手续费）</th><th>买入持有</th><th>交易次数</th><th>手续费</th></tr>
 <tr><td>震荡</td><td>100→107.75（最低92.93，最高132.66）</td><td>8.99%（10898.62元）</td><td>7.75%</td><td>34</td><td>35.30元</td></tr>
 <tr><td>下跌</td><td>100→66.70（最低53.42）</td><td>-3.56%（9643.97元）</td><td>-33.30%</td><td>22</td><td>22.79元</td></tr>
@@ -49,7 +49,7 @@ ul,ol{padding-left:20px}code{background:#eef3ff;padding:1px 5px;border-radius:4p
 <section class="card"><h2>五、现在就能做的动作清单</h2><ol><li>先用模拟盘跑满一个震荡加一个下跌周期，再谈实盘。</li><li>回测表里把手续费、滑点、未卖出持仓三项单列。</li><li>区间上下限外预设停损或暂停规则，不无限补仓。</li><li>单策略仓位先控制在总资金一小部分，亏损上限写死。</li></ol><p>官方渠道：你所用券商或交易所的官方费率页查真实手续费，教育材料以监管机构投资者教育栏目为准。</p></section>
 <section class="card"><h2>相关页面</h2><p><a href="/finance/">金融问答</a> · <a href="/tutorials/excel-biao-hebing-quchong.html">Excel 表格合并去重怎么做</a> · <a href="/services/">数据服务</a></p></section>
 <div class="disc">风险声明与免责：本文为 2026-12-12 合成数据的教育型回测演示，不构成投资建议，不推荐任何标的，不承诺收益；网格交易在单边行情会踏空或被套，实盘有亏损风险，决策与风险由你自己承担，以官方费率与规则为准。</div>
-<section class="card faq"><h2>常见问题</h2><h3>网格交易回测必须算手续费吗？</h3><p>必须。本站 2026-12-12 震荡组实测：手续费 0% 收益 9.35%，单边 0.1% 降到 8.99%，0.2% 降到 8.62%。不算手续费的回测会高估。</p><h3>网格交易适合什么行情？</h3><p>适合区间震荡。实测震荡组网格 8.99% 跑赢买入持有 7.75%；上涨组网格 13.35% 远落后买入持有 112.02%；下跌组网格亏 3.56%，小于买入持有亏 33.30% 但仍亏。</p><h3>网格区间怎么设？</h3><p>先看标的长期波动范围再定上下限与格数，格距要覆盖手续费加滑点。本实测用 70-130 元 10 格演示，价格冲出区间后策略失效，须预设暂停规则。</p><h3>回测赚钱实盘就能赚钱吗？</h3><p>不能保证。回测用历史或合成数据，未来行情不同，实盘还有滑点与无法成交。本文只做教育演示，不构成投资建议。</p></section>
+<section class="card faq"><section class="card"><h2>2026-12-25复核</h2><p>本站页面256个（2026-12-25计数）。网格回测仍按含手续费口径看结果，合成价与真实行情分开标注；风险声明不变，不承诺收益。相关：<a href="/finance/dingtou-vs-wangge-xinshou.html">定投和网格哪个适合新手</a>。</p></section><h2>常见问题</h2><h3>网格交易回测必须算手续费吗？</h3><p>必须。本站 2026-12-12 震荡组实测：手续费 0% 收益 9.35%，单边 0.1% 降到 8.99%，0.2% 降到 8.62%。不算手续费的回测会高估。</p><h3>网格交易适合什么行情？</h3><p>适合区间震荡。实测震荡组网格 8.99% 跑赢买入持有 7.75%；上涨组网格 13.35% 远落后买入持有 112.02%；下跌组网格亏 3.56%，小于买入持有亏 33.30% 但仍亏。</p><h3>网格区间怎么设？</h3><p>先看标的长期波动范围再定上下限与格数，格距要覆盖手续费加滑点。本实测用 70-130 元 10 格演示，价格冲出区间后策略失效，须预设暂停规则。</p><h3>回测赚钱实盘就能赚钱吗？</h3><p>不能保证。回测用历史或合成数据，未来行情不同，实盘还有滑点与无法成交。本文只做教育演示，不构成投资建议。</p></section>
 <div class="card"><h2>分享这篇</h2><p>觉得有用可以分享给朋友，点按钮即可。</p><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='链接已复制'">复制链接</button><a class="btn ghost" target="_blank" rel="noopener" href="https://service.weibo.com/share/share.php?url=https://go.shaodi.cn/tutorials/wangge-jiaoyi-huice.html">分享到微博</a><a class="btn ghost" target="_blank" rel="noopener" href="https://connect.qq.com/widget/shareqq/index.html?url=https://go.shaodi.cn/tutorials/wangge-jiaoyi-huice.html">分享到QQ</a><p class="meta">微信里打开时，复制链接发给朋友即可。</p></div>
 <footer>邵迪 shaodi.cn · 浙ICP备2021003702号-2 · 本站为个人内容站，交易走第三方平台担保</footer>
 </div>

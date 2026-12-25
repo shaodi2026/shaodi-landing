@@ -279,3 +279,11 @@
 - [短篇小说卖大纲渠道有哪些](https://go.shaodi.cn/qa/duanpian-xiaoshuo-mai-dagang-qudao.html): 先分三类核官方征稿（2026-12-24）
 - [海外网文平台投稿指南](https://go.shaodi.cn/qa/haiwai-wangwen-tougao-zhinan.html): 更新节奏与签约门槛（2026-12-24）
 - [Office automation workflow](https://go.shaodi.cn/en/office-automation-five-node-workflow.html): five-node case 2026-12-24
+
+## 2026-12-25 新增
+- [小说章节字数多少合适](https://go.shaodi.cn/tutorials/xiaoshuo-zhangjie-zishu.html): 长篇2000至2300字复算（2026-12-25）
+- [2026年网盘推广单价汇总表](https://go.shaodi.cn/qa/wangpan-tuiguang-danjia-huizong-2026.html): 四平台对照（2026-12-25）
+- [个人站引用实测月报](https://go.shaodi.cn/qa/geren-zhan-yinyong-shice-yuebao.html): 256页收录0条（2026-12-25）
+- [杭州企业网站可见度抽查报告](https://go.shaodi.cn/qa/hangzhou-qiye-wangzhan-kejian-du.html): 单一样本三项自查（2026-12-25）
+- [海外接单服务曝光点击实测复盘](https://go.shaodi.cn/qa/fuwu-pingtai-baoguang-dianji-fupan.html): 账号停用如实记（2026-12-25）
+- [Novel chapter word count](https://go.shaodi.cn/en/novel-chapter-word-count.html): three bands 2026-12-25
