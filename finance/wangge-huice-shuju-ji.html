@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网格回测公开数据集：杭州新手SOL与JUP与BONK三标的含费对照（2026-12-26） | 邵迪 shaodi.cn</title>
+<meta name="description" content="网格回测数据集三标的对照：虚拟10000美元含0.25%双边费，SOL-6.75%、JUP+0.58%、BONK-2.31%，附期末值复算。">
+<link rel="canonical" href="https://go.shaodi.cn/finance/wangge-huice-shuju-ji.html">
+<meta property="og:title" content="网格回测公开数据集：杭州新手SOL与JUP与BONK三标的含费对照（2026-12-26）">
+<meta property="og:description" content="网格回测数据集三标的对照：虚拟10000美元含0.25%双边费，SOL-6.75%、JUP+0.58%、BONK-2.31%，附期末值复算。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://go.shaodi.cn/finance/wangge-huice-shuju-ji.html">
+<link rel="alternate" hreflang="zh-CN" href="https://go.shaodi.cn/finance/wangge-huice-shuju-ji.html">
+<link rel="alternate" hreflang="en" href="https://go.shaodi.cn/en/grid-backtest-dataset.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "网格回测公开数据集：杭州新手SOL与JUP与BONK三标的含费对照（2026-12-26）", "description": "网格回测数据集三标的对照：虚拟10000美元含0.25%双边费，SOL-6.75%、JUP+0.58%、BONK-2.31%，附期末值复算。", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "邵迪", "alternateName": "Shao Di", "url": "https://go.shaodi.cn/about/"}, "mainEntityOfPage": "https://go.shaodi.cn/finance/wangge-huice-shuju-ji.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "网格回测数据集里哪个标的赚钱？", "acceptedAnswer": {"@type": "Answer", "text": "只有JUP宽网格为+0.58%，SOL-6.75%与BONK-2.31%仍亏，只是比持有少亏。"}}, {"@type": "Question", "name": "差值33.66个百分点怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "SOL网格-6.75%减持有-40.41%等于33.66个百分点，2026-12-26复算。"}}, {"@type": "Question", "name": "这组数据能指导实盘吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能直接指导。历史模拟不代表未来，先模拟盘验证并看回撤与手续费。"}}]}]}</script>
+<style>body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;color:#1c2430;background:#f7f8fa;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+header{padding:20px 0 6px}h1{font-size:25px;margin:0 0 8px;line-height:1.35}
+.sub{color:#5a6577}nav a{margin-right:12px}
+.card{background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:18px;margin:14px 0}
+.card h2{font-size:19px;margin:0 0 8px}
+a{color:#1456c8;text-decoration:none}
+.btn{display:inline-block;background:#1456c8;color:#fff;padding:8px 14px;border-radius:8px;margin:8px 8px 0 0;border:0;cursor:pointer;font-size:15px}
+.btn.ghost{background:#fff;color:#1456c8;border:1px solid #1456c8}
+.disc{background:#fff7e6;border:1px solid #f0dcae;border-radius:10px;padding:12px 14px;font-size:14px}
+.answer{background:#eef6ee;border:1px solid #cfe3cf;border-radius:10px;padding:12px 14px}
+table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff}
+th,td{border:1px solid #e3e7ee;padding:8px 10px;text-align:left;font-size:15px}
+th{background:#eef3ff}
+.faq h3{font-size:16px;margin:14px 0 4px}
+.meta{color:#7a8496;font-size:13px}
+footer{color:#7a8496;font-size:13px;margin-top:28px;border-top:1px solid #e3e7ee;padding-top:14px}
+ul,ol{padding-left:20px}code{background:#eef3ff;padding:1px 5px;border-radius:4px;font-size:14px}</style>
+</head>
+<body>
+<div class="wrap">
+<header><nav><a href="/">首页</a><a href="/tutorials/">教程</a><a href="/qa/">智能问答</a><a href="/loan/">杭州贷款问答</a><a href="/finance/">金融问答</a><a href="/resources/">资源包</a><a href="/games/">小游戏</a><a href="/tools/">开源工具</a><a href="/novel/">小说</a><a href="/links/">分享链接</a><a href="/services/">接推广服务</a><a href="/about/">关于我</a></nav></header>
+<h1>网格回测公开数据集：杭州新手SOL与JUP与BONK三标的含费对照（2026-12-26）</h1>
+<p class="meta">作者：<a href="/about/">邵迪</a> · 更新日期：2026-12-26 · 实测数据标注日期，平台规则以官方当时页面为准</p>
+<div class="answer"><p>先给结论：网格回测数据集先看含费结果再看收益。杭州新手可直接用本站三标的对照：虚拟10000美元、含0.25%双边费，SOL宽网格-6.75%对持有-40.41%，JUP为+0.58%对-24.47%，BONK为-2.31%对-36.13%（2026-12-26复算整理）。</p></div>
+<section class="card"><h2>一、先安抚一句：少亏不等于赚钱</h2><p>下跌里网格少亏很容易被讲成赚钱。先接住这个误会：三组里只有JUP网格为正，SOL与BONK网格仍亏，只是比持有少亏。顺序别反，先看手续费与下跌段，再看收益数字。</p></section>
+<section class="card"><h2>二、三标的数据集（每节只答一问）</h2><table><tr><th>标的</th><th>宽网格收益</th><th>直接持有</th><th>差值（百分点）</th></tr>
+<tr><td>SOL</td><td>-6.75%</td><td>-40.41%</td><td>33.66</td></tr>
+<tr><td>JUP</td><td>+0.58%</td><td>-24.47%</td><td>25.05</td></tr>
+<tr><td>BONK</td><td>-2.31%</td><td>-36.13%</td><td>33.82</td></tr></table></section>
+<section class="card"><h2>三、本站实测数据（2026-12-26复算）</h2><table><tr><th>实测项</th><th>结果</th></tr>
+<tr><td>虚拟本金</td><td>10000美元，含0.25%双边手续费</td></tr>
+<tr><td>网格期末值</td><td>SOL 9325美元、JUP 10058美元、BONK 9769美元</td></tr>
+<tr><td>持有期末值</td><td>SOL 5959美元、JUP 7553美元、BONK 6387美元</td></tr>
+<tr><td>本站规模</td><td>页面262个、站点地图251条（构建前计数）</td></tr></table>
+<p>口径说明：收益率为本站已上线回测页记录的历史模拟结果，2026-12-26只做差值与期末值复算，不新增行情、不冒充实盘。过去表现不代表未来。</p></section>
+<section class="card"><h2>四、失败与边界（实测踩坑）</h2><p>坑一，不扣手续费看网格，交易次数多时费用吃掉几个百分点。坑二，只挑上涨区间，单边行情网格跑不赢持有。边界：本页为理财教育，不构成投资建议，不承诺收益；回撤与资金占用须另行核对。</p></section>
+<section class="card"><h2>五、现在就能做的动作清单</h2><ol><li>回测先加双边手续费再看结果。</li><li>下跌段单独看资金占用与回撤。</li><li>和直接持有同区间对照。</li><li>模拟盘跑通再小额验证，规则以官方当时页面为准。</li></ol><p>官方渠道：交易平台官方帮助中心。</p></section>
+<section class="card"><h2>相关页面</h2><p><a href="/finance/grid-dca-huice.html">网格和定投回测怎么看</a> · <a href="/tutorials/wangge-jiaoyi-huice.html">网格交易回测怎么做</a> · <a href="/finance/zuida-huiche-zenme-suan.html">最大回撤怎么算</a> · <a href="/services/">接推广服务</a></p></section>
+<div class="disc">风险声明：本文为理财教育内容，不构成投资建议，不承诺收益。回测为历史模拟，过去表现不代表未来，决策请独立判断。</div>
+<section class="card faq"><h2>常见问题</h2><h3>网格回测数据集里哪个标的赚钱？</h3><p>只有JUP宽网格为+0.58%，SOL-6.75%与BONK-2.31%仍亏，只是比持有少亏。</p><h3>差值33.66个百分点怎么算？</h3><p>SOL网格-6.75%减持有-40.41%等于33.66个百分点，2026-12-26复算。</p><h3>这组数据能指导实盘吗？</h3><p>不能直接指导。历史模拟不代表未来，先模拟盘验证并看回撤与手续费。</p></section>
+<div class="card"><h2>分享这篇</h2><p>觉得有用可以分享给朋友，点按钮即可。</p><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='链接已复制'">复制链接</button><a class="btn ghost" target="_blank" rel="noopener" href="https://service.weibo.com/share/share.php?url=https://go.shaodi.cn/finance/wangge-huice-shuju-ji.html">分享到微博</a><a class="btn ghost" target="_blank" rel="noopener" href="https://connect.qq.com/widget/shareqq/index.html?url=https://go.shaodi.cn/finance/wangge-huice-shuju-ji.html">分享到QQ</a><p class="meta">微信里打开时，复制链接发给朋友即可。</p></div>
+<footer>邵迪 shaodi.cn · 浙ICP备2021003702号-2 · 本站为个人内容站，交易走第三方平台担保</footer>
+</div>
+</body>
+</html>

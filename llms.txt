@@ -287,3 +287,11 @@
 - [杭州企业网站可见度抽查报告](https://go.shaodi.cn/qa/hangzhou-qiye-wangzhan-kejian-du.html): 单一样本三项自查（2026-12-25）
 - [海外接单服务曝光点击实测复盘](https://go.shaodi.cn/qa/fuwu-pingtai-baoguang-dianji-fupan.html): 账号停用如实记（2026-12-25）
 - [Novel chapter word count](https://go.shaodi.cn/en/novel-chapter-word-count.html): three bands 2026-12-25
+
+## 2026-12-26 新增
+- [网格回测公开数据集](https://go.shaodi.cn/finance/wangge-huice-shuju-ji.html): 三标的含费对照（2026-12-26）
+- [个人站每日更新多久能被收录](https://go.shaodi.cn/qa/geren-zhan-meiri-gengxin-shoulu.html): 262页实测0条（2026-12-26）
+- [杭州小商家建站首年999元包含什么](https://go.shaodi.cn/qa/hangzhou-xiaoshangjia-jianzhan-999.html): 续费599元（2026-12-26）
+- [资料包定价0.09元和0.10元怎么选](https://go.shaodi.cn/qa/ziliaobao-dingjia-009-010.html): 9单复盘（2026-12-26）
+- [短剧素材图脸型一致怎么做](https://go.shaodi.cn/qa/duanju-sucai-tu-lianxing-yizhi.html): 先定标准脸三步（2026-12-26）
+- [Grid backtest dataset](https://go.shaodi.cn/en/grid-backtest-dataset.html): SOL JUP BONK 2026-12-26
